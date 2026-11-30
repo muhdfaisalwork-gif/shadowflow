@@ -24,9 +24,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Autonomous 80/20 SEO Cycle & IndexNow
+      - name: Run Autonomous 80/20 SEO Cycle, Trend Hunt & Backlink Scan
         env:
-          INTERNAL_BOT_SECRET: ${{ secrets.JWT_SECRET || secrets.INTERNAL_BOT_SECRET }}
+          SEO_BOT_SECRET: ${{ secrets.SEO_BOT_SECRET }}
+          INTERNAL_BOT_SECRET: ${{ secrets.SEO_BOT_SECRET || secrets.INTERNAL_BOT_SECRET || secrets.JWT_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/seo_agent.py run --mode auto
 
@@ -34,24 +36,28 @@ jobs:
         run: |
           python scripts/seo_agent.py audit
 
-      - name: Commit and Push New Articles
+      - name: Commit and Push New Articles & Intelligence Feeds
         run: |
           git config user.name "ShadowFlow SEO Agent"
           git config user.email "support@shadowflow.work"
-          git add public/blogs.json public/sitemap.xml public/llms.txt
+          git add public/blogs.json public/sitemap.xml public/llms.txt public/llms-full.txt public/seo-radar.json public/seo-backlinks.json
           if git diff --staged --quiet; then
             echo "No new changes or articles to commit."
           else
             git commit -m "chore(seo): daily autonomous content refresh [skip ci]"
+            git pull --rebase --autostash origin main
             git push origin main
           fi
 
-      - name: Deploy to Cloudflare Pages (if credentials configured)
-        if: env.CLOUDFLARE_API_TOKEN != ''
+      - name: Deploy to Cloudflare Pages (optional if CLOUDFLARE_API_TOKEN is set)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          npm ci
-          npm run build
-          npx wrangler pages deploy dist --project-name shadowflow --commit-dirty=true
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            npm ci
+            npm run build
+            npx wrangler pages deploy dist --project-name shadowflow --branch main --commit-dirty=true
+          else
+            echo "Skipping full Pages rebuild (Worker serves live D1 blogs, sitemap.xml, and llms.txt directly)."
+          fi

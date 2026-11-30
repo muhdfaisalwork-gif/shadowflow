@@ -101,3 +101,26 @@ export const aiTechNewsFeed: NewsItem[] = LATEST_AI_TECH_NEWS.map(n => ({
   impact: n.trendingScore >= 90 ? 'High' : 'Medium',
   suggestedKeyword: n.primaryKeywords[0] || 'AI Automation',
 }));
+
+export async function fetchLiveAiNews(): Promise<NewsItem[]> {
+  try {
+    const res = await fetch('/seo-radar.json');
+    if (!res.ok) return aiTechNewsFeed;
+    const data = (await res.json()) as { items?: Array<Record<string, unknown>> };
+    if (!Array.isArray(data.items) || data.items.length === 0) {
+      return aiTechNewsFeed;
+    }
+    return data.items.map((item, idx) => ({
+      id: String(item.id || `radar-${idx}`),
+      title: String(item.title || ''),
+      category: String(item.category || 'AI & Agents'),
+      publishedAt: String(item.publishedAt || new Date().toISOString().split('T')[0]),
+      summary: String(item.summary || item.title || ''),
+      source: String(item.source || 'Live Web'),
+      impact: Number(item.score || 0) >= 50 ? 'High' : 'Medium',
+      suggestedKeyword: String(item.suggestedKeyword || 'ai workflow automation'),
+    }));
+  } catch {
+    return aiTechNewsFeed;
+  }
+}

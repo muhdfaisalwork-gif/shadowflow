@@ -147,7 +147,7 @@ I was exploring your resource page on ${oppName} (${oppUrl}) and noticed the hig
 
 With recent licensing shifts across iPaaS and workflow automation platforms, many engineering teams are seeking completely permissive, enterprise-grade alternatives.
 
-We recently open-sourced Shadow Flow (https://shadowflow.dev) under the 100% permissive Apache 2.0 license:
+We recently open-sourced Shadow Flow (https://shadowflow.work) under the 100% permissive Apache 2.0 license:
 - Universal n8n JSON Importer: Auto-layouts and executes legacy n8n workflows without lock-in.
 - Visual Multi-Agent DAGs: Native support for LangChain, DeepSeek R1, and Anthropic MCP tools.
 - 1-Command Air-Gapped Deployment: Local WebAssembly testing + Docker Compose with zero telemetry.
@@ -161,7 +161,7 @@ Thank you for curating such a fantastic resource!
 Best regards,
 Shadow Flow Maintainers`;
 
-  const followUp = `Hi ${recipientName} — just following up on my previous note regarding Shadow Flow (https://shadowflow.dev). We just rolled out our n8n test fixture suite and offline WASM runner under Apache 2.0. Let me know if you need any additional assets or info!`;
+  const followUp = `Hi ${recipientName} — just following up on my previous note regarding Shadow Flow (https://shadowflow.work). We just rolled out our n8n test fixture suite and offline WASM runner under Apache 2.0. Let me know if you need any additional assets or info!`;
 
   return {
     subject,
@@ -169,4 +169,31 @@ Shadow Flow Maintainers`;
     followUp,
     recipientTitle: `Editorial / Maintainer of ${oppName}`,
   };
+}
+
+export async function fetchLiveBacklinkOpportunities(): Promise<BacklinkOpportunity[]> {
+  try {
+    const res = await fetch('/seo-backlinks.json');
+    if (!res.ok) return backlinkOpportunities;
+    const data = (await res.json()) as { targets?: Array<Record<string, unknown>> };
+    if (!Array.isArray(data.targets) || data.targets.length === 0) {
+      return backlinkOpportunities;
+    }
+    return data.targets.map((t, idx) => ({
+      id: String(t.id || `bl-live-${idx}`),
+      name: String(t.name || 'Directory Target'),
+      url: String(t.url || 'https://github.com'),
+      category: (t.category as BacklinkOpportunity['category']) || 'Awesome List',
+      type: (t.category as BacklinkOpportunity['category']) || 'Awesome List',
+      domainAuthorityEst: Number(t.domainAuthorityEst || 90),
+      domainAuthority: Number(t.domainAuthorityEst || 90),
+      targetAudience: String(t.targetAudience || 'Developers and AI engineers'),
+      pitchAngle: String(t.pitchAngle || ''),
+      notes: typeof t.stars === 'number' ? `${t.stars.toLocaleString()} GitHub stars • ${String(t.listedStatus || 'missing')}` : String(t.pitchAngle || ''),
+      suggestedAnchorText: String(t.suggestedAnchorText || 'ShadowFlow — Apache 2.0 AI Workflow Platform'),
+      status: t.isListed ? 'acquired' : 'prospect',
+    }));
+  } catch {
+    return backlinkOpportunities;
+  }
 }

@@ -172,12 +172,15 @@ Teams run the model locally using Ollama with an average latency of 18ms.
       expect(first.domainAuthority).toBeGreaterThanOrEqual(80);
     });
 
-    it('generates personalized outreach pitch sequences', () => {
+    it('generates personalized outreach pitch sequences using canonical shadowflow.work URL', () => {
       const opp = backlinkOpportunities[0];
       const pitch = generateOutreachPitch(opp, 'Alex Maintainer', 'founder');
       expect(pitch.subject).toContain('Resource suggestion');
       expect(pitch.body).toContain('Shadow Flow');
+      expect(pitch.body).toContain('https://shadowflow.work');
+      expect(pitch.body).not.toContain('shadowflow.dev');
       expect(pitch.followUp).toContain('following up');
+      expect(pitch.followUp).not.toContain('shadowflow.dev');
     });
   });
 

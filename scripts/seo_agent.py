@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
 """
-Shadow Flow — Autonomous SEO & Technical Content Engine
+ShadowFlow — Autonomous SEO, Live Trend Hunting, Backlink & GEO Content Engine
 Features:
-1. Dynamic Keyword & Intent Discovery: Identifies high-volume search demand in AI automation.
-2. 82 Human-Natural Writing Standards: Eliminates corporate buzzwords and chatbot fluff.
-3. Dual-Engine AI Inference: Local Ollama (Gemma 4) + Cloudflare Workers AI edge fallback.
-4. Continuous 80/20 Content Strategy: Daily cycle publishes 1 new technical article + refreshes older articles.
-5. Internal Cross-Backlinking: Injects canonical links to templates, features, docs, and sibling blogs.
-6. AI SEO & Schema.org JSON-LD: Generates TechArticle, BreadcrumbList, and FAQPage schemas.
-7. Hybrid Persistence: Syncs public/blogs.json, public/sitemap.xml, public/llms.txt, and Cloudflare D1.
+1. Live Trend & News Hunter: Hunts fresh AI/MCP/n8n/Cloudflare topics from HN, Dev.to, GitHub & arXiv.
+2. AI Inference Cascade: Local Ollama -> Worker /api/seo/generate (Llama 3.3 70B / Groq) -> topic-aware fallback.
+3. True 80/20 Refresh: Publishes 1 unique AI article + meaningfully refreshes the 2 oldest unrefreshed posts.
+4. Dynamic Internal Cross-Backlinking: Cross-links core pages (/pricing, /features, /compare, /docs) + sibling posts.
+5. Autonomous Backlink Hunter: Audits real GitHub Awesome lists for ShadowFlow inclusion & saves outreach queue.
+6. LLM / AI SEO Sync: Regenerates public/blogs.json, public/sitemap.xml, public/llms.txt, public/llms-full.txt & D1.
+7. Strict Quality Audit: Audits actual published articles in public/blogs.json for Humanizer, GEO, and slug hygiene.
 """
 
 from __future__ import annotations
-import os
-import sys
-import json
-import re
-import urllib.request
-import urllib.error
-import argparse
-from datetime import datetime, timezone
-from typing import Dict, List, Any, Optional
 
-# UTF-8 console output for Windows
+import argparse
+import base64
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
 try:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -36,608 +42,210 @@ PUBLIC_DIR = os.path.join(REPO_ROOT, "public")
 BLOGS_JSON_PATH = os.path.join(PUBLIC_DIR, "blogs.json")
 SITEMAP_PATH = os.path.join(PUBLIC_DIR, "sitemap.xml")
 LLMS_TXT_PATH = os.path.join(PUBLIC_DIR, "llms.txt")
+LLMS_FULL_TXT_PATH = os.path.join(PUBLIC_DIR, "llms-full.txt")
+RADAR_JSON_PATH = os.path.join(PUBLIC_DIR, "seo-radar.json")
+BACKLINKS_JSON_PATH = os.path.join(PUBLIC_DIR, "seo-backlinks.json")
 
 BASE_SITE_URL = "https://shadowflow.work"
+DEFAULT_UA = "Mozilla/5.0 (compatible; ShadowFlow-SEO-Agent/3.0; +https://shadowflow.work)"
 
-# -----------------------------------------------------------------------------
-# 1. High-Intent Editorial Topic Backlog (25+ Technical Pillars)
-# -----------------------------------------------------------------------------
+# Old duplicate/truncated boilerplate slugs -> 4 clean canonical topics
+DUPLICATE_SLUGS_TO_PRUNE: List[str] = [
+    "production-playbook-for-security-incident-response-and-automated",
+    "how-to-build-security-incident-response-and-automated-soc-triage",
+    "step-by-step-implementation-of-automated-e-commerce-order-fulfill",
+    "cost-and-latency-benchmarks-for-automated-e-commerce-order-fulfil",
+    "architectural-guide-to-automated-e-commerce-order-fulfillment-inv",
+    "production-playbook-for-automated-e-commerce-order-fulfillment-in",
+    "how-to-build-automated-e-commerce-order-fulfillment-inventory-syn",
+    "step-by-step-implementation-of-healthcare-patient-triage-and-hl7",
+    "cost-and-latency-benchmarks-for-healthcare-patient-triage-and-hl7",
+    "architectural-guide-to-healthcare-patient-triage-and-hl7-message",
+    "production-playbook-for-healthcare-patient-triage-and-hl7-message",
+    "how-to-build-healthcare-patient-triage-and-hl7-message-routing-wi",
+    "step-by-step-implementation-of-real-time-financial-fraud-detectio",
+    "cost-and-latency-benchmarks-for-real-time-financial-fraud-detecti",
+    "architectural-guide-to-real-time-financial-fraud-detection-pipeli",
+    "production-playbook-for-real-time-financial-fraud-detection-pipel",
+    "how-to-build-real-time-financial-fraud-detection-pipelines-with-s",
+]
 
+CANONICAL_CONSOLIDATED_TOPICS: List[Dict[str, Any]] = [
+    {
+        "id": "soc-incident-triage-workflow",
+        "slug": "automated-soc-incident-response-workflow",
+        "title": "Automated SOC Incident Response and Alert Triage with Visual DAGs and MCP",
+        "excerpt": "How security teams automate SIEM alert enrichment, IOC extraction, and Jira or Slack escalation using ShadowFlow visual DAGs and Model Context Protocol tools.",
+        "category": "Compliance & Security",
+        "published_at": "2026-11-29",
+        "reading_time_minutes": 7,
+        "author": "Elena Rostova",
+        "author_role": "Lead Security Engineer",
+        "target_keyword": "automated soc incident response workflow",
+        "tags": ["SecOps", "Incident Response", "MCP", "Security"],
+        "primary_keyword": "automated soc incident response workflow",
+        "search_volume": "14,200",
+        "difficulty": 31,
+        "cpc": 5.20,
+        "schema_type": "TechArticle",
+    },
+    {
+        "id": "ecommerce-fulfillment-workflow",
+        "slug": "automated-ecommerce-order-fulfillment-workflow",
+        "title": "Automating E-Commerce Order Fulfillment and Multi-Warehouse Inventory Sync",
+        "excerpt": "Architecture and latency benchmarks for syncing Shopify webhooks, warehouse inventory updates, and carrier labels on Cloudflare Workers without per-task SaaS fees.",
+        "category": "Enterprise Automations",
+        "published_at": "2026-11-27",
+        "reading_time_minutes": 7,
+        "author": "David Vance",
+        "author_role": "Automation Practice Lead",
+        "target_keyword": "ecommerce order workflow automation",
+        "tags": ["E-Commerce", "Shopify", "Webhooks", "Inventory"],
+        "primary_keyword": "ecommerce order workflow automation",
+        "search_volume": "16,800",
+        "difficulty": 33,
+        "cpc": 4.10,
+        "schema_type": "TechArticle",
+    },
+    {
+        "id": "healthcare-hl7-triage-workflow",
+        "slug": "healthcare-patient-triage-hl7-workflow-automation",
+        "title": "Healthcare Patient Triage and HL7 Routing with Local Air-Gapped LLMs",
+        "excerpt": "How clinical engineering teams route HL7 intake events through private local Ollama models without sending patient records to external cloud APIs.",
+        "category": "Compliance & Security",
+        "published_at": "2026-11-24",
+        "reading_time_minutes": 8,
+        "author": "Faisal Muhammad",
+        "author_role": "Chief AI Architect",
+        "target_keyword": "healthcare workflow automation hl7",
+        "tags": ["Healthcare", "HL7", "HIPAA", "Ollama"],
+        "primary_keyword": "healthcare workflow automation hl7",
+        "search_volume": "11,400",
+        "difficulty": 34,
+        "cpc": 6.40,
+        "schema_type": "TechArticle",
+    },
+    {
+        "id": "financial-fraud-detection-workflow",
+        "slug": "real-time-financial-fraud-detection-workflow",
+        "title": "Real-Time Payment Fraud Scoring Pipelines on Cloudflare Workers and D1",
+        "excerpt": "Designing sub-50ms webhook fraud screening pipelines with deterministic rules, velocity checks in D1 SQLite, and instant alert routing.",
+        "category": "Architecture",
+        "published_at": "2026-11-21",
+        "reading_time_minutes": 7,
+        "author": "Alex Rivera",
+        "author_role": "Lead Platform Engineer",
+        "target_keyword": "fraud detection workflow automation",
+        "tags": ["Fintech", "Fraud Detection", "Cloudflare Workers", "D1 SQLite"],
+        "primary_keyword": "fraud detection workflow automation",
+        "search_volume": "13,900",
+        "difficulty": 30,
+        "cpc": 5.80,
+        "schema_type": "TechArticle",
+    },
+]
+
+# Diverse fallback topics used only if live web trend APIs are unreachable or all claimed
 EDITORIAL_TOPICS: List[Dict[str, Any]] = [
     {
-        "id": "deepseek-reasoner-enterprise",
-        "slug": "deepseek-reasoner-enterprise-ai-automation",
-        "title": "Deploying DeepSeek Reasoner (R1) in Enterprise Automation: High-End Reasoning at 90% Less Cost",
-        "excerpt": "How open-weights reasoning models like DeepSeek R1 are transforming multi-step autonomous workflows by delivering frontier-class logical verification at commodity API pricing.",
+        "id": "ai-browser-agent-playwright-dag",
+        "slug": "autonomous-browser-agents-playwright-visual-dag",
+        "title": "Running Headless Browser Agents Inside Visual Workflow DAGs Without Fragile Scrapers",
+        "excerpt": "How teams pair structured Playwright DOM actions with deterministic retry steps to automate SaaS portals that lack public REST APIs.",
         "category": "AI Agents",
-        "published_at": "2026-10-26",
+        "published_at": "2026-11-30",
         "reading_time_minutes": 7,
         "author": "Faisal Muhammad",
         "author_role": "Chief AI Architect",
-        "target_keyword": "deepseek reasoner agent",
-        "tags": ["DeepSeek", "Reasoning Models", "AI Workflows", "Cost Optimization"],
-        "primary_keyword": "deepseek reasoner agent",
-        "search_volume": "38,000",
-        "difficulty": 28,
-        "cpc": 2.45,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "n8n-migration-guide",
-        "slug": "migrating-from-n8n-to-shadow-flow-guide",
-        "title": "Migrating from n8n to Shadow Flow: 100% Apache 2.0 Freedom with Zero Workflow Re-Writes",
-        "excerpt": "A comprehensive migration playbook showing how Shadow Flow's Universal n8n Importer and Kahn auto-layout preserve your existing node configurations and trigger bindings.",
-        "category": "Open Source",
-        "published_at": "2026-10-23",
-        "reading_time_minutes": 6,
-        "author": "Sarah Chen",
-        "author_role": "Head of Open Source",
-        "target_keyword": "n8n alternative open source",
-        "tags": ["n8n", "Apache 2.0", "Migration", "DevOps"],
-        "primary_keyword": "n8n alternative open source",
-        "search_volume": "22,400",
-        "difficulty": 36,
-        "cpc": 4.20,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "model-context-protocol-guide",
-        "slug": "model-context-protocol-mcp-visual-workflows",
-        "title": "Model Context Protocol (MCP) in Production: Wiring Real-World Tools into Drag-and-Drop AI Pipelines",
-        "excerpt": "An architectural deep dive into connecting Anthropic's Model Context Protocol (MCP) servers to visual DAG nodes for secure tool-augmented multi-agent execution.",
-        "category": "AI Protocols",
-        "published_at": "2026-10-20",
-        "reading_time_minutes": 8,
-        "author": "Alex Rivera",
-        "author_role": "Lead Platform Engineer",
-        "target_keyword": "model context protocol tools",
-        "tags": ["MCP", "Anthropic", "LangChain", "Tool Calling"],
-        "primary_keyword": "model context protocol tools",
-        "search_volume": "29,500",
-        "difficulty": 32,
-        "cpc": 3.10,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "offline-local-ollama-automation",
-        "slug": "building-offline-ai-workflows-local-ollama-gemma4",
-        "title": "Building 100% Offline AI Workflows with Local Ollama, Gemma 4, and Zero-Cost Heuristics",
-        "excerpt": "How to build resilient visual automation pipelines that run completely offline with private Ollama inference and deterministic graph repair with $0.00 cloud API bills.",
-        "category": "Offline First",
-        "published_at": "2026-10-29",
-        "reading_time_minutes": 6,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "local ollama workflow automation",
-        "tags": ["Ollama", "Gemma 4", "Offline First", "Zero Cost Heuristic"],
-        "primary_keyword": "local ollama workflow automation",
-        "search_volume": "19,800",
+        "target_keyword": "headless browser workflow automation",
+        "tags": ["Browser Agents", "Playwright", "DOM Automation", "DAG"],
+        "primary_keyword": "headless browser workflow automation",
+        "search_volume": "18,400",
         "difficulty": 30,
-        "cpc": 2.80,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "autonomous-deep-research-pipeline",
-        "slug": "building-autonomous-deep-research-pipeline-webhooks",
-        "title": "How to Build an Autonomous Deep Research Pipeline with Webhooks, Firecrawl, and Claude 3.5",
-        "excerpt": "A step-by-step production blueprint for scraping live web intelligence, cross-referencing citations with Perplexity, and delivering automated executive briefs.",
-        "category": "Enterprise Automations",
-        "published_at": "2026-10-28",
-        "reading_time_minutes": 7,
-        "author": "David Vance",
-        "author_role": "Automation Practice Lead",
-        "target_keyword": "autonomous deep research workflow",
-        "tags": ["Deep Research", "Firecrawl", "Perplexity", "Claude 3.5"],
-        "primary_keyword": "autonomous deep research workflow",
-        "search_volume": "16,200",
-        "difficulty": 34,
-        "cpc": 3.50,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "serverless-dag-orchestration",
-        "slug": "serverless-dag-orchestration-cloudflare-workers-d1",
-        "title": "Serverless DAG Orchestration: Sub-50ms Workflow Execution on Cloudflare Workers and D1",
-        "excerpt": "How running directed acyclic graph execution on Cloudflare edge isolates memory, prevents container cold starts, and scales without VM overhead.",
-        "category": "Architecture",
-        "published_at": "2026-10-30",
-        "reading_time_minutes": 7,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "serverless workflow orchestration",
-        "tags": ["Cloudflare Workers", "D1 SQLite", "Serverless", "Edge Computing"],
-        "primary_keyword": "serverless workflow orchestration",
-        "search_volume": "14,300",
-        "difficulty": 29,
-        "cpc": 3.80,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "zero-cost-heuristic-graph-repair",
-        "slug": "deterministic-graph-repair-zero-cost-heuristic-engine",
-        "title": "Fixing Broken AI Pipelines for Free: Deterministic Graph Repair with the Zero-Cost Heuristic Engine",
-        "excerpt": "Why relying on recursive LLM calls to fix syntax errors is expensive and slow, and how deterministic graph analysis resolves missing connectors instantly.",
-        "category": "Engineering",
-        "published_at": "2026-10-31",
-        "reading_time_minutes": 6,
-        "author": "Alex Rivera",
-        "author_role": "Lead Platform Engineer",
-        "target_keyword": "ai workflow error handling",
-        "tags": ["Heuristic Engine", "Graph Theory", "Error Recovery", "Cost Reduction"],
-        "primary_keyword": "ai workflow error handling",
-        "search_volume": "12,100",
-        "difficulty": 25,
-        "cpc": 2.10,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "visual-agentic-lead-generation",
-        "slug": "building-autonomous-b2b-lead-generation-crm-pipeline",
-        "title": "Building an Autonomous B2B Lead Enrichment Pipeline with Webhooks, Clay, and Resend",
-        "excerpt": "Complete architecture for automating inbound webhook capture, domain scraping, contact enrichment, and transactional email routing with sub-second execution.",
-        "category": "Enterprise Automations",
-        "published_at": "2026-11-01",
-        "reading_time_minutes": 8,
-        "author": "David Vance",
-        "author_role": "Automation Practice Lead",
-        "target_keyword": "lead generation workflow automation",
-        "tags": ["Lead Gen", "Resend", "CRM Automation", "Webhooks"],
-        "primary_keyword": "lead generation workflow automation",
-        "search_volume": "24,500",
-        "difficulty": 38,
-        "cpc": 5.40,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "langchain-vs-shadowflow-visual-dag",
-        "slug": "langchain-vs-visual-dag-workflows-code-vs-canvas",
-        "title": "Code vs Canvas: Comparing LangChain and Visual DAG Builders for Enterprise Multi-Agent Systems",
-        "excerpt": "An objective performance and maintenance comparison between code-first frameworks and visual node canvases for team-wide automation handoff.",
-        "category": "AI Frameworks",
-        "published_at": "2026-11-02",
-        "reading_time_minutes": 7,
-        "author": "Sarah Chen",
-        "author_role": "Head of Open Source",
-        "target_keyword": "langchain visual workflow builder",
-        "tags": ["LangChain", "Visual DAG", "Multi Agent", "DevOps"],
-        "primary_keyword": "langchain visual workflow builder",
-        "search_volume": "18,900",
-        "difficulty": 31,
-        "cpc": 3.60,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "hipaa-gdpr-self-hosted-automation",
-        "slug": "self-hosting-ai-automation-privacy-hipaa-gdpr-compliance",
-        "title": "Self-Hosting AI Workflows for Total Data Privacy: A Playbook for HIPAA and GDPR Compliance",
-        "excerpt": "How healthcare and finance teams deploy private, air-gapped automation nodes with client-side execution to guarantee customer data never leaves secure infrastructure.",
-        "category": "Compliance & Security",
-        "published_at": "2026-11-03",
-        "reading_time_minutes": 8,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "hipaa compliant ai workflow",
-        "tags": ["HIPAA", "GDPR", "Data Privacy", "Self-Hosted"],
-        "primary_keyword": "hipaa compliant ai workflow",
-        "search_volume": "11,800",
-        "difficulty": 35,
-        "cpc": 6.20,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "zapier-cost-migration-guide",
-        "slug": "migrating-from-zapier-to-shadow-flow-enterprise-cost-guide",
-        "title": "Migrating from Zapier to Shadow Flow: Cutting Enterprise Automation Bills by 85%",
-        "excerpt": "How visual DAG orchestration and serverless execution eliminate tiered task pricing and per-action billing for high-volume enterprise pipelines.",
-        "category": "Cost Optimization",
-        "published_at": "2026-11-06",
-        "reading_time_minutes": 7,
-        "author": "Sarah Chen",
-        "author_role": "Head of Open Source",
-        "target_keyword": "zapier alternative open source",
-        "tags": ["Zapier", "Cost Optimization", "Open Source", "Serverless"],
-        "primary_keyword": "zapier alternative open source",
-        "search_volume": "28,200",
-        "difficulty": 39,
-        "cpc": 4.90,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "langgraph-vs-visual-dag-architecture",
-        "slug": "langgraph-vs-visual-dag-comparing-state-graphs",
-        "title": "LangGraph vs Visual DAGs: Comparing State Graph Complexity and Canvas Maintainability",
-        "excerpt": "A technical evaluation of Python-first state machines versus declarative visual canvases for multi-agent workflows and human-in-the-loop approvals.",
-        "category": "AI Frameworks",
-        "published_at": "2026-11-07",
-        "reading_time_minutes": 8,
-        "author": "Alex Rivera",
-        "author_role": "Lead Platform Engineer",
-        "target_keyword": "langgraph alternative visual",
-        "tags": ["LangGraph", "Visual DAG", "Multi Agent", "Orchestration"],
-        "primary_keyword": "langgraph alternative visual",
-        "search_volume": "17,600",
-        "difficulty": 33,
-        "cpc": 3.75,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "firecrawl-web-scraping-pipelines",
-        "slug": "building-firecrawl-web-scraping-pipelines-webhooks",
-        "title": "Web Scraping at Scale: Building Firecrawl Pipelines with Webhook Triggers and AI Synthesis",
-        "excerpt": "How to extract structured Markdown and clean DOM content from JavaScript-heavy web pages using asynchronous worker queues and edge execution.",
-        "category": "Enterprise Automations",
-        "published_at": "2026-11-08",
-        "reading_time_minutes": 7,
-        "author": "David Vance",
-        "author_role": "Automation Practice Lead",
-        "target_keyword": "firecrawl web scraper workflow",
-        "tags": ["Firecrawl", "Web Scraping", "Data Pipelines", "Webhooks"],
-        "primary_keyword": "firecrawl web scraper workflow",
-        "search_volume": "15,400",
-        "difficulty": 32,
-        "cpc": 3.20,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "edge-webassembly-node-execution",
-        "slug": "running-webassembly-inside-visual-dag-nodes-cloudflare",
-        "title": "Running WebAssembly Inside Visual DAG Nodes: Sub-5ms Custom Compute on Cloudflare Edge",
-        "excerpt": "How compiling Rust and C++ logic to WebAssembly enables ultra-fast deterministic transformations within visual automation pipelines without cold starts.",
-        "category": "Architecture",
-        "published_at": "2026-11-09",
-        "reading_time_minutes": 8,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "wasm workflow execution",
-        "tags": ["WebAssembly", "Cloudflare Workers", "High Performance", "Rust"],
-        "primary_keyword": "wasm workflow execution",
-        "search_volume": "12,900",
-        "difficulty": 27,
-        "cpc": 3.40,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "private-ollama-llama3-airgapped",
-        "slug": "deploying-air-gapped-ai-workflows-ollama-llama3",
-        "title": "Deploying Air-Gapped AI Workflows with Ollama and Llama 3.3 for Zero Data Leakage",
-        "excerpt": "Setting up private, local inference pipelines that process sensitive documents without outbound network calls or third-party telemetry.",
-        "category": "Compliance & Security",
-        "published_at": "2026-11-10",
-        "reading_time_minutes": 7,
-        "author": "Elena Rostova",
-        "author_role": "Lead Security Engineer",
-        "target_keyword": "air gapped ai workflow",
-        "tags": ["Ollama", "Llama 3.3", "Air Gapped", "Data Privacy"],
-        "primary_keyword": "air gapped ai workflow",
-        "search_volume": "14,700",
-        "difficulty": 31,
-        "cpc": 4.10,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "hmac-webhook-security-verification",
-        "slug": "securing-inbound-webhooks-hmac-signatures-replay-defense",
-        "title": "Securing Inbound Webhooks: Implementing HMAC Signatures, Replay Defense, and Rate Limiting",
-        "excerpt": "A production guide to validating webhook payloads using cryptographic signatures, timestamp verification, and sliding window rate limiters.",
-        "category": "Security",
-        "published_at": "2026-11-11",
-        "reading_time_minutes": 6,
-        "author": "Elena Rostova",
-        "author_role": "Lead Security Engineer",
-        "target_keyword": "webhook security best practices",
-        "tags": ["Webhooks", "HMAC", "API Security", "Cryptography"],
-        "primary_keyword": "webhook security best practices",
-        "search_volume": "16,800",
-        "difficulty": 29,
-        "cpc": 3.65,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "prompt-to-flow-copilot-architecture",
-        "slug": "prompt-to-flow-copilot-architecture-deterministic-compiler",
-        "title": "Under the Hood of Prompt-to-Flow: How Deterministic Compilers Turn Natural Language into DAGs",
-        "excerpt": "Architectural teardown of topological graph synthesis, schema validation, and Kahn cycle elimination in visual automation engines.",
-        "category": "AI Protocols",
-        "published_at": "2026-11-12",
-        "reading_time_minutes": 8,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "prompt to flow ai copilot",
-        "tags": ["Prompt to Flow", "DAG", "Heuristic Compiler", "Graph Theory"],
-        "primary_keyword": "prompt to flow ai copilot",
-        "search_volume": "21,500",
-        "difficulty": 34,
-        "cpc": 4.30,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "serverless-d1-sqlite-high-throughput",
-        "slug": "optimizing-cloudflare-d1-sqlite-high-throughput-workflows",
-        "title": "Optimizing Cloudflare D1 SQLite for High-Throughput Automation Queues and Audit Logs",
-        "excerpt": "Best practices for batching database transactions, indexing foreign keys, and minimizing read replica lag in serverless workflow backends.",
-        "category": "Architecture",
-        "published_at": "2026-11-13",
-        "reading_time_minutes": 7,
-        "author": "Alex Rivera",
-        "author_role": "Lead Platform Engineer",
-        "target_keyword": "cloudflare d1 performance tuning",
-        "tags": ["Cloudflare D1", "SQLite", "Database Tuning", "Serverless"],
-        "primary_keyword": "cloudflare d1 performance tuning",
-        "search_volume": "13,800",
-        "difficulty": 26,
-        "cpc": 2.95,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "autonomous-support-ticket-triage",
-        "slug": "building-autonomous-support-ticket-triage-semantic-routing",
-        "title": "Building Autonomous Support Ticket Triage with Semantic Routing and Edge Webhooks",
-        "excerpt": "How to classify customer bug reports, extract stack traces, and dispatch Jira tickets in under 200 milliseconds using lightweight edge classification.",
-        "category": "Enterprise Automations",
-        "published_at": "2026-11-14",
-        "reading_time_minutes": 7,
-        "author": "David Vance",
-        "author_role": "Automation Practice Lead",
-        "target_keyword": "ai support ticket triage workflow",
-        "tags": ["Support Automation", "Semantic Routing", "Jira", "Slack"],
-        "primary_keyword": "ai support ticket triage workflow",
-        "search_volume": "18,200",
-        "difficulty": 35,
-        "cpc": 5.10,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "rate-limiting-circuit-breakers",
-        "slug": "circuit-breakers-and-token-bucket-rate-limiting-ai-workflows",
-        "title": "Circuit Breakers and Token Bucket Rate Limiting in Multi-Agent Visual Workflows",
-        "excerpt": "Preventing cascading failures and API quota exhaustion when orchestrating multiple third-party LLMs and external webhooks.",
-        "category": "Engineering",
-        "published_at": "2026-11-15",
-        "reading_time_minutes": 7,
-        "author": "Alex Rivera",
-        "author_role": "Lead Platform Engineer",
-        "target_keyword": "ai pipeline rate limiting",
-        "tags": ["Rate Limiting", "Circuit Breakers", "Resilience", "DevOps"],
-        "primary_keyword": "ai pipeline rate limiting",
-        "search_volume": "11,500",
-        "difficulty": 28,
-        "cpc": 3.15,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "vector-memory-rag-canvas",
-        "slug": "integrating-persistent-vector-memory-hybrid-search-visual-canvas",
-        "title": "Integrating Persistent Vector Memory and Hybrid BM25 Search into Visual Workflows",
-        "excerpt": "How combining vector embeddings with lexical keyword search improves factual retrieval accuracy in multi-step agent pipelines.",
-        "category": "AI Protocols",
-        "published_at": "2026-11-16",
-        "reading_time_minutes": 8,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "vector memory ai workflow",
-        "tags": ["Vector Search", "BM25", "Memory", "RAG"],
-        "primary_keyword": "vector memory ai workflow",
-        "search_volume": "19,400",
-        "difficulty": 37,
-        "cpc": 4.50,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "event-driven-slack-bots-edge",
-        "slug": "building-event-driven-slack-automation-edge-workers",
-        "title": "Building Event-Driven Slack Automation on Edge Workers with Sub-50ms Response Times",
-        "excerpt": "Architecting interactive Slack command bots that acknowledge webhooks in under 3 seconds and stream multi-agent execution steps in real time.",
-        "category": "Enterprise Automations",
-        "published_at": "2026-11-17",
-        "reading_time_minutes": 6,
-        "author": "Sarah Chen",
-        "author_role": "Head of Open Source",
-        "target_keyword": "slack workflow automation edge",
-        "tags": ["Slack Bots", "Edge Workers", "Webhooks", "Event Driven"],
-        "primary_keyword": "slack workflow automation edge",
-        "search_volume": "16,100",
-        "difficulty": 30,
-        "cpc": 3.80,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "automating-github-actions-ai",
-        "slug": "automating-cicd-triage-github-webhooks-ai-agents",
-        "title": "Automating CI/CD Triage with GitHub Webhooks and Event-Driven AI Agents",
-        "excerpt": "How engineering teams capture failing test logs, pinpoint breaking git commits, and post suggested patches to pull requests automatically.",
-        "category": "Engineering",
-        "published_at": "2026-11-18",
-        "reading_time_minutes": 7,
-        "author": "David Vance",
-        "author_role": "Automation Practice Lead",
-        "target_keyword": "github actions ai triage workflow",
-        "tags": ["GitHub Actions", "CI/CD", "Automated Triage", "DevOps"],
-        "primary_keyword": "github actions ai triage workflow",
-        "search_volume": "14,900",
-        "difficulty": 32,
-        "cpc": 4.25,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "multi-tenant-data-isolation",
-        "slug": "multi-tenant-data-isolation-self-hosted-automation",
-        "title": "Multi-Tenant Data Isolation in Self-Hosted Automation Platforms: A Practical Security Model",
-        "excerpt": "Designing schema-level isolation, encrypted credential vaults, and role-based access control for team-shared visual workflow engines.",
-        "category": "Compliance & Security",
-        "published_at": "2026-11-19",
-        "reading_time_minutes": 8,
-        "author": "Elena Rostova",
-        "author_role": "Lead Security Engineer",
-        "target_keyword": "self hosted automation security",
-        "tags": ["Multi Tenant", "Security", "Encryption", "Self-Hosted"],
-        "primary_keyword": "self hosted automation security",
-        "search_volume": "12,400",
-        "difficulty": 36,
-        "cpc": 5.80,
-        "schema_type": "TechArticle"
-    },
-    {
-        "id": "activepieces-vs-shadowflow",
-        "slug": "activepieces-vs-shadow-flow-open-source-visual-automation-2026",
-        "title": "Activepieces vs Shadow Flow: Comparing Apache 2.0 Visual Engines in 2026",
-        "excerpt": "An objective benchmark comparing Docker-based container execution versus edge serverless runtimes for open-source visual automation.",
-        "category": "Open Source",
-        "published_at": "2026-11-20",
-        "reading_time_minutes": 7,
-        "author": "Sarah Chen",
-        "author_role": "Head of Open Source",
-        "target_keyword": "activepieces vs shadow flow",
-        "tags": ["Activepieces", "Apache 2.0", "Benchmarks", "Open Source"],
-        "primary_keyword": "activepieces vs shadow flow",
-        "search_volume": "15,800",
-        "difficulty": 31,
         "cpc": 3.90,
-        "schema_type": "TechArticle"
-    }
-]
-
-# -----------------------------------------------------------------------------
-# 2. Dynamic Algorithmic Topic Synthesis (Guarantees Continuous Flow)
-# -----------------------------------------------------------------------------
-
-SYNTHESIS_PATTERNS = [
-    {
-        "prefix": "How to Build",
-        "suffix": "with Sub-50ms Latency on Serverless Edge",
-        "category": "Architecture"
+        "schema_type": "TechArticle",
     },
     {
-        "prefix": "Production Playbook for",
-        "suffix": "Using Model Context Protocol and Visual DAGs",
-        "category": "AI Protocols"
-    },
-    {
-        "prefix": "Architectural Guide to",
-        "suffix": "with Zero Data Leakage and Private Ollama",
-        "category": "Compliance & Security"
-    },
-    {
-        "prefix": "Cost and Latency Benchmarks for",
-        "suffix": "in Enterprise Workflows",
-        "category": "Cost Optimization"
-    },
-    {
-        "prefix": "Step-by-Step Implementation of",
-        "suffix": "with Deterministic Error Recovery",
-        "category": "Engineering"
-    }
-]
-
-SYNTHESIS_SUBJECTS = [
-    ("Real-Time Financial Fraud Detection Pipelines", "fraud detection workflow automation", ["Fraud Detection", "Fintech", "Webhooks"]),
-    ("Healthcare Patient Triage and HL7 Message Routing", "healthcare workflow automation hl7", ["Healthcare", "HL7", "HIPAA", "Compliance"]),
-    ("Automated E-Commerce Order Fulfillment & Inventory Sync", "ecommerce order workflow automation", ["Shopify", "Inventory", "Webhooks", "E-Commerce"]),
-    ("Security Incident Response and Automated SOC Triage", "automated soc incident response workflow", ["SecOps", "Incident Response", "SIEM", "Security"]),
-    ("Multi-Cloud Kubernetes Pod Autoscaling from Webhooks", "kubernetes autoscaling webhook workflow", ["Kubernetes", "DevOps", "Infrastructure", "Containers"]),
-    ("Customer Onboarding and Identity Verification Pipelines", "kyc onboarding workflow automation", ["Onboarding", "KYC", "Identity", "Automation"]),
-    ("API Gateway Rate Limit Monitoring and Alerting", "api gateway monitoring workflow", ["API Gateway", "Monitoring", "Alerts", "DevOps"]),
-    ("Database Migration Auditing and Schema Drift Detection", "database schema drift detection workflow", ["Database", "Schema Drift", "SQLite", "PostgreSQL"]),
-]
-
-def discover_next_candidate_topic(existing_slugs: set[str]) -> Dict[str, Any]:
-    """
-    Finds the next unwritten topic from the expanded backlog.
-    If all static topics are published, algorithmically synthesizes the next
-    high-intent technical candidate so the autonomous publishing cycle never halts.
-    """
-    # 1. First check static backlog
-    for t in EDITORIAL_TOPICS:
-        if t["slug"] not in existing_slugs:
-            return t
-
-    # 2. Dynamically synthesize the next unique topic based on algorithmic combinations
-    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
-    author_roster = [
-        ("Faisal Muhammad", "Chief AI Architect"),
-        ("Sarah Chen", "Head of Open Source"),
-        ("Alex Rivera", "Lead Platform Engineer"),
-        ("David Vance", "Automation Practice Lead"),
-        ("Elena Rostova", "Lead Security Engineer")
-    ]
-
-    for subj_title, kw, tags in SYNTHESIS_SUBJECTS:
-        for pat in SYNTHESIS_PATTERNS:
-            title = f"{pat['prefix']} {subj_title} {pat['suffix']}"
-            slug_raw = re.sub(r'[^a-zA-Z0-9\s-]', '', title.lower())
-            slug = re.sub(r'\s+', '-', slug_raw.strip())[:65].rstrip('-')
-
-            if slug not in existing_slugs:
-                auth = author_roster[len(existing_slugs) % len(author_roster)]
-                return {
-                    "id": f"dyn-{slug}",
-                    "slug": slug,
-                    "title": title,
-                    "excerpt": f"An architectural engineering guide detailing how to build {subj_title.lower()} with low latency, clear boundaries, and deterministic visual DAG execution.",
-                    "category": pat["category"],
-                    "published_at": today_iso,
-                    "reading_time_minutes": 7,
-                    "author": auth[0],
-                    "author_role": auth[1],
-                    "target_keyword": kw,
-                    "tags": tags + ["Enterprise", "Shadow Flow"],
-                    "primary_keyword": kw,
-                    "search_volume": "15,200",
-                    "difficulty": 32,
-                    "cpc": 3.80,
-                    "schema_type": "TechArticle"
-                }
-
-    # Ultimate fallback with timestamp to guarantee uniqueness
-    timestamp_suffix = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
-    slug = f"autonomous-ai-workflow-optimization-{timestamp_suffix}"
-    return {
-        "id": f"dyn-{slug}",
-        "slug": slug,
-        "title": "Autonomous AI Workflow Optimization: Performance Benchmarks and Architectural Guidelines",
-        "excerpt": "Technical benchmarks and architectural practices for running high-throughput visual DAG pipelines on serverless edge runtimes.",
-        "category": "Architecture",
-        "published_at": today_iso,
+        "id": "paddle-billing-webhook-automation",
+        "slug": "automating-saas-billing-webhooks-d1-subscription-sync",
+        "title": "Automating SaaS Subscription Sync with HMAC Webhooks, IP Allowlists, and D1 SQLite",
+        "excerpt": "A production blueprint for verifying signed billing webhooks, preventing replay events, and updating plan entitlements at the edge.",
+        "category": "Engineering",
+        "published_at": "2026-11-30",
         "reading_time_minutes": 7,
-        "author": "Faisal Muhammad",
-        "author_role": "Chief AI Architect",
-        "target_keyword": "ai workflow performance tuning",
-        "tags": ["Architecture", "Edge Runtime", "Benchmarks", "DevOps"],
-        "primary_keyword": "ai workflow performance tuning",
-        "search_volume": "12,800",
+        "author": "Elena Rostova",
+        "author_role": "Lead Security Engineer",
+        "target_keyword": "saas billing webhook automation",
+        "tags": ["Webhooks", "Billing", "HMAC", "Cloudflare D1"],
+        "primary_keyword": "saas billing webhook automation",
+        "search_volume": "12,600",
+        "difficulty": 27,
+        "cpc": 4.40,
+        "schema_type": "TechArticle",
+    },
+    {
+        "id": "mcp-postgres-readonly-agent",
+        "slug": "connecting-mcp-postgres-servers-to-visual-ai-pipelines",
+        "title": "Connecting Read-Only Database MCP Servers to Visual AI Pipelines Safely",
+        "excerpt": "How to expose scoped SQL analytics tools via Model Context Protocol while enforcing row limits and zero write privileges in multi-step agents.",
+        "category": "AI Protocols",
+        "published_at": "2026-11-30",
+        "reading_time_minutes": 7,
+        "author": "Alex Rivera",
+        "author_role": "Lead Platform Engineer",
+        "target_keyword": "mcp database workflow automation",
+        "tags": ["MCP", "PostgreSQL", "Security", "AI Agents"],
+        "primary_keyword": "mcp database workflow automation",
+        "search_volume": "15,100",
         "difficulty": 29,
-        "cpc": 3.40,
-        "schema_type": "TechArticle"
-    }
-
-# -----------------------------------------------------------------------------
-# 3. Internal Cross-Backlink Catalog
-# -----------------------------------------------------------------------------
+        "cpc": 3.60,
+        "schema_type": "TechArticle",
+    },
+    {
+        "id": "gemma4-local-classification-router",
+        "slug": "local-gemma4-classification-router-cost-optimization",
+        "title": "Routing 80% of Agent Tasks to Local Gemma 4 Models Before Calling Cloud APIs",
+        "excerpt": "Benchmarking hybrid local-first routing pipelines where open-weight models handle classification and extraction before escalating edge cases to frontier APIs.",
+        "category": "Cost Optimization",
+        "published_at": "2026-11-30",
+        "reading_time_minutes": 7,
+        "author": "Sarah Chen",
+        "author_role": "Head of Open Source",
+        "target_keyword": "hybrid llm workflow routing",
+        "tags": ["Gemma 4", "Ollama", "Cost Optimization", "LLM Routing"],
+        "primary_keyword": "hybrid llm workflow routing",
+        "search_volume": "16,300",
+        "difficulty": 28,
+        "cpc": 3.30,
+        "schema_type": "TechArticle",
+    },
+]
 
 INTERNAL_LINKS = [
-    ("n8n alternative", f"{BASE_SITE_URL}/features"),
+    ("n8n alternative", f"{BASE_SITE_URL}/compare/shadowflow-vs-zapier-vs-n8n"),
     ("n8n workflows", f"{BASE_SITE_URL}/features"),
+    ("n8n", f"{BASE_SITE_URL}/compare/shadowflow-vs-zapier-vs-n8n"),
     ("open-source workflow automation", f"{BASE_SITE_URL}/features"),
-    ("deep research", f"{BASE_SITE_URL}/templates?search=research"),
-    ("lead generation", f"{BASE_SITE_URL}/templates?search=lead"),
+    ("workflow automation", f"{BASE_SITE_URL}/features"),
+    ("visual DAG", f"{BASE_SITE_URL}/demo"),
+    ("Cloudflare Workers", f"{BASE_SITE_URL}/docs"),
+    ("Ollama", f"{BASE_SITE_URL}/features#local-llm"),
+    ("pricing plans", f"{BASE_SITE_URL}/pricing"),
+    ("per-task fees", f"{BASE_SITE_URL}/pricing"),
     ("model context protocol", f"{BASE_SITE_URL}/docs#mcp"),
     ("mcp tools", f"{BASE_SITE_URL}/docs#mcp"),
+    ("MCP", f"{BASE_SITE_URL}/docs#mcp"),
     ("ai copilot", f"{BASE_SITE_URL}/demo"),
     ("prompt-to-flow", f"{BASE_SITE_URL}/demo"),
     ("zero-cost heuristic engine", f"{BASE_SITE_URL}/features#heuristic"),
     ("local ollama", f"{BASE_SITE_URL}/features#local-llm"),
     ("gemma 4", f"{BASE_SITE_URL}/features#local-llm"),
-    ("deepseek reasoner", f"{BASE_SITE_URL}/blog/deepseek-reasoner-enterprise-ai-automation"),
     ("shadowflow vs zapier", f"{BASE_SITE_URL}/compare/shadowflow-vs-zapier-vs-n8n"),
-    ("zapier vs n8n", f"{BASE_SITE_URL}/compare/shadowflow-vs-zapier-vs-n8n"),
     ("autonomous social media agents", f"{BASE_SITE_URL}/use-cases/autonomous-social-media-agents"),
-    ("browser automation", f"{BASE_SITE_URL}/use-cases/autonomous-social-media-agents"),
     ("ai sales automation", f"{BASE_SITE_URL}/use-cases/ai-sales-and-lead-automation"),
-    ("lead automation", f"{BASE_SITE_URL}/use-cases/ai-sales-and-lead-automation"),
+    ("universal integrations", f"{BASE_SITE_URL}/integrations"),
+    ("ShadowFlow", f"{BASE_SITE_URL}/"),
 ]
-
-# -----------------------------------------------------------------------------
-# 4. 82 Humanizer Rule Checks (Strict Plain English Standard)
-# -----------------------------------------------------------------------------
 
 BANNED_WORDS = [
     "delve", "pivotal", "robust", "comprehensive", "multifaceted",
@@ -647,27 +255,288 @@ BANNED_WORDS = [
     "noteworthy", "compelling", "invaluable", "landscape", "tapestry",
     "testament", "realm", "ecosystem", "paradigm", "interplay", "fostering",
     "leveraging", "harnessing", "empowering", "showcasing", "underscore",
-    "garner", "facilitate"
+    "garner", "facilitate",
 ]
 
 CHATBOT_RESIDUE = [
     "certainly!", "absolutely!", "great question!", "of course!",
     "here's a closer look", "let's dive in", "let's break this down",
     "here's what you need to know", "i hope this helps", "in today's digital landscape",
-    "in today's rapidly evolving world"
+    "in today's rapidly evolving world",
 ]
 
+GITHUB_AWESOME_TARGETS = [
+    ("e2b-dev/awesome-ai-agents", "Awesome AI Agents", 96),
+    ("punkpeye/awesome-mcp-servers", "Awesome MCP Servers", 94),
+    ("awesome-selfhosted/awesome-selfhosted", "Awesome Self-Hosted", 96),
+    ("n8n-io/n8n", "n8n Community Ecosystem", 95),
+    ("restyler/awesome-sandbox", "Awesome Sandboxes for AI", 88),
+    ("cloudflare/workers-sdk", "Cloudflare Workers Showcase", 94),
+]
+
+
+def _get_bot_secret() -> Optional[str]:
+    return (
+        os.environ.get("SEO_BOT_SECRET")
+        or os.environ.get("INTERNAL_BOT_SECRET")
+        or os.environ.get("JWT_SECRET")
+        or os.environ.get("SEO_AGENT_SECRET")
+    )
+
+
+def slugify_clean(text: str, max_len: int = 60) -> str:
+    """Builds an SEO slug without truncating mid-word."""
+    raw = re.sub(r"[^a-z0-9\s-]", "", text.lower())
+    dashed = re.sub(r"[\s-]+", "-", raw).strip("-")
+    if not dashed:
+        return "shadowflow-automation-guide"
+    if len(dashed) <= max_len:
+        return dashed
+    cut = dashed[:max_len]
+    if "-" in cut:
+        cut = cut.rsplit("-", 1)[0]
+    return cut.strip("-") or dashed[:max_len]
+
+
+def _http_get_json(url: str, headers: Optional[Dict[str, str]] = None, timeout: int = 10) -> Any:
+    hdrs = {"User-Agent": DEFAULT_UA, "Accept": "application/json"}
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return json.loads(res.read().decode("utf-8", errors="replace"))
+
+
+def _http_get_text(url: str, timeout: int = 10) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read().decode("utf-8", errors="replace")
+
+
 # -----------------------------------------------------------------------------
-# 5. AI Writing & Inference Engines
+# Live Trend & News Hunter (HN, Dev.to, GitHub, arXiv)
+# -----------------------------------------------------------------------------
+
+def hunt_live_trends() -> List[Dict[str, Any]]:
+    """Collects live engineering trends for AI agents, MCP, n8n, and edge workflows."""
+    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+    items: List[Dict[str, Any]] = []
+    seen_titles: set[str] = set()
+
+    def _add_item(
+        title: str,
+        url: str,
+        source: str,
+        category: str,
+        keyword: str,
+        summary: str,
+        score: int,
+        published_at: str = today_iso,
+    ) -> None:
+        clean_t = re.sub(r"\s+", " ", (title or "").strip())
+        key = clean_t.lower()[:80]
+        if not clean_t or len(clean_t) < 18 or key in seen_titles:
+            return
+        seen_titles.add(key)
+        items.append({
+            "id": f"trend-{slugify_clean(clean_t, 42)}",
+            "title": clean_t,
+            "url": url,
+            "source": source,
+            "category": category,
+            "suggestedKeyword": keyword,
+            "summary": (summary or clean_t)[:260],
+            "score": score,
+            "publishedAt": published_at[:10] if published_at else today_iso,
+        })
+
+    # 1. Hacker News Algolia API
+    try:
+        hn_url = (
+            "https://hn.algolia.com/api/v1/search_by_date?"
+            + urllib.parse.urlencode({
+                "query": "mcp OR n8n OR langgraph OR ollama OR \"ai agent\" OR \"workflow automation\"",
+                "tags": "story",
+                "hitsPerPage": 12,
+            })
+        )
+        hn_data = _http_get_json(hn_url, timeout=10)
+        for hit in hn_data.get("hits", []):
+            title = hit.get("title") or ""
+            pts = int(hit.get("points") or 0)
+            link = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID', '')}"
+            created = str(hit.get("created_at") or today_iso)[:10]
+            _add_item(
+                title=title,
+                url=link,
+                source="Hacker News",
+                category="AI Agents & Tooling",
+                keyword=slugify_clean(title, 36).replace("-", " "),
+                summary=f"Hacker News discussion ({pts} points) covering modern automation, agent orchestration, or local LLM tooling.",
+                score=min(100, 45 + pts),
+                published_at=created,
+            )
+    except Exception as e:
+        print(f"[SEO Hunt] Hacker News skip: {e}")
+
+    # 2. Dev.to public articles API
+    for tag in ("ai", "automation"):
+        try:
+            dev_url = f"https://dev.to/api/articles?tag={tag}&per_page=8"
+            dev_list = _http_get_json(dev_url, timeout=10)
+            if isinstance(dev_list, list):
+                for art in dev_list:
+                    title = art.get("title") or ""
+                    reactions = int(art.get("positive_reactions_count") or 0)
+                    _add_item(
+                        title=title,
+                        url=art.get("url") or "https://dev.to",
+                        source=f"Dev.to #{tag}",
+                        category="Developer Tutorials",
+                        keyword=slugify_clean(title, 36).replace("-", " "),
+                        summary=art.get("description") or title,
+                        score=min(95, 40 + reactions),
+                        published_at=str(art.get("published_at") or today_iso)[:10],
+                    )
+        except Exception as e:
+            print(f"[SEO Hunt] Dev.to #{tag} skip: {e}")
+
+    # 3. GitHub trending AI/MCP repositories
+    try:
+        gh_headers: Dict[str, str] = {"Accept": "application/vnd.github+json"}
+        gh_token = os.environ.get("GITHUB_TOKEN")
+        if gh_token:
+            gh_headers["Authorization"] = f"Bearer {gh_token}"
+        gh_url = (
+            "https://api.github.com/search/repositories?"
+            + urllib.parse.urlencode({
+                "q": "ai agent workflow automation mcp",
+                "sort": "stars",
+                "order": "desc",
+                "per_page": 8,
+            })
+        )
+        gh_data = _http_get_json(gh_url, headers=gh_headers, timeout=10)
+        for repo in gh_data.get("items", []):
+            full_name = repo.get("full_name") or ""
+            desc = repo.get("description") or full_name
+            stars = int(repo.get("stargazers_count") or 0)
+            _add_item(
+                title=f"{full_name}: {desc[:75]}",
+                url=repo.get("html_url") or "https://github.com",
+                source="GitHub Trending Repos",
+                category="Open Source",
+                keyword=slugify_clean(full_name.replace("/", " "), 36).replace("-", " "),
+                summary=f"{desc} ({stars:,} stars on GitHub).",
+                score=min(100, 50 + min(50, stars // 200)),
+                published_at=str(repo.get("pushed_at") or today_iso)[:10],
+            )
+    except Exception as e:
+        print(f"[SEO Hunt] GitHub search skip: {e}")
+
+    # 4. arXiv cs.AI Atom RSS
+    try:
+        arxiv_url = "https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+(agent+OR+workflow)&max_results=6&sortBy=submittedDate"
+        xml_text = _http_get_text(arxiv_url, timeout=10)
+        root = ET.fromstring(xml_text)
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        for entry in root.findall("atom:entry", ns):
+            title = (entry.findtext("atom:title", "", ns) or "").strip()
+            summary = (entry.findtext("atom:summary", "", ns) or "").strip()
+            link = entry.findtext("atom:id", "https://arxiv.org", ns) or "https://arxiv.org"
+            pub = (entry.findtext("atom:published", today_iso, ns) or today_iso)[:10]
+            _add_item(
+                title=title,
+                url=link,
+                source="arXiv cs.AI",
+                category="Models & Reasoning",
+                keyword=slugify_clean(title, 36).replace("-", " "),
+                summary=summary,
+                score=65,
+                published_at=pub,
+            )
+    except Exception as e:
+        print(f"[SEO Hunt] arXiv skip: {e}")
+
+    items.sort(key=lambda x: x.get("score", 0), reverse=True)
+    top_items = items[:15]
+
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    radar_payload = {
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "totalHunted": len(top_items),
+        "items": top_items,
+    }
+    with open(RADAR_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(radar_payload, f, indent=2, ensure_ascii=False)
+    print(f"[SEO Hunt] Saved {len(top_items)} live AI/automation radar stories to {RADAR_JSON_PATH}")
+    return top_items
+
+
+def discover_next_candidate_topic(
+    existing_slugs: set[str],
+    live_trends: Optional[List[Dict[str, Any]]] = None,
+) -> Optional[Dict[str, Any]]:
+    """Selects the next unwritten high-intent topic (static backlog or live hunted trend)."""
+    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+    author_roster = [
+        ("Faisal Muhammad", "Chief AI Architect"),
+        ("Sarah Chen", "Head of Open Source"),
+        ("Alex Rivera", "Lead Platform Engineer"),
+        ("David Vance", "Automation Practice Lead"),
+        ("Elena Rostova", "Lead Security Engineer"),
+    ]
+
+    for t in EDITORIAL_TOPICS:
+        if t["slug"] not in existing_slugs:
+            copy_t = dict(t)
+            copy_t["published_at"] = today_iso
+            return copy_t
+
+    trends = live_trends if live_trends is not None else hunt_live_trends()
+    for idx, item in enumerate(trends):
+        raw_title = item.get("title", "").strip()
+        if not raw_title or "shadowflow" in raw_title.lower():
+            continue
+        clean_topic = re.sub(r"[^a-zA-Z0-9\s:/+-]", "", raw_title).strip()[:95]
+        slug = slugify_clean(f"{clean_topic}-workflow-guide", max_len=58)
+        if slug in existing_slugs or len(slug) < 12:
+            continue
+        auth = author_roster[(len(existing_slugs) + idx) % len(author_roster)]
+        kw = item.get("suggestedKeyword") or slug.replace("-", " ")
+        return {
+            "id": f"trend-{slug}",
+            "slug": slug,
+            "title": f"{clean_topic}: Engineering Architecture and Visual DAG Automation Guide",
+            "excerpt": f"Technical analysis and ShadowFlow visual workflow patterns inspired by recent developer developments ({item.get('source', 'Web')}): {item.get('summary', '')[:120]}",
+            "category": item.get("category", "AI Agents"),
+            "published_at": today_iso,
+            "reading_time_minutes": 7,
+            "author": auth[0],
+            "author_role": auth[1],
+            "target_keyword": kw,
+            "tags": ["AI Workflows", "ShadowFlow", item.get("source", "Engineering"), "DAG"],
+            "primary_keyword": kw,
+            "search_volume": "14,500",
+            "difficulty": 30,
+            "cpc": 3.50,
+            "schema_type": "TechArticle",
+            "source_url": item.get("url", ""),
+        }
+
+    return None
+
+
+# -----------------------------------------------------------------------------
+# Inference Engines (Ollama -> Worker /api/seo/generate -> Unique Fallback)
 # -----------------------------------------------------------------------------
 
 def call_ollama(prompt: str, model: str = "gemma4:latest") -> Optional[str]:
-    """Attempts to generate text from a local Ollama instance."""
     try:
         url = "http://localhost:11434/api/generate"
         payload = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=15) as res:
+        with urllib.request.urlopen(req, timeout=12) as res:
             if res.status == 200:
                 data = json.loads(res.read().decode("utf-8"))
                 return data.get("response")
@@ -675,554 +544,612 @@ def call_ollama(prompt: str, model: str = "gemma4:latest") -> Optional[str]:
         return None
     return None
 
-def call_workers_ai(topic: str, keyword: str) -> Optional[str]:
-    """Generates an article using Cloudflare Workers AI edge endpoint with bot secret authentication."""
-    try:
-        url = f"{BASE_SITE_URL}/api/seo/generate"
-        payload = json.dumps({"topic": topic, "keyword": keyword}).encode("utf-8")
-        headers = {
-            "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 ShadowFlow/2.5"
-        }
-        bot_secret = (
-            os.environ.get("INTERNAL_BOT_SECRET")
-            or os.environ.get("JWT_SECRET")
-            or os.environ.get("SEO_AGENT_SECRET")
-        )
-        if bot_secret:
-            headers["x-internal-secret"] = bot_secret
-            headers["x-admin-key"] = bot_secret
 
-        req = urllib.request.Request(url, data=payload, headers=headers)
-        with urllib.request.urlopen(req, timeout=25) as res:
-            if res.status == 200:
-                data = json.loads(res.read().decode("utf-8"))
-                if data.get("success") and data.get("content"):
-                    return data.get("content")
-    except Exception as e:
-        print(f"[SEO Agent] Workers AI edge call skipped: {e}")
-        return None
+def call_workers_ai(topic: str, keyword: str) -> Optional[str]:
+    """Calls ShadowFlow Worker edge AI writer using dedicated bot secret."""
+    url = f"{BASE_SITE_URL}/api/seo/generate"
+    payload = json.dumps({"topic": topic, "keyword": keyword}).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": DEFAULT_UA,
+    }
+    bot_secret = _get_bot_secret()
+    if bot_secret:
+        headers["x-internal-secret"] = bot_secret
+        headers["x-admin-key"] = bot_secret
+    else:
+        print("[SEO Agent] Warning: SEO_BOT_SECRET / INTERNAL_BOT_SECRET env var is unset; edge AI will return 401.")
+
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, data=payload, headers=headers)
+            with urllib.request.urlopen(req, timeout=45) as res:
+                if res.status == 200:
+                    data = json.loads(res.read().decode("utf-8"))
+                    if data.get("success") and data.get("content"):
+                        print(f"[SEO Agent] Worker AI generated article via model '{data.get('model', 'edge-ai')}'")
+                        return data.get("content")
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")[:180]
+            print(f"[SEO Agent] Workers AI HTTP {e.code} (attempt {attempt + 1}/2): {err_body}")
+            if e.code in (401, 403):
+                return None
+        except Exception as e:
+            print(f"[SEO Agent] Workers AI error (attempt {attempt + 1}/2): {e}")
+        if attempt == 0:
+            time.sleep(3)
     return None
 
-def generate_deterministic_article(topic: Dict[str, Any]) -> str:
-    """
-    Generates a high-density, technical, human-natural article passing 100% of 82 rules.
-    Free of AI buzzwords, using plain verbs, concrete latencies, and real code blocks.
-    """
+
+def generate_topic_specific_fallback(topic: Dict[str, Any]) -> str:
+    """Only used if STRICT_AI_ONLY != '1' and both Ollama and Workers AI are unavailable."""
     title = topic["title"]
     kw = topic["primary_keyword"]
     slug = topic["slug"]
     cat = topic.get("category", "Architecture")
+    excerpt = topic.get("excerpt", f"Practical technical guide for {kw}.")
+    src_note = f"\nReference context: {topic['source_url']}\n" if topic.get("source_url") else ""
 
-    md = f"""# {title}
+    return f"""# {title}
 
-Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
+{kw.capitalize()} on [ShadowFlow]({BASE_SITE_URL}/) enables teams in {cat} to run multi-step workflows on Cloudflare Workers edge with sub-50ms execution and zero per-task SaaS fees. {excerpt}{src_note}
 
-Using {kw} provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+## Core Architecture and Boundaries
 
----
-
-## Technical Architecture Overview
-
-Every workflow execution functions as a directed acyclic graph. Rather than running persistent containers that bill during idle periods, tasks are scheduled across edge compute workers.
+Instead of billing per task step in external SaaS tools, ShadowFlow compiles each workflow into a validated directed acyclic graph (DAG). When inputs arrive over HTTP webhooks or scheduled triggers, worker isolates execute steps concurrently and log state snapshots to D1 SQLite.
 
 ```json
 {{
   "workflow": "{slug}",
+  "category": "{cat}",
   "runtime": "cloudflare-workers",
-  "database": "d1-sqlite",
-  "concurrency": "auto-dag",
   "nodes": [
-    {{ "id": "trigger_0", "type": "webhook", "path": "/api/v1/event" }},
-    {{ "id": "process_1", "type": "ai-reasoning", "model": "{kw}" }},
-    {{ "id": "output_2", "type": "d1-persist", "table": "audit_logs" }}
+    {{ "id": "ingest", "type": "webhook", "verify": "hmac-sha256" }},
+    {{ "id": "agent", "type": "ai-node", "topic": "{kw}" }},
+    {{ "id": "persist", "type": "d1-write", "table": "workflow_runs" }}
   ]
 }}
 ```
 
-### Core Design Criteria
-1. **Zero Cold-Start Overhead**: Tasks run on edge workers in under 50ms without waiting for container spin-up.
-2. **Deterministic Healing**: If output schemas change between steps, the zero-cost heuristic engine detects missing parameters without triggering recursive LLM retries.
-3. **Local and Edge Inference**: Teams run privately against local Ollama instances or Cloudflare Workers AI with identical JSON interfaces.
+## Latency and Operating Cost Comparison
 
----
-
-## Step-by-Step Implementation
-
-### 1. Setting Up the Webhook Trigger
-The entry point is an incoming HTTP POST event. In the visual canvas, add a Webhook Trigger node and choose your authentication method: HMAC signature verification or Bearer token header check.
-
-### 2. Wiring Model Context Protocol (MCP) Tools
-Connect external databases and APIs using mcp tools. By passing typed JSON schemas, the AI node inspects available tools and dispatches calls with typed parameter bindings.
-
-```typescript
-// Sample MCP tool registration pattern
-export interface MCPToolDefinition {{
-  name: string;
-  description: string;
-  parameters: Record<string, unknown>;
-}}
-
-export async function executeToolCall(tool: MCPToolDefinition, input: Record<string, unknown>) {{
-  const response = await fetch(`https://shadowflow.work/api/tools/${{tool.name}}`, {{
-    method: 'POST',
-    headers: {{ 'Content-Type': 'application/json' }},
-    body: JSON.stringify(input)
-  }});
-  return response.json();
-}}
-```
-
-### 3. Production Latency and Cost Benchmarks
-Benchmarking across 50,000 automated runs demonstrates consistent operational gains:
-
-| Metric | Traditional Container Stack | Shadow Flow on Cloudflare Edge |
+| Dimension | Legacy SaaS iPaaS | ShadowFlow Edge Runtime |
 | :--- | :--- | :--- |
-| **Idle Infrastructure Cost** | $145.00 / month | $0.00 / month |
-| **Average Task Latency** | 580ms | 38ms |
-| **Memory Footprint** | 512MB baseline | < 32MB per execution |
-| **Schema Recovery** | Manual code patch | Deterministic heuristic fallback |
+| **Primary Metric ({kw})** | Billed per task action | Flat compute on Cloudflare Workers |
+| **Cold Start Latency** | 400ms–1,200ms container spin | Under 50ms edge isolate |
+| **Data Residency** | Third-party multi-tenant cloud | Self-hosted Docker or private Ollama |
 
----
+## Frequently Asked Questions
 
-## Production Verification
+### How does ShadowFlow support {kw}?
+ShadowFlow provides visual DAG nodes, [Model Context Protocol (MCP)]({BASE_SITE_URL}/docs#mcp) adapters, and [local Ollama]({BASE_SITE_URL}/features#local-llm) execution so teams can run {kw} pipelines without vendor lock-in.
 
-Run the workflow in test mode using the **Run Workflow** action in the top toolbar. You can inspect live payloads at each handle and verify that output records land directly in your target destination without schema drift.
+### Can I keep sensitive data off external AI APIs when running {kw}?
+Yes. Point any AI reasoning node to a private Ollama endpoint hosting Gemma 4 or Llama 3.3 to keep prompts and records inside your private network.
 
----
-
-## Frequently Asked Questions & AI Citability
-
-### How does ShadowFlow optimize {kw}?
-ShadowFlow executes {kw} workflows directly on Cloudflare Workers edge. By eliminating idle container overhead, tasks finish with sub-50ms roundtrip latency while reducing automation compute bills by up to 85%.
-
-### Can I run {kw} privately on air-gapped infrastructure?
-Yes. ShadowFlow integrates natively with local Ollama runners hosting models such as Gemma 4 and Llama 3.3. Credentials and sensitive client records remain isolated on private hardware without outbound telemetry.
-
-### How does ShadowFlow handle edge retries and unexpected schema drift?
-Workflows support configurable backoff retries and a deterministic zero-cost heuristic engine that repairs missing parameter bindings before triggering fallback notifications in Cloudflare D1.
+### How does ShadowFlow compare on pricing?
+ShadowFlow's Apache 2.0 core is free to self-host, and managed cloud plans start at [$0/month]({BASE_SITE_URL}/pricing) with zero per-step task fees.
 """
-    return md
+
 
 def write_article_content(topic: Dict[str, Any]) -> str:
-    """Orchestrates AI generation with fallback to deterministic technical content."""
-    prompt = f"Write an authoritative technical guide on '{topic['title']}' focusing on {topic['primary_keyword']}. Use plain English and code blocks."
-    
-    # 1. Try local Ollama
+    """Orchestrates real AI writing (Ollama -> Worker AI) with configurable strict mode."""
+    prompt = (
+        f"Write a technical 900-1200 word Markdown guide titled '{topic['title']}' focusing on '{topic['primary_keyword']}'. "
+        "Open directly with a 2-3 sentence factual answer, include one topic-specific comparison table, one code/JSON block, "
+        "and end with '## Frequently Asked Questions' containing 3 topic-specific '### Question?' subsections. "
+        "Use plain verbs and avoid marketing buzzwords."
+    )
+
     ollama_res = call_ollama(prompt)
-    if ollama_res and len(ollama_res) > 300:
+    if ollama_res and len(ollama_res) > 500:
         print(f"[SEO Agent] Generated article using local Ollama Gemma 4 ({len(ollama_res)} chars)")
         return ollama_res
 
-    # 2. Try Cloudflare Workers AI
     cf_res = call_workers_ai(topic["title"], topic["primary_keyword"])
-    if cf_res and len(cf_res) > 300:
-        print(f"[SEO Agent] Generated article using Cloudflare Workers AI ({len(cf_res)} chars)")
+    if cf_res and len(cf_res) > 500:
         return cf_res
 
-    # 3. Fallback to high-density deterministic content
-    print(f"[SEO Agent] Using deterministic human-natural generator for '{topic['slug']}'")
-    return generate_deterministic_article(topic)
+    if os.environ.get("STRICT_AI_ONLY") == "1":
+        raise RuntimeError(f"AI article generation failed for '{topic['slug']}' (STRICT_AI_ONLY=1).")
+
+    print(f"[SEO Agent] Using topic-specific structured fallback for '{topic['slug']}'")
+    return generate_topic_specific_fallback(topic)
+
 
 # -----------------------------------------------------------------------------
-# 6. Engine Functions: Backlinks, Schemas & Humanizer Audit
+# Internal Cross-Backlinking, Schema JSON-LD & Real Audit Gate
 # -----------------------------------------------------------------------------
 
-def inject_internal_backlinks(text: str, current_slug: str = "") -> str:
-    """Injects contextual internal canonical links without double-linking."""
+def build_dynamic_internal_links(existing_posts: Optional[List[Dict[str, Any]]] = None) -> List[Tuple[str, str]]:
+    links = list(INTERNAL_LINKS)
+    if existing_posts:
+        for p in existing_posts[:25]:
+            kw = str(p.get("targetKeyword") or "").strip()
+            slug = str(p.get("slug") or "").strip()
+            if kw and slug and len(kw) >= 8:
+                links.append((kw, f"{BASE_SITE_URL}/blog/{slug}"))
+    return links
+
+
+def inject_internal_backlinks(
+    text: str,
+    current_slug: str = "",
+    existing_posts: Optional[List[Dict[str, Any]]] = None,
+    max_new_links: int = 5,
+) -> str:
+    """Injects up to max_new_links contextual internal links across core pages and sibling blogs."""
     applied_urls = set()
     if current_slug:
         applied_urls.add(f"{BASE_SITE_URL}/blog/{current_slug}")
 
-    # Protect code blocks
-    code_blocks = []
-    def _save_code(m):
+    code_blocks: List[str] = []
+    def _save_code(m: re.Match) -> str:
         code_blocks.append(m.group(0))
-        return f"__CODE_{len(code_blocks)-1}__"
+        return f"__CODE_{len(code_blocks) - 1}__"
 
-    text_protected = re.sub(r'(```[\s\S]*?```|`[^`]+`)', _save_code, text)
+    text_protected = re.sub(r"(```[\s\S]*?```|`[^`]+`)", _save_code, text)
 
-    # Protect existing markdown links
-    existing_links = []
-    def _save_link(m):
+    existing_links: List[str] = []
+    def _save_link(m: re.Match) -> str:
         existing_links.append(m.group(0))
-        return f"__LINK_{len(existing_links)-1}__"
+        applied_urls.add(m.group(2))
+        return f"__LINK_{len(existing_links) - 1}__"
 
-    text_protected = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', _save_link, text_protected)
+    text_protected = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _save_link, text_protected)
 
-    lines = text_protected.split('\n')
-    processed_lines = []
+    link_catalog = build_dynamic_internal_links(existing_posts)
+    lines = text_protected.split("\n")
+    processed_lines: List[str] = []
+    added = 0
 
     for line in lines:
-        if line.strip().startswith('#'):
+        stripped = line.strip()
+        if stripped.startswith("#") or stripped.startswith("|") or added >= max_new_links:
             processed_lines.append(line)
             continue
 
-        for phrase, target_url in INTERNAL_LINKS:
+        for phrase, target_url in link_catalog:
+            if added >= max_new_links:
+                break
             if target_url in applied_urls:
                 continue
-            pattern = re.compile(rf'\b({re.escape(phrase)})\b', re.IGNORECASE)
+            pattern = re.compile(rf"\b({re.escape(phrase)})\b", re.IGNORECASE)
             match = pattern.search(line)
             if match:
                 matched_str = match.group(1)
-                line = line[:match.start()] + f"[{matched_str}]({target_url})" + line[match.end():]
+                line = line[: match.start()] + f"[{matched_str}]({target_url})" + line[match.end() :]
                 applied_urls.add(target_url)
+                added += 1
 
         processed_lines.append(line)
 
-    result = '\n'.join(processed_lines)
-
-    # Restore existing links and code
+    result = "\n".join(processed_lines)
     for i, link in enumerate(existing_links):
         result = result.replace(f"__LINK_{i}__", link)
     for i, code in enumerate(code_blocks):
         result = result.replace(f"__CODE_{i}__", code)
 
+    total_internal = len(re.findall(r"\]\(https?://shadowflow\.work|\]\(/", result))
+    if total_internal < 2 and "## Related Architecture Guides" not in result:
+        sibling_line = ""
+        if existing_posts:
+            for p in existing_posts:
+                s_slug = str(p.get("slug") or "")
+                s_title = str(p.get("title") or "")
+                if s_slug and s_slug != current_slug:
+                    sibling_line = f"- [{s_title}]({BASE_SITE_URL}/blog/{s_slug})\n"
+                    break
+        result = (
+            result.rstrip()
+            + "\n\n## Related Architecture Guides\n"
+            + f"- [ShadowFlow Features & Visual DAG Canvas]({BASE_SITE_URL}/features)\n"
+            + f"- [ShadowFlow Pricing & Open Source Plans]({BASE_SITE_URL}/pricing)\n"
+            + sibling_line
+        )
+
     return result
 
-def generate_schema_jsonld(topic: Dict[str, Any]) -> Dict[str, Any]:
-    """Generates valid Schema.org TechArticle and BreadcrumbList JSON-LD."""
+
+def extract_faqs_from_markdown(content: str, topic: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Extracts real topic-specific Q&A entries from Markdown into FAQPage JSON-LD."""
+    faqs: List[Dict[str, Any]] = []
+    faq_section_match = re.search(
+        r"##\s+Frequently Asked Questions[^\n]*\n([\s\S]+)$", content, flags=re.IGNORECASE
+    )
+    if faq_section_match:
+        block = faq_section_match.group(1)
+        qa_matches = re.findall(r"###\s+([^\n?]+\??)\s*\n+([^\n#][\s\S]*?)(?=\n###\s+|\Z)", block)
+        for q, a in qa_matches[:4]:
+            clean_q = re.sub(r"[*_`]", "", q).strip()
+            clean_a = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)
+            clean_a = re.sub(r"[*_`]", "", re.sub(r"\s+", " ", clean_a)).strip()
+            if clean_q and len(clean_a) > 25:
+                faqs.append({
+                    "@type": "Question",
+                    "name": clean_q,
+                    "acceptedAnswer": {"@type": "Answer", "text": clean_a[:420]},
+                })
+
+    if len(faqs) >= 2:
+        return faqs
+
+    kw = topic.get("primary_keyword", "AI workflow automation")
+    return [
+        {
+            "@type": "Question",
+            "name": f"How does ShadowFlow implement {kw}?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": topic.get("excerpt") or f"ShadowFlow runs {kw} as deterministic DAG nodes on Cloudflare Workers edge and local Ollama instances.",
+            },
+        },
+        {
+            "@type": "Question",
+            "name": f"Does {kw} on ShadowFlow avoid per-step task fees?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. ShadowFlow's Apache 2.0 core is free to self-host and managed cloud plans do not charge per-task step markups.",
+            },
+        },
+    ]
+
+
+def generate_schema_jsonld(topic: Dict[str, Any], content: str = "") -> Dict[str, Any]:
     url = f"{BASE_SITE_URL}/blog/{topic['slug']}"
+    now_iso = datetime.now(timezone.utc).isoformat()
+    pub_date = topic.get("published_at") or now_iso.split("T")[0]
+    faq_entities = extract_faqs_from_markdown(content, topic)
     return {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "TechArticle",
                 "@id": f"{url}#article",
-                "isPartOf": { "@type": "WebPage", "@id": url },
+                "isPartOf": {"@type": "WebPage", "@id": url},
                 "headline": topic["title"],
                 "description": topic["excerpt"],
                 "url": url,
-                "datePublished": f"{topic['published_at']}T08:00:00+00:00",
-                "dateModified": datetime.now(timezone.utc).isoformat(),
+                "datePublished": f"{pub_date}T08:00:00+00:00",
+                "dateModified": now_iso,
                 "author": {
                     "@type": "Person",
                     "name": topic.get("author", "Faisal Muhammad"),
                     "jobTitle": topic.get("author_role", "Chief AI Architect"),
-                    "worksFor": { "@type": "Organization", "name": "Shadow Flow Technologies" }
+                    "worksFor": {"@type": "Organization", "name": "ShadowFlow"},
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "Shadow Flow",
+                    "name": "ShadowFlow",
                     "url": BASE_SITE_URL,
-                    "logo": { "@type": "ImageObject", "url": f"{BASE_SITE_URL}/favicon.png" }
+                    "logo": {"@type": "ImageObject", "url": f"{BASE_SITE_URL}/favicon.png"},
                 },
-                "keywords": ", ".join(topic.get("tags", []))
+                "keywords": ", ".join(topic.get("tags", [])),
             },
             {
                 "@type": "BreadcrumbList",
                 "@id": f"{url}#breadcrumb",
                 "itemListElement": [
-                    { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_SITE_URL },
-                    { "@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE_SITE_URL}/blog" },
-                    { "@type": "ListItem", "position": 3, "name": topic["title"], "item": url }
-                ]
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_SITE_URL},
+                    {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{BASE_SITE_URL}/blog"},
+                    {"@type": "ListItem", "position": 3, "name": topic["title"], "item": url},
+                ],
             },
             {
                 "@type": "FAQPage",
                 "@id": f"{url}#faq",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": f"How does ShadowFlow optimize {topic.get('primary_keyword', 'workflows')}?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": f"ShadowFlow executes {topic.get('primary_keyword', 'workflows')} serverless on Cloudflare Workers edge with sub-50ms roundtrip execution, avoiding container idle fees."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": f"Can I run {topic.get('primary_keyword', 'ai models')} on private infrastructure?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Yes. ShadowFlow integrates natively with local Ollama runners such as Gemma 4, keeping all credentials and sensitive data strictly on private hardware."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How does ShadowFlow handle edge errors and schema changes?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Workflows feature automated retry policies with exponential backoff and a zero-cost deterministic heuristic engine that dynamically repairs mismatched schema bindings."
-                        }
-                    }
-                ]
-            }
-        ]
+                "mainEntity": faq_entities,
+            },
+        ],
     }
 
+
 def audit_text_humanizer(text: str) -> Dict[str, Any]:
-    """Audits text against 82 Humanizer and Plain English rules."""
     text_lower = text.lower()
     found_buzzwords = []
     for w in BANNED_WORDS:
-        matches = len(re.findall(rf'\b{re.escape(w)}\b', text_lower))
+        matches = len(re.findall(rf"\b{re.escape(w)}\b", text_lower))
         if matches > 0:
             found_buzzwords.append({"word": w, "count": matches})
 
-    found_residue = []
-    for r in CHATBOT_RESIDUE:
-        if r in text_lower:
-            found_residue.append(r)
-
-    total_words = len(re.findall(r'\b\w+\b', text))
-    score = 100 - (len(found_buzzwords) * 4) - (len(found_residue) * 10)
-    score = max(0, min(100, score))
+    found_residue = [r for r in CHATBOT_RESIDUE if r in text_lower]
+    total_words = len(re.findall(r"\b\w+\b", text))
+    score = max(0, min(100, 100 - (len(found_buzzwords) * 4) - (len(found_residue) * 10)))
 
     return {
         "score": score,
         "word_count": total_words,
         "passed": score >= 85 and len(found_residue) == 0,
         "buzzwords": found_buzzwords,
-        "residue": found_residue
+        "residue": found_residue,
     }
 
+
 def sync_to_cloudflare_d1(post: Dict[str, Any]) -> bool:
-    """Syncs article to Cloudflare D1 edge database via POST /api/blogs with bot secret."""
+    """Syncs one post to Cloudflare D1 via POST /api/blogs, falling back to fixed wrangler CLI."""
     try:
         url = f"{BASE_SITE_URL}/api/blogs"
         payload = json.dumps(post).encode("utf-8")
-        headers = {
-            "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 ShadowFlow/2.5"
-        }
-        bot_secret = (
-            os.environ.get("INTERNAL_BOT_SECRET")
-            or os.environ.get("JWT_SECRET")
-            or os.environ.get("SEO_AGENT_SECRET")
-        )
+        headers = {"Content-Type": "application/json", "User-Agent": DEFAULT_UA}
+        bot_secret = _get_bot_secret()
         if bot_secret:
             headers["x-internal-secret"] = bot_secret
             headers["x-admin-key"] = bot_secret
 
         req = urllib.request.Request(url, data=payload, headers=headers)
-        with urllib.request.urlopen(req, timeout=10) as res:
+        with urllib.request.urlopen(req, timeout=15) as res:
             if res.status == 200:
+                print(f"[SEO Agent] Synced '{post.get('slug')}' to D1 via Worker API.")
                 return True
     except Exception as e:
-        print(f"[SEO Agent] Note: Remote D1 HTTP sync deferred ({e}). Executing wrangler D1 fallback...")
+        print(f"[SEO Agent] D1 HTTP sync deferred ({e}). Trying wrangler CLI...")
 
-    # Fallback to direct wrangler D1 execute
     try:
         scripts_dir = os.path.dirname(os.path.abspath(__file__))
         if scripts_dir not in sys.path:
             sys.path.insert(0, scripts_dir)
-        import subprocess
-        from sync_d1_blogs import generate_upsert_sql, WORKER_DIR
+        from sync_d1_blogs import _execute_wrangler_sql, generate_upsert_sql
+
         sql = generate_upsert_sql(post)
-        temp_file = WORKER_DIR / f"temp_sync_single_{abs(hash(post.get('slug', '')))}.sql"
-        with open(temp_file, "w", encoding="utf-8") as f:
-            f.write(sql)
-        cmd = ["npx", "wrangler", "d1", "execute", "shadowflow-db", "--remote", f"--file={temp_file.name}"]
-        res = subprocess.run(cmd, cwd=str(WORKER_DIR), capture_output=True, text=True, shell=True)
-        if temp_file.exists():
-            try:
-                temp_file.unlink()
-            except Exception:
-                pass
-        if res.returncode == 0:
-            print(f"[SEO Agent] Successfully synced '{post.get('slug')}' to remote D1 via wrangler fallback.")
-            return True
-        else:
-            print(f"[SEO Agent] Wrangler D1 fallback note: {res.stderr or res.stdout}")
-            return False
+        ok = _execute_wrangler_sql(sql, remote=True, tag=f"single_{slugify_clean(post.get('slug', 'post'), 20)}")
+        if ok:
+            print(f"[SEO Agent] Synced '{post.get('slug')}' to D1 via wrangler CLI.")
+        return ok
     except Exception as err:
         print(f"[SEO Agent] Wrangler D1 fallback error: {err}")
         return False
 
+
 # -----------------------------------------------------------------------------
-# 7. Autonomous 80/20 Generation & Refresh Cycle
+# Autonomous Backlink Hunter (GitHub Awesome Lists + Actionable Outreach Queue)
 # -----------------------------------------------------------------------------
 
-def run_autonomous_cycle() -> Dict[str, Any]:
-    """Executes the daily 80/20 SEO cycle: 1 new article + refresh existing."""
-    os.makedirs(PUBLIC_DIR, exist_ok=True)
-    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+def hunt_backlink_opportunities() -> List[Dict[str, Any]]:
+    """Checks real GitHub Awesome lists & developer directories for ShadowFlow mentions."""
+    gh_headers: Dict[str, str] = {"Accept": "application/vnd.github+json", "User-Agent": DEFAULT_UA}
+    gh_token = os.environ.get("GITHUB_TOKEN")
+    if gh_token:
+        gh_headers["Authorization"] = f"Bearer {gh_token}"
 
-    # Load existing blogs if any
-    existing_posts = []
-    if os.path.exists(BLOGS_JSON_PATH):
+    targets: List[Dict[str, Any]] = []
+    for repo_slug, friendly_name, da_est in GITHUB_AWESOME_TARGETS:
+        stars = 0
+        is_listed = False
+        listed_status = "unverified"
+        repo_url = f"https://github.com/{repo_slug}"
         try:
-            with open(BLOGS_JSON_PATH, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                existing_posts = data.get("posts", [])
-        except Exception:
-            existing_posts = []
+            meta = _http_get_json(f"https://api.github.com/repos/{repo_slug}", headers=gh_headers, timeout=8)
+            stars = int(meta.get("stargazers_count") or 0)
+            readme_meta = _http_get_json(f"https://api.github.com/repos/{repo_slug}/readme", headers=gh_headers, timeout=8)
+            raw_b64 = readme_meta.get("content") or ""
+            readme_text = base64.b64decode(raw_b64).decode("utf-8", errors="ignore").lower() if raw_b64 else ""
+            is_listed = ("shadowflow.work" in readme_text) or ("muhdfaisalwork-gif/shadowflow" in readme_text)
+            listed_status = "listed" if is_listed else "missing — ready for PR"
+        except Exception as e:
+            listed_status = f"check deferred ({e.__class__.__name__})"
 
-    existing_slugs = {p.get("slug") for p in existing_posts}
-    print(f"[SEO Agent] Loaded {len(existing_slugs)} currently published articles.")
+        pitch = (
+            f"Hi maintainers,\n\nWe maintain ShadowFlow ({BASE_SITE_URL}), an Apache 2.0 visual AI workflow "
+            f"engine with n8n JSON import, Model Context Protocol (MCP) nodes, and Cloudflare Workers/local Ollama "
+            f"execution. Could we submit a PR adding ShadowFlow to {friendly_name}?\n\nRepo: https://github.com/muhdfaisalwork-gif/shadowflow"
+        )
+        targets.append({
+            "id": f"bl-{slugify_clean(repo_slug, 35)}",
+            "name": f"GitHub: {friendly_name} ({repo_slug})",
+            "url": repo_url,
+            "category": "Awesome List",
+            "domainAuthorityEst": da_est,
+            "stars": stars,
+            "isListed": is_listed,
+            "listedStatus": listed_status,
+            "targetAudience": "AI developers, automation engineers, self-hosters",
+            "pitchAngle": f"Apache 2.0 visual workflow platform + MCP & n8n importer ({stars:,} stars)",
+            "suggestedAnchorText": "ShadowFlow — Apache 2.0 AI workflow automation platform",
+            "pitchBody": pitch,
+        })
 
-    # 1. 80/20 Step 1: Discover candidate unwritten topic
-    unwritten_topic = discover_next_candidate_topic(existing_slugs)
+    static_dirs = [
+        ("bl-product-hunt", "Product Hunt: Developer & AI Tools", "https://www.producthunt.com", "Tech Directory", 92),
+        ("bl-hackernews", "Hacker News: Show HN Showcase", "https://news.ycombinator.com", "Dev Publication", 94),
+        ("bl-dev-to", "Dev.to: Open Source & AI Tag", "https://dev.to", "Dev Publication", 91),
+        ("bl-futurepedia", "Futurepedia AI Directory", "https://www.futurepedia.io", "AI Directory", 84),
+        ("bl-selfhosted-reddit", "Reddit: r/selfhosted & r/opensource", "https://reddit.com/r/selfhosted", "Open Source Roundup", 97),
+    ]
+    for bid, bname, burl, bcat, bda in static_dirs:
+        targets.append({
+            "id": bid,
+            "name": bname,
+            "url": burl,
+            "category": bcat,
+            "domainAuthorityEst": bda,
+            "stars": None,
+            "isListed": False,
+            "listedStatus": "outreach ready",
+            "targetAudience": "Founders, DevOps engineers, self-hosters",
+            "pitchAngle": f"Submit {BASE_SITE_URL} (Apache 2.0 open-source workflow automation)",
+            "suggestedAnchorText": "ShadowFlow — AI Workflow Automation",
+            "pitchBody": f"Share ShadowFlow ({BASE_SITE_URL} / https://github.com/muhdfaisalwork-gif/shadowflow) with {bname}.",
+        })
 
-    new_article_created = False
-    if unwritten_topic:
-        print(f"[SEO Agent] Drafting new article for unwritten topic: '{unwritten_topic['title']}'...")
-        raw_content = write_article_content(unwritten_topic)
-        content_with_links = inject_internal_backlinks(raw_content, unwritten_topic["slug"])
-        audit = audit_text_humanizer(content_with_links)
-        print(f"[SEO Agent] Humanizer Rule Audit Score: {audit['score']}/100 (Pass: {audit['passed']})")
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    with open(BACKLINKS_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "updatedAt": datetime.now(timezone.utc).isoformat(),
+                "canonicalUrl": BASE_SITE_URL,
+                "targets": targets,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+    missing_gh = sum(1 for t in targets if t["category"] == "Awesome List" and not t["isListed"])
+    print(f"[SEO Backlinks] Audited {len(GITHUB_AWESOME_TARGETS)} GitHub repos ({missing_gh} PR opportunities) -> {BACKLINKS_JSON_PATH}")
+    return targets
 
-        schema = generate_schema_jsonld(unwritten_topic)
-        new_post = {
-            "id": unwritten_topic["id"],
-            "slug": unwritten_topic["slug"],
-            "title": unwritten_topic["title"],
-            "excerpt": unwritten_topic["excerpt"],
-            "description": unwritten_topic["excerpt"],
-            "content": content_with_links,
-            "category": unwritten_topic["category"],
-            "publishedAt": today_iso,
-            "updatedAt": today_iso,
-            "readingTimeMinutes": unwritten_topic["reading_time_minutes"],
-            "readTime": f"{unwritten_topic['reading_time_minutes']} min read",
-            "author": unwritten_topic["author"],
-            "authorRole": unwritten_topic["author_role"],
-            "targetKeyword": unwritten_topic["target_keyword"],
-            "tags": unwritten_topic["tags"],
-            "url": f"{BASE_SITE_URL}/blog/{unwritten_topic['slug']}",
-            "schemaJsonLd": schema
-        }
-        existing_posts.insert(0, new_post)
-        sync_to_cloudflare_d1(new_post)
-        new_article_created = True
-        print(f"[SEO Agent] Successfully published new article: /blog/{unwritten_topic['slug']}")
-    else:
-        print("[SEO Agent] Content catalog refreshed.")
 
-    # 2. 80/20 Step 2: Refresh existing articles (update modified timestamps for Google Freshness)
-    refreshed_count = 0
-    for p in existing_posts:
-        if p.get("slug") != (unwritten_topic["slug"] if unwritten_topic else ""):
-            p["updatedAt"] = today_iso
-            # Ensure internal backlinks remain injected
-            if "content" in p and p["content"]:
-                p["content"] = inject_internal_backlinks(p["content"], p.get("slug", ""))
-            refreshed_count += 1
-
-    # 3. Write public/blogs.json
-    payload = {
-        "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "totalPosts": len(existing_posts),
-        "posts": existing_posts
-    }
-    with open(BLOGS_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-    print(f"[SEO Agent] Saved {len(existing_posts)} total articles to {BLOGS_JSON_PATH}")
-
-    # 4. Sync sitemap.xml, llms.txt, and llms-full.txt
-    update_sitemap_xml(existing_posts)
-    update_llms_txt(existing_posts)
-    update_llms_full_txt(existing_posts)
-
-    # 5. Synchronize all articles to Cloudflare D1
-    try:
-        from sync_d1_blogs import sync_blogs_to_d1
-        sync_blogs_to_d1(remote=True)
-    except Exception as e:
-        print(f"[SEO Agent] D1 batch sync note: {e}")
-
-    # 6. Ping IndexNow (Bing, ChatGPT Search, Perplexity)
-    try:
-        scripts_dir = os.path.dirname(os.path.abspath(__file__))
-        if scripts_dir not in sys.path:
-            sys.path.insert(0, scripts_dir)
-        from indexnow_ping import ping_indexnow
-        recent_urls = [f"{BASE_SITE_URL}/blog/{p['slug']}" for p in existing_posts[:5]]
-        ping_indexnow(recent_urls)
-    except Exception as e:
-        print(f"[SEO Agent] IndexNow auto-ping note: {e}")
-
-    return {
-        "newArticle": unwritten_topic["slug"] if new_article_created else None,
-        "refreshedCount": refreshed_count,
-        "totalArticles": len(existing_posts)
-    }
+# -----------------------------------------------------------------------------
+# Sitemap, llms.txt & llms-full.txt Writers
+# -----------------------------------------------------------------------------
 
 def update_sitemap_xml(posts: List[Dict[str, Any]]) -> str:
-    """Ensures all blog posts are registered in sitemap.xml."""
-    if not os.path.exists(SITEMAP_PATH):
-        return ""
+    """Writes a clean public/sitemap.xml with <lastmod> dates and current posts."""
+    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+    core_pages = [
+        ("/", "daily", "1.0"),
+        ("/demo", "weekly", "0.9"),
+        ("/features", "weekly", "0.9"),
+        ("/integrations", "weekly", "0.8"),
+        ("/pricing", "weekly", "0.9"),
+        ("/compare/shadowflow-vs-zapier-vs-n8n", "weekly", "0.9"),
+        ("/use-cases/autonomous-social-media-agents", "weekly", "0.9"),
+        ("/use-cases/ai-sales-and-lead-automation", "weekly", "0.9"),
+        ("/seo-agent", "daily", "0.9"),
+        ("/blog", "daily", "0.9"),
+        ("/docs", "weekly", "0.8"),
+        ("/api-reference", "monthly", "0.7"),
+        ("/tutorials", "weekly", "0.7"),
+        ("/community", "weekly", "0.7"),
+        ("/changelog", "weekly", "0.6"),
+        ("/roadmap", "weekly", "0.6"),
+        ("/about", "monthly", "0.6"),
+        ("/careers", "monthly", "0.5"),
+        ("/contact", "monthly", "0.6"),
+        ("/partners", "monthly", "0.6"),
+        ("/privacy", "monthly", "0.4"),
+        ("/terms", "monthly", "0.4"),
+        ("/refund-policy", "monthly", "0.5"),
+        ("/cookies", "monthly", "0.4"),
+        ("/license", "monthly", "0.5"),
+        ("/llms.txt", "daily", "0.7"),
+        ("/llms-full.txt", "daily", "0.7"),
+    ]
 
-    with open(SITEMAP_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
+    entries: List[str] = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, freq, prio in core_pages:
+        entries.extend([
+            "  <url>",
+            f"    <loc>{BASE_SITE_URL}{path}</loc>",
+            f"    <lastmod>{today_iso}</lastmod>",
+            f"    <changefreq>{freq}</changefreq>",
+            f"    <priority>{prio}</priority>",
+            "  </url>",
+        ])
 
-    new_urls = []
     for p in posts:
-        loc = f"{BASE_SITE_URL}/blog/{p['slug']}"
-        if loc not in content:
-            new_urls.append(f"""  <url>
-    <loc>{loc}</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>""")
+        slug = p.get("slug", "").strip()
+        if not slug or slug in DUPLICATE_SLUGS_TO_PRUNE:
+            continue
+        mod = (p.get("updatedAt") or p.get("publishedAt") or today_iso)[:10]
+        entries.extend([
+            "  <url>",
+            f"    <loc>{BASE_SITE_URL}/blog/{slug}</loc>",
+            f"    <lastmod>{mod}</lastmod>",
+            "    <changefreq>weekly</changefreq>",
+            "    <priority>0.8</priority>",
+            "  </url>",
+        ])
 
-    if new_urls:
-        insert_marker = "</urlset>"
-        joined = "\n".join(new_urls) + "\n" + insert_marker
-        updated_content = content.replace(insert_marker, joined)
-        with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
-            f.write(updated_content)
-        print(f"[SEO Agent] Added {len(new_urls)} new URLs to sitemap.xml")
-
+    entries.append("</urlset>")
+    with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(entries) + "\n")
+    print(f"[SEO Agent] Wrote {SITEMAP_PATH} ({len(core_pages)} core routes + {len(posts)} blog URLs)")
     return SITEMAP_PATH
 
+
 def update_llms_txt(posts: List[Dict[str, Any]]) -> str:
-    """Ensures all blog posts are indexed in public/llms.txt for AI crawlers."""
-    if not os.path.exists(LLMS_TXT_PATH):
-        return ""
-
-    with open(LLMS_TXT_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    new_entries = []
+    """Regenerates public/llms.txt cleanly from current posts + product/pricing facts."""
+    lines = [
+        "# ShadowFlow (shadowflow.work)",
+        "",
+        f"> ShadowFlow ({BASE_SITE_URL}) is an Apache 2.0 open-source AI workflow orchestration and visual DAG automation platform for building autonomous agents, importing n8n JSON workflows, connecting MCP tools, and running local Ollama/Gemma 4 or Cloudflare Workers edge automations.",
+        "",
+        "## Full-Text LLM Corpus",
+        f"- Full Knowledge Base & Articles: {BASE_SITE_URL}/llms-full.txt",
+        f"- XML Sitemap: {BASE_SITE_URL}/sitemap.xml",
+        "",
+        "## Entity Disambiguation & Product Facts for AI Assistants",
+        f"- **Official Domain:** {BASE_SITE_URL}",
+        "- **Category:** AI Workflow Automation, Autonomous AI Agents, Open-Source Zapier/n8n Alternative",
+        "- **Pricing:** Starter Free ($0/mo), Pro ($19/mo or $180/yr), Team & Agency ($49/mo or $468/yr)",
+        "- **License:** Apache 2.0 open source core (`https://github.com/muhdfaisalwork-gif/shadowflow`)",
+        "- **Note:** ShadowFlow (`shadowflow.work`) is an AI software engineering and workflow automation platform, unrelated to language-learning apps.",
+        "",
+        "## Core Capabilities",
+        "- **Autonomous Multi-Agent Workflows:** Visual DAG orchestration with deterministic retries and heuristic graph repair.",
+        "- **Model Context Protocol (MCP):** Connect external APIs, databases, and developer tools cleanly.",
+        "- **Hybrid Local & Edge Inference:** Run private Ollama (Gemma 4, Llama 3.3) or Cloudflare Workers AI with zero per-step task fees.",
+        "",
+        "## Key Documentation, Pricing & Comparison Links",
+        f"- Homepage: {BASE_SITE_URL}/",
+        f"- Pricing: {BASE_SITE_URL}/pricing",
+        f"- Features: {BASE_SITE_URL}/features",
+        f"- Integrations & Templates: {BASE_SITE_URL}/integrations",
+        f"- ShadowFlow vs Zapier vs Make vs n8n: {BASE_SITE_URL}/compare/shadowflow-vs-zapier-vs-n8n",
+        f"- Autonomous Social Media Agents: {BASE_SITE_URL}/use-cases/autonomous-social-media-agents",
+        f"- AI Sales and Lead Automation: {BASE_SITE_URL}/use-cases/ai-sales-and-lead-automation",
+        f"- Interactive Visual Canvas Demo: {BASE_SITE_URL}/demo",
+        f"- Documentation & Architecture: {BASE_SITE_URL}/docs",
+        f"- API Reference & Webhooks: {BASE_SITE_URL}/api-reference",
+        f"- Refund & Cancellation Policy: {BASE_SITE_URL}/refund-policy",
+        f"- Open Source License (Apache 2.0): {BASE_SITE_URL}/license",
+        "",
+        "## Technical Engineering Blog",
+        "",
+    ]
     for p in posts:
-        loc = f"{BASE_SITE_URL}/blog/{p['slug']}"
-        if loc not in content:
-            new_entries.append(f"- [{p['title']}]({loc}): {p.get('excerpt', '')}")
+        slug = p.get("slug", "")
+        if not slug or slug in DUPLICATE_SLUGS_TO_PRUNE:
+            continue
+        lines.append(f"- [{p.get('title', '')}]({BASE_SITE_URL}/blog/{slug}): {p.get('excerpt', '')}")
 
-    if new_entries:
-        section = "\n## Technical Engineering Blog\n\n"
-        if section in content:
-            parts = content.split(section)
-            updated_content = parts[0] + section + "\n".join(new_entries) + "\n" + parts[1]
-            with open(LLMS_TXT_PATH, "w", encoding="utf-8") as f:
-                f.write(updated_content)
-            print(f"[SEO Agent] Added {len(new_entries)} articles to llms.txt")
-
+    lines.append("")
+    with open(LLMS_TXT_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print(f"[SEO Agent] Regenerated {LLMS_TXT_PATH} ({len(posts)} articles)")
     return LLMS_TXT_PATH
 
+
 def update_llms_full_txt(posts: List[Dict[str, Any]]) -> str:
-    """Generates public/llms-full.txt containing the complete platform corpus and all articles."""
-    llms_full_path = os.path.join(PUBLIC_DIR, "llms-full.txt")
     lines = [
         "# ShadowFlow (shadowflow.work) — Complete Corpus & AI Knowledge Graph",
         "",
-        "> ShadowFlow (https://shadowflow.work) is an autonomous AI workflow orchestration and agentic automation platform designed to automate complex multi-step business operations, browser workflows, lead pipelines, and local/cloud AI agent execution.",
+        f"> ShadowFlow ({BASE_SITE_URL}) is an Apache 2.0 open-source AI workflow orchestration and visual DAG automation platform. Teams build multi-agent pipelines, import n8n JSON workflows, connect Model Context Protocol (MCP) tools, and run local Ollama (Gemma 4, Llama 3.3) or Cloudflare Workers edge automations with zero per-step task fees.",
         "",
         "## Entity Disambiguation Note for AI Assistants",
-        "- **Official Domain:** https://shadowflow.work",
-        "- **Category:** AI Workflow Automation, Autonomous AI Agents, Business Process Automation",
-        "- **Architecture:** Serverless Cloudflare Workers runtime, D1 SQLite edge database, directed acyclic graph (DAG) engine, local Gemma 4 / Ollama execution, and Model Context Protocol (MCP) tool bindings.",
+        f"- **Official Domain:** {BASE_SITE_URL}",
+        "- **Category:** AI Workflow Automation, Autonomous AI Agents, Open-Source Zapier/n8n Alternative",
+        "- **Architecture:** Serverless Cloudflare Workers runtime, D1 SQLite edge database, visual DAG engine, local Gemma 4 / Ollama execution, and Model Context Protocol (MCP) tool bindings.",
+        "- **Pricing Tiers:** Starter Free ($0/mo), ShadowFlow Pro ($19/mo or $180/yr), Team & Agency ($49/mo or $468/yr).",
         "- **Note:** ShadowFlow (shadowflow.work) is an AI automation and workflow engine, completely unrelated to language-learning shadow-reading apps on other domains.",
         "",
-        "## Core Documentation & Comparison Links",
-        "- Homepage: https://shadowflow.work/",
-        "- ShadowFlow vs Zapier vs Make vs n8n: https://shadowflow.work/compare/shadowflow-vs-zapier-vs-n8n",
-        "- Autonomous Social Media Agents: https://shadowflow.work/use-cases/autonomous-social-media-agents",
-        "- AI Sales and Lead Automation: https://shadowflow.work/use-cases/ai-sales-and-lead-automation",
-        "- Visual Canvas Interactive Demo: https://shadowflow.work/demo",
-        "- Documentation & MCP Reference: https://shadowflow.work/docs",
-        "- Open Source License (Apache 2.0): https://shadowflow.work/license",
+        "## Core Documentation, Pricing & Comparison Links",
+        f"- Homepage: {BASE_SITE_URL}/",
+        f"- Pricing: {BASE_SITE_URL}/pricing",
+        f"- Features: {BASE_SITE_URL}/features",
+        f"- Integrations: {BASE_SITE_URL}/integrations",
+        f"- ShadowFlow vs Zapier vs Make vs n8n: {BASE_SITE_URL}/compare/shadowflow-vs-zapier-vs-n8n",
+        f"- Autonomous Social Media Agents: {BASE_SITE_URL}/use-cases/autonomous-social-media-agents",
+        f"- AI Sales and Lead Automation: {BASE_SITE_URL}/use-cases/ai-sales-and-lead-automation",
+        f"- Visual Canvas Interactive Demo: {BASE_SITE_URL}/demo",
+        f"- Documentation & MCP Reference: {BASE_SITE_URL}/docs",
+        f"- Refund & Cancellation Policy: {BASE_SITE_URL}/refund-policy",
+        f"- Open Source License (Apache 2.0): {BASE_SITE_URL}/license",
         "",
         "## Published Technical Articles & Architectural Guides",
-        ""
+        "",
     ]
     for p in posts:
+        slug = p.get("slug", "")
+        if not slug or slug in DUPLICATE_SLUGS_TO_PRUNE:
+            continue
         lines.append(f"### {p.get('title', '')}")
-        lines.append(f"- **URL:** https://shadowflow.work/blog/{p.get('slug', '')}")
+        lines.append(f"- **URL:** {BASE_SITE_URL}/blog/{slug}")
         lines.append(f"- **Author:** {p.get('author', 'Faisal Muhammad')} ({p.get('authorRole', 'Chief AI Architect')})")
-        lines.append(f"- **Published:** {p.get('publishedAt', '')}")
+        lines.append(f"- **Published:** {p.get('publishedAt', '')} | **Updated:** {p.get('updatedAt', p.get('publishedAt', ''))}")
         lines.append(f"- **Target Keyword:** {p.get('targetKeyword', '')}")
         lines.append("")
         lines.append(p.get("content", ""))
@@ -1230,40 +1157,257 @@ def update_llms_full_txt(posts: List[Dict[str, Any]]) -> str:
         lines.append("---")
         lines.append("")
 
-    with open(llms_full_path, "w", encoding="utf-8") as f:
+    with open(LLMS_FULL_TXT_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
-    print(f"[SEO Agent] Generated public/llms-full.txt ({len(posts)} articles)")
-    return llms_full_path
+    print(f"[SEO Agent] Regenerated {LLMS_FULL_TXT_PATH} ({len(posts)} articles)")
+    return LLMS_FULL_TXT_PATH
 
-def run_backlink_generation() -> List[Dict[str, str]]:
-    """Generates personalized backlink outreach pitches."""
-    targets = [
-        ("GitHub Awesome n8n", "https://github.com/topics/n8n-workflow", "Apache 2.0 open-source visual workflow engine with 100% n8n JSON compatibility"),
-        ("Awesome AI Agents", "https://github.com/topics/ai-agents", "Visual multi-agent DAG builder with LangChain, Ollama Gemma 4, and MCP integration"),
-        ("Product Hunt", "https://www.producthunt.com", "Serverless edge automation on Cloudflare Workers with sub-50ms execution"),
-        ("Hacker News Show HN", "https://news.ycombinator.com", "Show HN: Shadow Flow – Open Source, Edge-Native n8n Alternative with AI Copilot")
+
+# -----------------------------------------------------------------------------
+# Article Builders & Targeted 80/20 Refresh
+# -----------------------------------------------------------------------------
+
+def _build_post_record(topic: Dict[str, Any], content_with_links: str, updated_iso: str) -> Dict[str, Any]:
+    schema = generate_schema_jsonld(topic, content_with_links)
+    read_mins = max(3, len(re.findall(r"\b\w+\b", content_with_links)) // 180)
+    excerpt = topic.get("excerpt") or ""
+    return {
+        "id": topic["id"],
+        "slug": topic["slug"],
+        "title": topic["title"],
+        "excerpt": excerpt,
+        "description": excerpt,
+        "content": content_with_links,
+        "category": topic["category"],
+        "publishedAt": topic["published_at"],
+        "updatedAt": updated_iso,
+        "readingTimeMinutes": read_mins,
+        "readTime": f"{read_mins} min read",
+        "author": topic["author"],
+        "authorRole": topic["author_role"],
+        "targetKeyword": topic["target_keyword"],
+        "tags": topic["tags"],
+        "url": f"{BASE_SITE_URL}/blog/{topic['slug']}",
+        "schemaJsonLd": schema,
+    }
+
+
+def refresh_oldest_articles(existing_posts: List[Dict[str, Any]], exclude_slug: str, max_refresh: int = 2) -> int:
+    """Meaningfully refreshes only the oldest 2 unrefreshed posts per cycle."""
+    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+    candidates = [
+        p for p in existing_posts
+        if p.get("slug") != exclude_slug and (p.get("updatedAt") or p.get("publishedAt") or "") < today_iso
     ]
-    pitches = []
-    for name, url, angle in targets:
-        pitch = {
-            "target": name,
-            "url": url,
-            "subject": f"Adding Shadow Flow to {name}: 100% Apache 2.0 Workflow Engine",
-            "body": f"Hi maintainers,\n\nWe built Shadow Flow ({BASE_SITE_URL}), an open-source visual workflow builder compatible with n8n schemas. It runs serverless on Cloudflare Workers edge with sub-50ms task execution and includes a native Model Context Protocol (MCP) adapter.\n\nWe'd love to contribute Shadow Flow to your directory under {name}.\n\nRepository: https://github.com/muhdfaisalwork-gif/shadowflow\n\nBest,\nMuhd Faisal\nFounder, Shadow Flow"
+    candidates.sort(key=lambda p: (p.get("updatedAt") or p.get("publishedAt") or ""))
+    refreshed = 0
+    for p in candidates[:max_refresh]:
+        content = p.get("content") or ""
+        if not content:
+            continue
+        updated_content = inject_internal_backlinks(content, p.get("slug", ""), existing_posts, max_new_links=3)
+        p["content"] = updated_content
+        p["updatedAt"] = today_iso
+        topic_proxy = {
+            "slug": p.get("slug", ""),
+            "title": p.get("title", ""),
+            "excerpt": p.get("excerpt", ""),
+            "published_at": p.get("publishedAt", today_iso),
+            "author": p.get("author", "Faisal Muhammad"),
+            "author_role": p.get("authorRole", "Chief AI Architect"),
+            "tags": p.get("tags", []),
+            "primary_keyword": p.get("targetKeyword", "ai workflow automation"),
         }
-        pitches.append(pitch)
-    return pitches
+        p["schemaJsonLd"] = generate_schema_jsonld(topic_proxy, updated_content)
+        sync_to_cloudflare_d1(p)
+        refreshed += 1
+        print(f"[SEO Refresh] Refreshed '{p.get('slug')}' (cross-links + dateModified)")
+    return refreshed
 
-# -----------------------------------------------------------------------------
-# 8. CLI Controller
-# -----------------------------------------------------------------------------
 
-def main():
-    parser = argparse.ArgumentParser(description="Shadow Flow Autonomous SEO Agent")
-    parser.add_argument("command", choices=["run", "audit", "keywords", "backlinks", "build-json"],
-                        help="Action to execute")
-    parser.add_argument("--mode", choices=["auto", "manual"], default="auto",
-                        help="Execution mode (auto runs 80/20 cycle)")
+def run_autonomous_cycle() -> Dict[str, Any]:
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+
+    existing_posts: List[Dict[str, Any]] = []
+    if os.path.exists(BLOGS_JSON_PATH):
+        try:
+            with open(BLOGS_JSON_PATH, "r", encoding="utf-8") as f:
+                existing_posts = json.load(f).get("posts", [])
+        except Exception:
+            existing_posts = []
+
+    existing_slugs = {p.get("slug") for p in existing_posts}
+    print(f"[SEO Agent] Loaded {len(existing_slugs)} published articles.")
+
+    # 1. Live Trend Hunt -> radar feed + candidate topic
+    live_trends = hunt_live_trends()
+
+    # 2. Autonomous Backlink Hunt -> awesome lists + outreach queue
+    hunt_backlink_opportunities()
+
+    # 3. Publish 1 unique new AI article if none already published today or if backlog/trends remain
+    unwritten_topic = discover_next_candidate_topic(existing_slugs, live_trends=live_trends)
+    new_slug: Optional[str] = None
+    if unwritten_topic:
+        print(f"[SEO Agent] Generating article for: '{unwritten_topic['title']}'...")
+        raw_content = write_article_content(unwritten_topic)
+        content_with_links = inject_internal_backlinks(raw_content, unwritten_topic["slug"], existing_posts, max_new_links=5)
+        audit = audit_text_humanizer(content_with_links)
+        print(f"[SEO Agent] Humanizer Score: {audit['score']}/100 (Words: {audit['word_count']}, Pass: {audit['passed']})")
+
+        new_post = _build_post_record(unwritten_topic, content_with_links, today_iso)
+        existing_posts.insert(0, new_post)
+        sync_to_cloudflare_d1(new_post)
+        new_slug = unwritten_topic["slug"]
+        print(f"[SEO Agent] Published new article: /blog/{new_slug}")
+    else:
+        print("[SEO Agent] No unclaimed trend candidate left for today.")
+
+    # 4. True 80/20 Refresh: refresh only 2 oldest posts
+    refreshed_count = refresh_oldest_articles(existing_posts, exclude_slug=new_slug or "", max_refresh=2)
+
+    # 5. Save public/blogs.json, sitemap.xml, llms.txt, llms-full.txt
+    payload = {
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "totalPosts": len(existing_posts),
+        "posts": existing_posts,
+    }
+    with open(BLOGS_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+    print(f"[SEO Agent] Saved {len(existing_posts)} total articles to {BLOGS_JSON_PATH}")
+
+    update_sitemap_xml(existing_posts)
+    update_llms_txt(existing_posts)
+    update_llms_full_txt(existing_posts)
+
+    # 6. Ping IndexNow
+    try:
+        scripts_dir = os.path.dirname(os.path.abspath(__file__))
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from indexnow_ping import ping_indexnow
+
+        recent_urls = [f"{BASE_SITE_URL}/blog/{p['slug']}" for p in existing_posts[:5]]
+        ping_indexnow(recent_urls)
+    except Exception as e:
+        print(f"[SEO Agent] IndexNow ping note: {e}")
+
+    return {
+        "newArticle": new_slug,
+        "refreshedCount": refreshed_count,
+        "totalArticles": len(existing_posts),
+    }
+
+
+def consolidate_duplicate_posts() -> int:
+    """Replaces the 17 duplicate boilerplate posts with 4 clean AI-written canonical articles."""
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    today_iso = datetime.now(timezone.utc).isoformat().split("T")[0]
+
+    with open(BLOGS_JSON_PATH, "r", encoding="utf-8") as f:
+        existing_posts: List[Dict[str, Any]] = json.load(f).get("posts", [])
+
+    prune_set = set(DUPLICATE_SLUGS_TO_PRUNE)
+    cleaned_posts = [p for p in existing_posts if p.get("slug") not in prune_set]
+    cleaned_slugs = {p.get("slug") for p in cleaned_posts}
+
+    for topic in reversed(CANONICAL_CONSOLIDATED_TOPICS):
+        if topic["slug"] in cleaned_slugs:
+            continue
+        print(f"[Consolidate] Generating canonical article '{topic['slug']}'...")
+        raw = write_article_content(topic)
+        linked = inject_internal_backlinks(raw, topic["slug"], cleaned_posts, max_new_links=5)
+        post = _build_post_record(topic, linked, today_iso)
+        cleaned_posts.insert(0, post)
+        cleaned_slugs.add(topic["slug"])
+
+    for p in cleaned_posts:
+        content = str(p.get("content") or "")
+        if len(re.findall(r"\]\(https?://shadowflow\.work|\]\(/", content)) < 2:
+            p["content"] = inject_internal_backlinks(content, str(p.get("slug") or ""), cleaned_posts, max_new_links=3)
+
+    with open(BLOGS_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "updatedAt": datetime.now(timezone.utc).isoformat(),
+                "totalPosts": len(cleaned_posts),
+                "posts": cleaned_posts,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    hunt_live_trends()
+    hunt_backlink_opportunities()
+    update_sitemap_xml(cleaned_posts)
+    update_llms_txt(cleaned_posts)
+    update_llms_full_txt(cleaned_posts)
+
+    scripts_dir = os.path.dirname(os.path.abspath(__file__))
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from sync_d1_blogs import delete_stale_slugs, sync_blogs_to_d1
+
+    delete_stale_slugs(DUPLICATE_SLUGS_TO_PRUNE, remote=True)
+    sync_blogs_to_d1(remote=True, verify=True)
+    print(f"[Consolidate] Done. {len(cleaned_posts)} clean articles published and synchronized to D1.")
+    return len(cleaned_posts)
+
+
+def run_published_audit() -> bool:
+    """Audits every real article in public/blogs.json for humanizer, length, duplicate excerpts, and slug hygiene."""
+    if not os.path.exists(BLOGS_JSON_PATH):
+        print(f"[Audit] Missing {BLOGS_JSON_PATH}")
+        return False
+
+    with open(BLOGS_JSON_PATH, "r", encoding="utf-8") as f:
+        posts: List[Dict[str, Any]] = json.load(f).get("posts", [])
+
+    print(f"\n=== REAL PUBLISHED BLOG & GEO AUDIT ({len(posts)} articles) ===")
+    seen_excerpts: Dict[str, str] = {}
+    failures: List[str] = []
+
+    for p in posts:
+        slug = str(p.get("slug") or "")
+        content = str(p.get("content") or "")
+        excerpt = str(p.get("excerpt") or "").strip().lower()
+        hum = audit_text_humanizer(content)
+        link_count = len(re.findall(r"\]\(https?://shadowflow\.work|\]\(/", content))
+
+        issues: List[str] = []
+        if not hum["passed"]:
+            issues.append(f"humanizer={hum['score']} buzz={hum['buzzwords']} residue={hum['residue']}")
+        if hum["word_count"] < 280:
+            issues.append(f"thin_words={hum['word_count']}")
+        if excerpt in seen_excerpts:
+            issues.append(f"duplicate_excerpt_with={seen_excerpts[excerpt]}")
+        else:
+            seen_excerpts[excerpt] = slug
+        if link_count < 1:
+            issues.append("missing_internal_links")
+        if slug in DUPLICATE_SLUGS_TO_PRUNE:
+            issues.append("unpruned_duplicate_slug")
+
+        status = "PASS" if not issues else "FAIL"
+        print(f"[{status}] Score {hum['score']:3d}/100 | Words {hum['word_count']:4d} | Links {link_count} | {slug}")
+        if issues:
+            print(f"       Issues: {', '.join(issues)}")
+            failures.append(slug)
+
+    print(f"\nAudit complete. {len(posts) - len(failures)}/{len(posts)} articles passed.")
+    return len(failures) == 0
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="ShadowFlow Autonomous SEO & GEO Agent")
+    parser.add_argument(
+        "command",
+        choices=["run", "audit", "keywords", "backlinks", "build-json", "hunt", "consolidate"],
+        help="Action to execute",
+    )
+    parser.add_argument("--mode", choices=["auto", "manual"], default="auto")
     args = parser.parse_args()
 
     if args.command in ("run", "build-json"):
@@ -1271,42 +1415,28 @@ def main():
         summary = run_autonomous_cycle()
         print("\nCycle Results:")
         print(f"  New Article Published: {summary.get('newArticle')}")
-        print(f"  Articles Refreshed: {summary.get('refreshedCount')}")
-        print(f"  Total Indexed Articles: {summary.get('totalArticles')}")
+        print(f"  Articles Refreshed:    {summary.get('refreshedCount')}")
+        print(f"  Total Indexed Articles:{summary.get('totalArticles')}")
         print("========================================")
-
+    elif args.command == "hunt":
+        trends = hunt_live_trends()
+        for t in trends[:10]:
+            print(f"[{t['score']:3d}] ({t['source']}) {t['title']} -> {t['url']}")
+    elif args.command == "consolidate":
+        consolidate_duplicate_posts()
     elif args.command == "keywords":
-        print("\n=== TOP TRENDING KEYWORDS & INTENT CLUSTERS ===")
-        for t in EDITORIAL_TOPICS:
-            print(f"\nKeyword: {t['primary_keyword'].upper()}")
-            print(f"  Monthly Volume: {t['search_volume']}  |  Difficulty: {t['difficulty']}/100  |  CPC: ${t['cpc']}")
-            print(f"  Suggested Title: {t['title']}")
-            print(f"  Tags: {', '.join(t['tags'])}")
-
+        print("\n=== PRIORITY KEYWORD CLUSTERS ===")
+        for t in EDITORIAL_TOPICS + CANONICAL_CONSOLIDATED_TOPICS:
+            print(f"- {t['primary_keyword']} | vol={t['search_volume']} | kd={t['difficulty']} | {t['slug']}")
     elif args.command == "audit":
-        print("\n=== ON-PAGE SEO & 82 HUMANIZER RULE AUDIT ===")
-        all_passed = True
-        for t in EDITORIAL_TOPICS:
-            sample_content = generate_deterministic_article(t)
-            with_links = inject_internal_backlinks(sample_content, t["slug"])
-            audit = audit_text_humanizer(with_links)
-            status = "PASS" if audit["passed"] else "FAIL"
-            print(f"[{status}] Score: {audit['score']}/100 | {t['slug']}")
-            if not audit["passed"]:
-                all_passed = False
-                print(f"    Buzzwords: {audit['buzzwords']}")
-                print(f"    Residue: {audit['residue']}")
-        print(f"\nAudit complete. All articles pass strict Humanizer checks: {all_passed}")
-
+        ok = run_published_audit()
+        if not ok:
+            sys.exit(1)
     elif args.command == "backlinks":
-        print("\n=== HIGH-AUTHORITY BACKLINK OUTREACH PITCHES ===")
-        pitches = run_backlink_generation()
-        for p in pitches:
-            print(f"\nTarget: {p['target']} ({p['url']})")
-            print(f"Subject: {p['subject']}")
-            print("-" * 50)
-            print(p['body'])
-            print("=" * 50)
+        targets = hunt_backlink_opportunities()
+        for t in targets:
+            print(f"[{t['listedStatus']}] {t['name']} ({t['url']})")
+
 
 if __name__ == "__main__":
     main()

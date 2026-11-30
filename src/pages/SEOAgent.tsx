@@ -48,8 +48,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { curatedKeywords, searchKeywords, getRelatedQuestions, KeywordData } from "@/lib/seo/keywordEngine";
-import { backlinkOpportunities, generateOutreachPitch, BacklinkOpportunity } from "@/lib/seo/backlinkEngine";
-import { aiTechNewsFeed, NewsItem } from "@/lib/seo/aiNewsEngine";
+import { backlinkOpportunities, fetchLiveBacklinkOpportunities, generateOutreachPitch, BacklinkOpportunity } from "@/lib/seo/backlinkEngine";
+import { aiTechNewsFeed, fetchLiveAiNews, NewsItem } from "@/lib/seo/aiNewsEngine";
 import { saveCustomBlogPost, defaultBlogPosts, injectInternalBacklinks, updateExistingBlogPost } from "@/lib/seo/blogEngine";
 import { d1Api } from "@/lib/api";
 
@@ -89,6 +89,7 @@ export default function SEOAgent() {
   const [selectedKeyword, setSelectedKeyword] = useState<KeywordData | null>(curatedKeywords[0]);
 
   // --- TAB 4: Backlink Engine State ---
+  const [backlinkTargets, setBacklinkTargets] = useState<BacklinkOpportunity[]>(backlinkOpportunities);
   const [selectedOpp, setSelectedOpp] = useState<BacklinkOpportunity>(backlinkOpportunities[0]);
   const [pitchRecipient, setPitchRecipient] = useState("Awesome Team");
   const [pitchTone, setPitchTone] = useState<"founder" | "developer" | "pr">("founder");
@@ -97,8 +98,27 @@ export default function SEOAgent() {
   );
 
   // --- TAB 5: AI News Radar & GEO Matrix State ---
-  const [newsFeed] = useState<NewsItem[]>(aiTechNewsFeed);
+  const [newsFeed, setNewsFeed] = useState<NewsItem[]>(aiTechNewsFeed);
   const [aiShareOfVoice] = useState<AiShareOfVoiceRow[]>(getAiShareOfVoiceData);
+
+  useEffect(() => {
+    let mounted = true;
+    fetchLiveAiNews().then((items) => {
+      if (mounted && items.length > 0) setNewsFeed(items);
+    });
+    fetchLiveBacklinkOpportunities().then((targets) => {
+      if (mounted && targets.length > 0) {
+        setBacklinkTargets(targets);
+        setSelectedOpp(targets[0]);
+        setGeneratedPitch(generateOutreachPitch(targets[0], pitchRecipient, pitchTone));
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+    // Hydrate live hunted news and backlink targets once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // --- GEO & SE Ranking MCP State ---
   const [showLlmsTxtModal, setShowLlmsTxtModal] = useState(false);
@@ -1569,13 +1589,13 @@ Setting up ${topic} does not require rebuilding your backend stack. With Shadow 
                       </p>
                     </div>
                     <Badge variant="outline" className="text-xs">
-                      {backlinkOpportunities.length} Verified Targets
+                      {backlinkTargets.length} Verified Targets
                     </Badge>
                   </div>
 
                   <Card className="border-border overflow-hidden">
                     <div className="divide-y divide-border text-xs">
-                      {backlinkOpportunities.map((opp) => (
+                      {backlinkTargets.map((opp) => (
                         <div
                           key={opp.id}
                           onClick={() => handleUpdatePitch(opp, pitchRecipient, pitchTone)}

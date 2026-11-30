@@ -3347,6 +3347,61 @@ describe("Worker Backend Security & Contract Suite", () => {
     const jsonBody = (await jsonRes.json()) as { success: boolean; post: { slug: string } };
     expect(jsonBody.success).toBe(true);
     expect(jsonBody.post.slug).toBe("deepseek-reasoner-guide");
+
+    // 6. Dynamic /sitemap.xml includes core routes, pricing, refund policy, and D1 blog URLs with <lastmod>
+    const sitemapRes = await worker.fetch(new Request("https://shadowflow.work/sitemap.xml"), env);
+    expect(sitemapRes.status).toBe(200);
+    expect(sitemapRes.headers.get("content-type")).toContain("application/xml");
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain("https://shadowflow.work/pricing");
+    expect(sitemapXml).toContain("https://shadowflow.work/refund-policy");
+    expect(sitemapXml).toContain("<loc>https://shadowflow.work/blog/deepseek-reasoner-guide</loc>");
+    expect(sitemapXml).toContain("<lastmod>2026-11-22</lastmod>");
+
+    // 7. Duplicate consolidated blog slug returns 301 redirect to canonical URL
+    const redirRes = await worker.fetch(
+      new Request("https://shadowflow.work/blog/how-to-build-healthcare-patient-triage-and-hl7-message-routing-wi"),
+      env
+    );
+    expect(redirRes.status).toBe(301);
+    expect(redirRes.headers.get("location")).toBe(
+      "https://shadowflow.work/blog/healthcare-patient-triage-hl7-workflow-automation"
+    );
+
+    // 8. POST /api/blogs rejects ordinary signed-in users with 403 and accepts SEO_BOT_SECRET
+    const regularUserSignup = await worker.fetch(
+      new Request("https://shadowflow.work/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: "member@example.com", password: "secure-password-123" }),
+      }),
+      env
+    );
+    const { token: memberToken } = (await regularUserSignup.json()) as { token: string };
+    const forbiddenBlogPost = await worker.fetch(
+      new Request("https://shadowflow.work/api/blogs", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${memberToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: "unauthorized-post", title: "Nope", content: "Blocked" }),
+      }),
+      env
+    );
+    expect(forbiddenBlogPost.status).toBe(403);
+
+    const botEnv: Env = { ...env, SEO_BOT_SECRET: "bot-secret-at-least-32-chars-long" };
+    const botBlogPost = await worker.fetch(
+      new Request("https://shadowflow.work/api/blogs", {
+        method: "POST",
+        headers: { "x-internal-secret": botEnv.SEO_BOT_SECRET!, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug: "bot-published-post",
+          title: "Bot Published Guide",
+          content: "# Bot Published Guide\n\nDetailed architecture overview.",
+        }),
+      }),
+      botEnv
+    );
+    expect(botBlogPost.status).toBe(200);
   });
 
   it("tracks cookie-free visits without storing raw IPs, filters bots, and logs asset downloads", async () => {

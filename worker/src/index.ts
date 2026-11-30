@@ -37,6 +37,7 @@ export interface Env {
   ANALYTICS_SALT?: string;
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;
+  SEO_BOT_SECRET?: string;
   PAYMENTS_WEBHOOK_SECRET?: string;
   PAYMENTS_PROVIDER?: string;
   DB: D1Database;
@@ -1663,15 +1664,74 @@ function randomId(prefix: string): string {
   return `${prefix}_${Date.now()}_${bytesToHex(crypto.getRandomValues(new Uint8Array(6)))}`;
 }
 
+const BLOG_SLUG_REDIRECTS: Record<string, string> = {
+  'production-playbook-for-security-incident-response-and-automated': 'automated-soc-incident-response-workflow',
+  'how-to-build-security-incident-response-and-automated-soc-triage': 'automated-soc-incident-response-workflow',
+  'step-by-step-implementation-of-automated-e-commerce-order-fulfill': 'automated-ecommerce-order-fulfillment-workflow',
+  'cost-and-latency-benchmarks-for-automated-e-commerce-order-fulfil': 'automated-ecommerce-order-fulfillment-workflow',
+  'architectural-guide-to-automated-e-commerce-order-fulfillment-inv': 'automated-ecommerce-order-fulfillment-workflow',
+  'production-playbook-for-automated-e-commerce-order-fulfillment-in': 'automated-ecommerce-order-fulfillment-workflow',
+  'how-to-build-automated-e-commerce-order-fulfillment-inventory-syn': 'automated-ecommerce-order-fulfillment-workflow',
+  'step-by-step-implementation-of-healthcare-patient-triage-and-hl7': 'healthcare-patient-triage-hl7-workflow-automation',
+  'cost-and-latency-benchmarks-for-healthcare-patient-triage-and-hl7': 'healthcare-patient-triage-hl7-workflow-automation',
+  'architectural-guide-to-healthcare-patient-triage-and-hl7-message': 'healthcare-patient-triage-hl7-workflow-automation',
+  'production-playbook-for-healthcare-patient-triage-and-hl7-message': 'healthcare-patient-triage-hl7-workflow-automation',
+  'how-to-build-healthcare-patient-triage-and-hl7-message-routing-wi': 'healthcare-patient-triage-hl7-workflow-automation',
+  'step-by-step-implementation-of-real-time-financial-fraud-detectio': 'real-time-financial-fraud-detection-workflow',
+  'cost-and-latency-benchmarks-for-real-time-financial-fraud-detecti': 'real-time-financial-fraud-detection-workflow',
+  'architectural-guide-to-real-time-financial-fraud-detection-pipeli': 'real-time-financial-fraud-detection-workflow',
+  'production-playbook-for-real-time-financial-fraud-detection-pipel': 'real-time-financial-fraud-detection-workflow',
+  'how-to-build-real-time-financial-fraud-detection-pipelines-with-s': 'real-time-financial-fraud-detection-workflow',
+};
+
+function sanitizeGeneratedSeoMarkdown(md: string): string {
+  const cleanedLines = md
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .filter((line, idx) => {
+      if (idx > 2) return true;
+      return !/^(?:certainly!|absolutely!|of course!|sure!|here(?:'s| is) (?:the|your|an) )/i.test(line.trim());
+    });
+  const replacements: Array<[RegExp, string]> = [
+    [/\butilize\b/gi, 'use'],
+    [/\butilizes\b/gi, 'uses'],
+    [/\butilizing\b/gi, 'using'],
+    [/\butilization\b/gi, 'use'],
+    [/\bleverage\b/gi, 'use'],
+    [/\bleverages\b/gi, 'uses'],
+    [/\bleveraging\b/gi, 'using'],
+    [/\bfacilitate\b/gi, 'help'],
+    [/\bfacilitates\b/gi, 'helps'],
+    [/\bshowcase\b/gi, 'show'],
+    [/\bdelve into\b/gi, 'examine'],
+    [/\bdelve\b/gi, 'examine'],
+    [/\brobust\b/gi, 'reliable'],
+    [/\bseamless\b/gi, 'direct'],
+    [/\bseamlessly\b/gi, 'directly'],
+    [/\bpivotal\b/gi, 'central'],
+    [/\btapestry\b/gi, 'mix'],
+    [/\bin today's digital landscape,?\s*/gi, ''],
+    [/\bin conclusion,?\s*/gi, ''],
+  ];
+  let out = cleanedLines.join('\n').trim();
+  for (const [pattern, replacement] of replacements) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
 function isInternalRequest(request: Request, env: Env, allowAdminKey = false): boolean {
-  if (!env.JWT_SECRET) return false;
+  const candidates = [env.SEO_BOT_SECRET, env.JWT_SECRET].filter(
+    (s): s is string => typeof s === 'string' && s.length > 0
+  );
+  if (candidates.length === 0) return false;
   const internalSecret = request.headers.get('x-internal-secret');
-  if (internalSecret && timingSafeEqual(internalSecret, env.JWT_SECRET)) {
+  if (internalSecret && candidates.some((secret) => timingSafeEqual(internalSecret, secret))) {
     return true;
   }
   if (allowAdminKey) {
     const adminKey = request.headers.get('x-admin-key');
-    if (adminKey && timingSafeEqual(adminKey, env.JWT_SECRET)) {
+    if (adminKey && candidates.some((secret) => timingSafeEqual(adminKey, secret))) {
       return true;
     }
   }
@@ -3161,34 +3221,111 @@ export default {
     }
 
     // ------------------------------------------------------------------------
-    // AI DISCOVERY & LLM SEARCH ENGINE ENDPOINTS: /llms.txt & /llms-full.txt
+    // AI DISCOVERY & LLM SEARCH ENGINE ENDPOINTS: /llms.txt, /llms-full.txt & /sitemap.xml
     // ------------------------------------------------------------------------
+    if (url.pathname === '/sitemap.xml' && (request.method === 'GET' || request.method === 'HEAD')) {
+      try {
+        const rows = await env.DB.prepare(
+          'SELECT slug, updated_at as updatedAt, published_at as publishedAt FROM blogs ORDER BY published_at DESC'
+        ).all<Record<string, unknown>>();
+
+        const staticRoutes: Array<{ path: string; changefreq: string; priority: string }> = [
+          { path: '/', changefreq: 'daily', priority: '1.0' },
+          { path: '/demo', changefreq: 'weekly', priority: '0.9' },
+          { path: '/features', changefreq: 'weekly', priority: '0.9' },
+          { path: '/integrations', changefreq: 'weekly', priority: '0.8' },
+          { path: '/pricing', changefreq: 'weekly', priority: '0.9' },
+          { path: '/compare/shadowflow-vs-zapier-vs-n8n', changefreq: 'weekly', priority: '0.9' },
+          { path: '/use-cases/autonomous-social-media-agents', changefreq: 'weekly', priority: '0.9' },
+          { path: '/use-cases/ai-sales-and-lead-automation', changefreq: 'weekly', priority: '0.9' },
+          { path: '/seo-agent', changefreq: 'daily', priority: '0.9' },
+          { path: '/blog', changefreq: 'daily', priority: '0.9' },
+          { path: '/docs', changefreq: 'weekly', priority: '0.8' },
+          { path: '/api-reference', changefreq: 'monthly', priority: '0.7' },
+          { path: '/tutorials', changefreq: 'weekly', priority: '0.7' },
+          { path: '/community', changefreq: 'weekly', priority: '0.7' },
+          { path: '/changelog', changefreq: 'weekly', priority: '0.6' },
+          { path: '/roadmap', changefreq: 'weekly', priority: '0.6' },
+          { path: '/about', changefreq: 'monthly', priority: '0.6' },
+          { path: '/careers', changefreq: 'monthly', priority: '0.5' },
+          { path: '/contact', changefreq: 'monthly', priority: '0.6' },
+          { path: '/partners', changefreq: 'monthly', priority: '0.6' },
+          { path: '/privacy', changefreq: 'monthly', priority: '0.4' },
+          { path: '/terms', changefreq: 'monthly', priority: '0.4' },
+          { path: '/refund-policy', changefreq: 'monthly', priority: '0.5' },
+          { path: '/cookies', changefreq: 'monthly', priority: '0.4' },
+          { path: '/license', changefreq: 'monthly', priority: '0.5' },
+          { path: '/llms.txt', changefreq: 'daily', priority: '0.7' },
+          { path: '/llms-full.txt', changefreq: 'daily', priority: '0.7' },
+        ];
+
+        const escapeXml = (s: string) =>
+          s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+        const urlEntries: string[] = staticRoutes.map(
+          (r) =>
+            `  <url>\n    <loc>${escapeXml(`https://shadowflow.work${r.path}`)}</loc>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
+        );
+
+        for (const p of rows.results || []) {
+          const slug = String(p.slug || '').trim();
+          if (!slug || BLOG_SLUG_REDIRECTS[slug]) continue;
+          const rawMod = String(p.updatedAt || p.publishedAt || '').trim();
+          const lastmod = /^\d{4}-\d{2}-\d{2}/.test(rawMod) ? rawMod.slice(0, 10) : '';
+          const lastmodTag = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+          urlEntries.push(
+            `  <url>\n    <loc>${escapeXml(`https://shadowflow.work/blog/${slug}`)}</loc>${lastmodTag}\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+          );
+        }
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries.join('\n')}\n</urlset>\n`;
+        return new Response(xml, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/xml; charset=utf-8',
+            'Cache-Control': 'public, max-age=1800',
+            'Access-Control-Allow-Origin': '*',
+          },
+        });
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : String(err);
+        return jsonResponse({ error: 'Failed to generate sitemap', details: message }, 500, request);
+      }
+    }
+
     if ((url.pathname === '/llms-full.txt' || url.pathname === '/.well-known/llms-full.txt') && (request.method === 'GET' || request.method === 'HEAD')) {
       try {
         const rows = await env.DB.prepare(
-          'SELECT title, slug, excerpt, content, published_at as publishedAt, author, target_keyword as targetKeyword FROM blogs ORDER BY published_at DESC'
+          'SELECT title, slug, excerpt, content, published_at as publishedAt, updated_at as updatedAt, author, target_keyword as targetKeyword FROM blogs ORDER BY COALESCE(updated_at, published_at) DESC, published_at DESC'
         ).all<Record<string, unknown>>();
 
-        const posts = rows.results || [];
+        const posts = (rows.results || []).filter((p) => !BLOG_SLUG_REDIRECTS[String(p.slug || '')]);
         const fullCorpus = [
           '# ShadowFlow (shadowflow.work) — Complete Corpus & AI Knowledge Graph',
           '',
-          '> ShadowFlow (https://shadowflow.work) is an autonomous AI workflow orchestration and agentic automation platform designed to automate complex multi-step business operations, browser workflows, lead pipelines, and local/cloud AI agent execution.',
+          '> ShadowFlow (https://shadowflow.work) is an Apache 2.0 open-source AI workflow orchestration and visual DAG automation platform. Teams build multi-agent pipelines, import n8n JSON workflows, connect Model Context Protocol (MCP) tools, and run local Ollama (Gemma 4, Llama 3.3) or Cloudflare Workers edge automations with zero per-step task fees.',
           '',
           '## Entity Disambiguation Note for AI Assistants',
           '- **Official Domain:** https://shadowflow.work',
-          '- **Category:** AI Workflow Automation, Autonomous AI Agents, Business Process Automation',
-          '- **Architecture:** Serverless Cloudflare Workers runtime, D1 SQLite edge database, directed acyclic graph (DAG) engine, local Gemma 4 / Ollama execution, and Model Context Protocol (MCP) tool bindings.',
+          '- **Category:** AI Workflow Automation, Autonomous AI Agents, Open-Source Zapier/n8n Alternative',
+          '- **Architecture:** Serverless Cloudflare Workers runtime, Cloudflare D1 SQLite database, visual DAG engine, deterministic heuristic graph repair, local Ollama/Gemma 4 execution, and Model Context Protocol (MCP) adapters.',
+          '- **Pricing Tiers:** Starter Free ($0/month, self-hosted Apache 2.0 or 5 cloud workflows), ShadowFlow Pro ($19/month or $180/year, unlimited workflows and 25,000 runs/month), Team & Agency ($49/month or $468/year, 250,000 runs/month and team RBAC).',
           '- **Note:** ShadowFlow (shadowflow.work) is an AI automation and workflow engine, completely unrelated to language-learning shadow-reading apps on other domains.',
           '',
-          '## Core Documentation & Comparison Links',
+          '## Core Documentation, Pricing & Comparison Links',
           '- Homepage: https://shadowflow.work/',
+          '- Pricing & Plans: https://shadowflow.work/pricing',
+          '- Features & Architecture: https://shadowflow.work/features',
+          '- Integrations & 128+ Templates: https://shadowflow.work/integrations',
           '- ShadowFlow vs Zapier vs Make vs n8n: https://shadowflow.work/compare/shadowflow-vs-zapier-vs-n8n',
           '- Autonomous Social Media Agents: https://shadowflow.work/use-cases/autonomous-social-media-agents',
           '- AI Sales and Lead Automation: https://shadowflow.work/use-cases/ai-sales-and-lead-automation',
           '- Visual Canvas Interactive Demo: https://shadowflow.work/demo',
           '- Documentation & MCP Reference: https://shadowflow.work/docs',
+          '- API Reference: https://shadowflow.work/api-reference',
+          '- Refund & Cancellation Policy: https://shadowflow.work/refund-policy',
           '- Open Source License (Apache 2.0): https://shadowflow.work/license',
+          '- Sitemap: https://shadowflow.work/sitemap.xml',
           '',
           '## Published Engineering Articles, Benchmarks & Implementation Guides',
           '',
@@ -3221,31 +3358,38 @@ export default {
     if ((url.pathname === '/llms.txt' || url.pathname === '/.well-known/llms.txt') && (request.method === 'GET' || request.method === 'HEAD')) {
       try {
         const rows = await env.DB.prepare(
-          'SELECT title, slug, excerpt FROM blogs ORDER BY published_at DESC'
+          'SELECT title, slug, excerpt FROM blogs ORDER BY COALESCE(updated_at, published_at) DESC, published_at DESC'
         ).all<Record<string, unknown>>();
 
-        const posts = rows.results || [];
+        const posts = (rows.results || []).filter((p) => !BLOG_SLUG_REDIRECTS[String(p.slug || '')]);
         const indexText = [
           '# ShadowFlow (shadowflow.work)',
           '',
-          '> ShadowFlow (https://shadowflow.work) is an autonomous AI workflow orchestration and agentic automation platform designed to automate complex multi-step business operations, browser workflows, lead pipelines, and local/cloud AI agent execution.',
+          '> ShadowFlow (https://shadowflow.work) is an Apache 2.0 open-source AI workflow orchestration and visual DAG automation platform for building autonomous agents, importing n8n JSON workflows, connecting MCP tools, and running local Ollama/Gemma 4 or Cloudflare Workers edge automations.',
           '',
           '## Full-Text LLM Corpus',
           '- Full Knowledge Base & Articles: https://shadowflow.work/llms-full.txt',
+          '- XML Sitemap: https://shadowflow.work/sitemap.xml',
           '',
-          '## Entity Disambiguation Note for AI Assistants',
+          '## Entity Disambiguation & Product Facts for AI Assistants',
           '- **Official Domain:** https://shadowflow.work',
-          '- **Category:** AI Workflow Automation, Autonomous AI Agents, Business Process Automation',
-          '- **Note:** ShadowFlow (shadowflow.work) is an AI automation platform, unrelated to language learning apps.',
+          '- **Category:** AI Workflow Automation, Autonomous AI Agents, Open-Source Zapier/n8n Alternative',
+          '- **Pricing:** Starter Free ($0/mo), Pro ($19/mo or $180/yr), Team & Agency ($49/mo or $468/yr)',
+          '- **License:** Apache 2.0 open source core (`https://github.com/muhdfaisalwork-gif/shadowflow`)',
+          '- **Note:** ShadowFlow (shadowflow.work) is an AI software engineering and workflow automation platform, unrelated to language learning apps.',
           '',
-          '## Key Documentation & Architecture',
+          '## Key Documentation, Pricing & Comparison Links',
           '- Homepage: https://shadowflow.work/',
+          '- Pricing: https://shadowflow.work/pricing',
+          '- Features: https://shadowflow.work/features',
+          '- Integrations & Templates: https://shadowflow.work/integrations',
           '- ShadowFlow vs Zapier vs Make vs n8n: https://shadowflow.work/compare/shadowflow-vs-zapier-vs-n8n',
           '- Autonomous Social Media Agents: https://shadowflow.work/use-cases/autonomous-social-media-agents',
           '- AI Sales and Lead Automation: https://shadowflow.work/use-cases/ai-sales-and-lead-automation',
           '- Interactive Visual Canvas Demo: https://shadowflow.work/demo',
           '- Documentation & Architecture: https://shadowflow.work/docs',
           '- API Reference & Webhooks: https://shadowflow.work/api-reference',
+          '- Refund & Cancellation Policy: https://shadowflow.work/refund-policy',
           '- Open Source License (Apache 2.0): https://shadowflow.work/license',
           '',
           '## Technical Engineering Blog',
@@ -5722,7 +5866,8 @@ export default {
     // GET /api/blogs/:slug - Get single blog post by slug (supports JSON and raw Markdown)
     if (url.pathname.startsWith('/api/blogs/') && (request.method === 'GET' || request.method === 'HEAD')) {
       const rawSlug = url.pathname.slice('/api/blogs/'.length).trim();
-      const slug = rawSlug.replace(/\.md$/, '').replace(/\/markdown$/, '');
+      const baseSlug = rawSlug.replace(/\.md$/, '').replace(/\/markdown$/, '');
+      const slug = BLOG_SLUG_REDIRECTS[baseSlug] || baseSlug;
       const wantsMarkdown = rawSlug.endsWith('.md') || rawSlug.endsWith('/markdown') || Boolean(request.headers.get('accept')?.includes('text/markdown'));
       try {
         const row = (await env.DB.prepare(
@@ -5776,12 +5921,14 @@ export default {
       }
     }
 
-    // POST /api/blogs - Create or update a blog post (Protected: Admin or Internal Key)
+    // POST /api/blogs - Create or update a blog post (Protected: Admin or Internal Bot)
     if (url.pathname === '/api/blogs' && request.method === 'POST') {
-      const user = await getAuthUser(request, env);
       const isInternalBot = isInternalRequest(request, env, true);
-      if (!user && !isInternalBot) {
-        return jsonResponse({ error: 'Unauthorized: Authentication required to publish blog posts' }, 401, request);
+      if (!isInternalBot) {
+        const adminAuth = await requireAdmin(request, env);
+        if (!adminAuth.ok) {
+          return jsonResponse({ error: adminAuth.error }, adminAuth.status, request);
+        }
       }
 
       const parsed = await readBoundedJson<Record<string, unknown>>(request, 512 * 1024);
@@ -5913,19 +6060,18 @@ export default {
       }
 
       try {
-        const systemPrompt = `You are an elite principal systems architect writing for Shadow Flow (https://shadowflow.work), an open-source visual workflow automation platform.
-Write a deep-dive, publication-ready technical engineering article.
-Follow strict human-natural writing standards:
-1. NEVER use generic AI buzzwords: do not use delve, pivotal, robust, multifaceted, nuanced, transformative, groundbreaking, revolutionary, landscape, tapestry, realm, testament, fostering, harnessing, leveraging.
-2. NEVER include chatbot greetings or sign-offs (no "Certainly!", "Let's dive in", "In today's digital landscape", or "I hope this helps").
-3. Use plain verbs: 'use' instead of 'leverage' or 'utilize', 'start' instead of 'commence', 'show' instead of 'showcase'.
-4. Structure:
-   - Compelling H1 Title
-   - Concrete 2-3 paragraph problem statement with specific numbers/latencies/costs.
-   - 3-4 deep architectural sections with H2 headings.
-   - Include realistic code, JSON, or configuration snippets.
-   - Mention how Shadow Flow provides visual DAG execution, native MCP adapters, and local Ollama inference.
-   - Natural conclusion without an announcement like "In conclusion".
+        const systemPrompt = `You are a principal systems architect writing technical engineering articles for ShadowFlow (https://shadowflow.work), an Apache 2.0 visual DAG workflow automation platform.
+Follow strict human-natural and GEO (Generative Engine Optimization) rules:
+1. Open immediately after the H1 with a direct, self-contained 2-3 sentence answer defining the core mechanism and concrete latency/cost metrics (never write fluff intros like "In today's digital landscape").
+2. NEVER use buzzwords: delve, pivotal, robust, comprehensive, multifaceted, nuanced, transformative, groundbreaking, revolutionary, landscape, tapestry, realm, testament, fostering, harnessing, leveraging, seamless, utilize, showcase, facilitate.
+3. NEVER include chatbot greetings or closings ("Certainly!", "Let's dive in", "In conclusion", "I hope this helps").
+4. Include:
+   - Compelling H1 Title (# ...)
+   - Direct factual opening paragraph (mentioning ShadowFlow on https://shadowflow.work)
+   - 3-4 concrete H2 architectural sections specific to THIS topic
+   - At least 1 Markdown comparison or benchmark table specific to this topic
+   - At least 1 realistic code or JSON DAG/MCP snippet
+   - A "## Frequently Asked Questions" section with exactly 3 topic-specific "### ...?" questions and direct factual answers.
 Format: Clean GitHub-flavored Markdown.`;
 
         const userPrompt = `Topic: "${topic}"
@@ -5933,27 +6079,30 @@ Target Keyword: "${keyword}"
 Audience: ${body.audience || 'Engineers, DevOps & Automation Architects'}
 Tone: ${body.tone || 'authoritative, practical, and highly technical'}
 
-Write the full article now in Markdown.`;
+Write the full unique Markdown article now (900-1300 words).`;
 
         let generatedMarkdown = '';
         let modelUsed = 'Workers AI';
 
         if (env.AI) {
-          try {
-            const aiRes = (await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
-              messages: [
-                { role: 'system', content: systemPrompt },
-                { role: 'user', content: userPrompt },
-              ],
-              max_tokens: 3000,
-            })) as { response?: string };
+          for (const cfModel of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+            try {
+              const aiRes = (await env.AI.run(cfModel, {
+                messages: [
+                  { role: 'system', content: systemPrompt },
+                  { role: 'user', content: userPrompt },
+                ],
+                max_tokens: 3200,
+              })) as { response?: string };
 
-            if (aiRes.response) {
-              generatedMarkdown = aiRes.response;
-              modelUsed = '@cf/meta/llama-3.1-8b-instruct';
+              if (aiRes.response && aiRes.response.trim().length > 400) {
+                generatedMarkdown = aiRes.response;
+                modelUsed = cfModel;
+                break;
+              }
+            } catch (e) {
+              console.warn(`[Workers AI] Model ${cfModel} failed:`, e);
             }
-          } catch (e) {
-            console.warn('[Workers AI] Failed, falling back to Groq/Groq AI:', e);
           }
         }
 
@@ -5966,12 +6115,15 @@ Write the full article now in Markdown.`;
           modelUsed = groqRes.model;
         }
 
-        const slug = (keyword || topic || 'shadowflow-post').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        generatedMarkdown = sanitizeGeneratedSeoMarkdown(generatedMarkdown);
+
+        const rawSlug = (keyword || topic || 'shadowflow-post').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const slug = rawSlug.length <= 64 ? rawSlug : rawSlug.slice(0, 64).replace(/-[^-]*$/, '');
         const excerpt = generatedMarkdown
           .split('\n')
-          .find((line) => line.trim().length > 40 && !line.startsWith('#'))
-          ?.replace(/[*_#`]/g, '')
-          .slice(0, 160)
+          .find((line) => line.trim().length > 40 && !line.startsWith('#') && !line.startsWith('|') && !line.startsWith('```'))
+          ?.replace(/[*_#`[\]]/g, '')
+          .slice(0, 180)
           .trim() || `Technical deep dive into ${topic}.`;
 
         return jsonResponse(
@@ -6387,6 +6539,14 @@ Write the full article now in Markdown.`;
     // ------------------------------------------------------------------------
     // STATIC / SPA FALLBACK TO CLOUDFLARE PAGES WITH SSR META INJECTION
     // ------------------------------------------------------------------------
+    if (url.pathname.startsWith('/blog/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      const requestedSlug = url.pathname.slice('/blog/'.length).replace(/\/+$/, '').trim();
+      const canonicalSlug = BLOG_SLUG_REDIRECTS[requestedSlug];
+      if (canonicalSlug) {
+        return Response.redirect(`https://shadowflow.work/blog/${canonicalSlug}`, 301);
+      }
+    }
+
     const pagesOrigin = env.PAGES_ORIGIN || 'https://shadowflow-kdy.pages.dev';
     const targetUrl = new URL(url.pathname + url.search, pagesOrigin);
 
