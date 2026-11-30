@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T12:29:14.302155+00:00",
+  "updatedAt": "2026-11-30T18:25:30.403876+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,7 +9,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,157 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,170 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-11-30"
     },
@@ -20,7 +20,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,799 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,803 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-11-30"
     },
@@ -31,8 +31,19 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,851 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,853 stars on GitHub).",
       "score": 100,
+      "publishedAt": "2026-11-30"
+    },
+    {
+      "id": "trend-the-third-cup-still-unfinished-things",
+      "title": "The Third Cup: Still Unfinished Things",
+      "url": "https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "the third cup still unfinished",
+      "summary": "A Young Visitor, an Old Story, and a Conversation That Continues.     It was a quiet Monday afternoon...",
+      "score": 95,
       "publishedAt": "2026-11-30"
     },
     {
@@ -43,18 +54,18 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "formal verification pac man and me",
       "summary": "Math says always. Code says until it doesn't.   TL;DR: I read a WIRED story about using math to prove...",
-      "score": 83,
+      "score": 85,
       "publishedAt": "2026-11-28"
     },
     {
-      "id": "trend-the-third-cup-still-unfinished-things",
-      "title": "The Third Cup: Still Unfinished Things",
-      "url": "https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia",
+      "id": "trend-litellm-rust-vs-bifrost-which-ai-gateway",
+      "title": "LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?",
+      "url": "https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "the third cup still unfinished",
-      "summary": "A Young Visitor, an Old Story, and a Conversation That Continues.     It was a quiet Monday afternoon...",
-      "score": 77,
+      "suggestedKeyword": "litellm rust vs bifrost which ai",
+      "summary": "LiteLLM Rust has entered the AI gateway conversation with some ambitious performance claims. But if...",
+      "score": 69,
       "publishedAt": "2026-11-30"
     },
     {
@@ -124,6 +135,17 @@
       "publishedAt": "2026-11-27"
     },
     {
+      "id": "trend-three-projects-three-orgs-and-the-third",
+      "title": "Three Projects, Three Orgs, and The Third Cup",
+      "url": "https://dev.to/thethirdcup/three-projects-three-orgs-and-the-third-cup-1pmb",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "three projects three orgs and the",
+      "summary": "Hey everyone,  This is my first post here in The Third Cup. Since I am just getting settled into the...",
+      "score": 60,
+      "publishedAt": "2026-11-30"
+    },
+    {
       "id": "trend-ghostwrightghost-os-full-computer-use-for",
       "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
       "url": "https://github.com/ghostwright/ghost-os",
@@ -142,29 +164,7 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "the uncanny valley of the stand up",
       "summary": "Every morning at 9:02, seven grown adults turn on their cameras and perform a small theatrical ritual...",
-      "score": 55,
-      "publishedAt": "2026-11-30"
-    },
-    {
-      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
-      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
-      "url": "https://github.com/keinsaasforever/better-chatbot",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "keinsaasforever better chatbot",
-      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-11-06"
-    },
-    {
-      "id": "trend-bytechefhqbytechef-open-source-ai-agents",
-      "title": "bytechefhq/bytechef: Open-source AI agents and workflow automation. Self-host or embed in your S",
-      "url": "https://github.com/bytechefhq/bytechef",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "bytechefhq bytechef",
-      "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,066 stars on GitHub).",
-      "score": 55,
+      "score": 57,
       "publishedAt": "2026-11-30"
     }
   ]

@@ -34,6 +34,7 @@
 
 ## Technical Engineering Blog
 
+- [Automating SaaS Subscription Sync with HMAC Webhooks, IP Allowlists, and D1 SQLite](https://shadowflow.work/blog/automating-saas-billing-webhooks-d1-subscription-sync): A production blueprint for verifying signed billing webhooks, preventing replay events, and updating plan entitlements at the edge.
 - [Running Headless Browser Agents Inside Visual Workflow DAGs Without Fragile Scrapers](https://shadowflow.work/blog/autonomous-browser-agents-playwright-visual-dag): How teams pair structured Playwright DOM actions with deterministic retry steps to automate SaaS portals that lack public REST APIs.
 - [Automated SOC Incident Response and Alert Triage with Visual DAGs and MCP](https://shadowflow.work/blog/automated-soc-incident-response-workflow): How security teams automate SIEM alert enrichment, IOC extraction, and Jira or Slack escalation using ShadowFlow visual DAGs and Model Context Protocol tools.
 - [Automating E-Commerce Order Fulfillment and Multi-Warehouse Inventory Sync](https://shadowflow.work/blog/automated-ecommerce-order-fulfillment-workflow): Architecture and latency benchmarks for syncing Shopify webhooks, warehouse inventory updates, and carrier labels on Cloudflare Workers without per-task SaaS fees.
