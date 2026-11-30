@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T12:27:05.608918+00:00",
+  "updatedAt": "2026-11-30T12:29:14.302155+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -58,6 +58,72 @@
       "publishedAt": "2026-11-30"
     },
     {
+      "id": "trend-multiverse-a-trustworthy-tool-use",
+      "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+      "url": "http://arxiv.org/abs/2611.37957v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "multiverse a trustworthy tool use",
+      "summary": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they o",
+      "score": 65,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "trend-grounded-in-imagination-belief-guided",
+      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
+      "url": "http://arxiv.org/abs/2611.37955v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "grounded in imagination belief",
+      "summary": "A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the ",
+      "score": 65,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "trend-compass-bridging-agentic-reasoning-and",
+      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
+      "url": "http://arxiv.org/abs/2611.37941v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "compass bridging agentic reasoning",
+      "summary": "Everyday manipulation requires both reasoning and dexterity. A robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also performing precise, coordinated actions. Vis",
+      "score": 65,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "trend-bench-the-weights-can-ai-agents-debug",
+      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+      "url": "http://arxiv.org/abs/2611.37936v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "bench the weights can ai agents",
+      "summary": "Weight-space programming, the ability to read a network's weights and edit them directly without gradients, is an emerging capability of coding agents. We introduce Bench the Weights, a benchmark that tests whether AI agents can debug neural networks in weight",
+      "score": 65,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "trend-a-proactive-longitudinal-clinical-agent",
+      "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
+      "url": "http://arxiv.org/abs/2611.37906v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "a proactive longitudinal clinical",
+      "summary": "Intensive care unit (ICU) monitoring requires continuous integration of evolving patient records, yet conventional alarm systems lack comprehensive contextual explanations and patient-specific adaptability, generating redundant alerts and still burdening clini",
+      "score": 65,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "trend-monitoring-activations-for-real-time",
+      "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+      "url": "http://arxiv.org/abs/2611.37857v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "monitoring activations for real",
+      "summary": "A large language model (LLM) that helps a defender secure a system can also assist a user attempting to compromise it. To prevent harmful misuse of LLMs, monitors can be used to recognize when a user starts misusing it and when the LLM starts to provide harmfu",
+      "score": 65,
+      "publishedAt": "2026-11-27"
+    },
+    {
       "id": "trend-ghostwrightghost-os-full-computer-use-for",
       "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
       "url": "https://github.com/ghostwright/ghost-os",
@@ -99,72 +165,6 @@
       "suggestedKeyword": "bytechefhq bytechef",
       "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,066 stars on GitHub).",
       "score": 55,
-      "publishedAt": "2026-11-30"
-    },
-    {
-      "id": "trend-eat-pray-aiyutu-cli-mcp-server-and-ai",
-      "title": "eat-pray-ai/yutu: CLI, MCP server, and AI agent to automate YouTube workflows",
-      "url": "https://github.com/eat-pray-ai/yutu",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "eat pray ai yutu",
-      "summary": "CLI, MCP server, and AI agent to automate YouTube workflows (740 stars on GitHub).",
-      "score": 53,
-      "publishedAt": "2026-11-29"
-    },
-    {
-      "id": "trend-capture0xadstrike-ai-powered-modular",
-      "title": "capture0x/AdStrike: AI-powered modular Active Directory red-team framework for authorized penet",
-      "url": "https://github.com/capture0x/AdStrike",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "capture0x adstrike",
-      "summary": "AI-powered modular Active Directory red-team framework for authorized penetration testing, AD enumeration, attack-path analysis,   Kerberos/ADCS workflows, reporting, operator automation, and MCP server integration. (506 stars on GitHub).",
-      "score": 52,
-      "publishedAt": "2026-10-17"
-    },
-    {
-      "id": "trend-stop-asking-ai-to-sound-human-lint-it",
-      "title": "Stop Asking AI to \"Sound Human.\" Lint It Like Code.",
-      "url": "https://dev.to/debashish_ghosal/stop-asking-ai-to-sound-human-lint-it-like-code-k6",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "stop asking ai to sound human lint",
-      "summary": "TLDR   Asking an AI to \"write naturally\" produces generic corporate prose. Instead, extract...",
-      "score": 50,
-      "publishedAt": "2026-11-30"
-    },
-    {
-      "id": "trend-a-minimal-webmcp-demo-in-chrome-typed",
-      "title": "A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",
-      "url": "https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "a minimal webmcp demo in chrome",
-      "summary": "One static page registers four WebMCP tools. A type check, a headless Chrome test and Google's webmcp-evals smoke runner verify them with no model and no API key. Driven by webmcp-extension with Gemini, the agent made every expected tool call in 20 of 20 conve",
-      "score": 48,
-      "publishedAt": "2026-11-29"
-    },
-    {
-      "id": "trend-i-cant-debug-without-ai-anymore-and-it",
-      "title": "I can't debug without AI anymore 😭 (and it scares me a little).",
-      "url": "https://dev.to/web_dev-usman/i-cant-debug-without-ai-anymore-and-it-scares-me-a-little-95i",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "i cant debug without ai anymore and",
-      "summary": "I'm noticing something right now where developers reach for the chat box before they even read the...",
-      "score": 46,
-      "publishedAt": "2026-11-30"
-    },
-    {
-      "id": "trend-i-let-ai-agents-run-my-production-site",
-      "title": "I let AI agents run my production site for 6 months. Here's everything they broke.",
-      "url": "https://dev.to/rajan_nishad/i-let-ai-agents-run-my-production-site-for-6-months-heres-everything-they-broke-1mdh",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "i let ai agents run my production",
-      "summary": "I'm a student and I run ryzenstudy.com on my own. Students at my university (AKTU) use it to download...",
-      "score": 44,
       "publishedAt": "2026-11-30"
     }
   ]
