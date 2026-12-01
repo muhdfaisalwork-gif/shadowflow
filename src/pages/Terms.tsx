@@ -56,8 +56,8 @@ export default function Terms() {
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-foreground">4. Cloud Subscriptions &amp; Billing</h2>
               <p>
-                Certain managed hosting tiers and team collaboration tools require a paid subscription. Our order
-                process is conducted by our online reseller Paddle.com, which acts as Merchant of Record for all orders.
+                Certain managed hosting tiers and team collaboration tools require a paid subscription. Paid
+                checkout and subscription billing are processed securely through <strong>Kelviq</strong>.
                 Subscriptions renew on a monthly or annual basis, and you may cancel at any time so cancellation takes
                 effect at the end of the current billing cycle. See our{" "}
                 <Link to="/refund-policy" className="text-primary underline underline-offset-4">

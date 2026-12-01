@@ -29,10 +29,11 @@ import {
   getStoredSubscription,
   activateLicenseKey,
   getCheckoutUrl,
-  openPaddleCheckout,
+  createKelviqCheckout,
   saveSubscription,
   isDemoBillingEnabled,
 } from '@/lib/billing/subscription';
+import { d1Api } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -46,6 +47,7 @@ export function PricingSection({ isStandalonePage = false }: { isStandalonePage?
   const [licenseInput, setLicenseInput] = useState('');
   const [copiedDemoKey, setCopiedDemoKey] = useState(false);
   const [isActivating, setIsActivating] = useState(false);
+  const [loadingTier, setLoadingTier] = useState<PlanTier | null>(null);
   const demoBilling = isDemoBillingEnabled();
 
   useEffect(() => {
@@ -70,15 +72,27 @@ export function PricingSection({ isStandalonePage = false }: { isStandalonePage?
       return;
     }
 
+    if (!user || !d1Api.getToken()) {
+      toast.info('Please sign in to upgrade your subscription.');
+      navigate('/login');
+      return;
+    }
+
+    setLoadingTier(tier);
     try {
-      await openPaddleCheckout({
-        tier,
-        interval,
-        userEmail: user?.email,
-        userId: user?.id,
+      const { checkoutUrl } = await createKelviqCheckout({
+        planIdentifier: tier === 'enterprise' ? 'shadowflow-enterprise' : 'shadowflow-pro',
+        chargePeriod: interval === 'annual' ? 'YEARLY' : 'MONTHLY',
       });
-    } catch {
-      setCheckoutModalTier(tier);
+      window.location.assign(checkoutUrl);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Unable to start checkout';
+      toast.error(message);
+      if (demoBilling) {
+        setCheckoutModalTier(tier);
+      }
+    } finally {
+      setLoadingTier(null);
     }
   };
 
@@ -142,7 +156,7 @@ export function PricingSection({ isStandalonePage = false }: { isStandalonePage?
           )}
           <p className="text-lg text-muted-foreground mb-8">
             Import any n8n workflow, generate AI pipelines, and execute graphs in the cloud.
-            Powered by Paddle global checkout.
+            Powered by Kelviq global billing.
           </p>
 
           {/* Billing Interval Toggle */}
@@ -247,10 +261,13 @@ export function PricingSection({ isStandalonePage = false }: { isStandalonePage?
                 <Button
                   size="lg"
                   variant={plan.highlighted ? 'default' : 'outline'}
+                  disabled={loadingTier === plan.id}
                   className={`w-full font-semibold ${plan.highlighted ? 'gradient-primary text-white border-0' : ''}`}
                   onClick={() => handleSelectPlan(plan.id)}
                 >
-                  {isCurrentPlan
+                  {loadingTier === plan.id
+                    ? 'Redirecting to checkout…'
+                    : isCurrentPlan
                     ? plan.id === 'free'
                       ? 'Open Dashboard'
                       : 'Manage Active Plan'
@@ -292,7 +309,7 @@ export function PricingSection({ isStandalonePage = false }: { isStandalonePage?
               Upgrade to {checkoutModalTier ? SAAS_PLANS[checkoutModalTier].name : 'Shadow Flow Pro'}
             </DialogTitle>
             <DialogDescription>
-              Activate with a license key or complete checkout via Paddle.
+              Activate with a license key or complete checkout via Kelviq.
             </DialogDescription>
           </DialogHeader>
 

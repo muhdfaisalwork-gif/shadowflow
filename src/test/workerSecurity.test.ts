@@ -3860,137 +3860,296 @@ describe("Worker Backend Security & Contract Suite", () => {
     expect(lastStatus).toBe(429);
   });
 
-  it("verifies Paddle-Signature webhook events and upgrades user_subscriptions on transaction.completed", async () => {
+  it("verifies Kelviq webhooks (403 on invalid, idempotent, upgrades/cancels) and protects checkout, portal, and entitlements", async () => {
     const mock = createMockDb();
-    const paddleSecret = "pdl_ntfset_test_secret_at_least_32_chars";
+    const kelviqWebhookSecret = "kq_whsec_test_secret_at_least_32_chars";
     const env: Env = {
       ...createEnv(mock.db),
-      ADMIN_EMAILS: "owner@shadowflow.work",
-      PAYMENTS_WEBHOOK_SECRET: paddleSecret,
-      PAYMENTS_PROVIDER: "paddle",
+      KELVIQ_SERVER_API_KEY: "server-test-key-uuid:secret-uuid",
+      KELVIQ_WEBHOOK_SECRET: kelviqWebhookSecret,
+      KELVIQ_ENV: "production",
+      APP_BASE_URL: "https://shadowflow.work",
     };
 
-    const paddlePayload = JSON.stringify({
-      event_id: "evt_paddle_1001",
-      event_type: "transaction.completed",
-      data: {
-        currency_code: "USD",
-        custom_data: { userId: "user_paddle_1", tier: "pro" },
-        details: { totals: { total: "1900" } },
-      },
-    });
-    const ts = String(Math.floor(Date.now() / 1000));
-    const h1 = await signWebhookHmac(paddleSecret, `${ts}:${paddlePayload}`);
-
-    // Forged h1 -> 401
-    const badRes = await worker.fetch(
-      new Request("https://shadowflow.work/webhook/payments", {
+    // Sign up a real D1 user to obtain a valid JWT and authoritative user.id
+    const signupRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/auth/signup", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Paddle-Signature": `ts=${ts};h1=${"0".repeat(64)}`,
-        },
-        body: paddlePayload,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: "kelviq-buyer@shadowflow.work", password: "StrongPassword123!" }),
       }),
       env
     );
-    expect(badRes.status).toBe(401);
+    expect(signupRes.status).toBe(201);
+    const { user, token } = (await signupRes.json()) as { user: { id: string }; token: string };
 
-    // Valid Paddle-Signature -> 201 and upgrades user_subscriptions
-    const okRes = await worker.fetch(
-      new Request("https://shadowflow.work/webhook/payments", {
+    // 1. Checkout requires authentication and rejects foreign/invalid plan identifiers
+    const unauthCheckout = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/checkout", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Paddle-Signature": `ts=${ts};h1=${h1}`,
-        },
-        body: paddlePayload,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planIdentifier: "shadowflow-pro", chargePeriod: "MONTHLY" }),
       }),
       env
     );
-    expect(okRes.status).toBe(201);
-    expect(mock.payments.length).toBe(1);
-    expect(mock.payments[0].provider).toBe("paddle");
-    expect(mock.payments[0].amount_cents).toBe(1900);
-    expect(mock.userSubscriptions.get("user_paddle_1")).toBe("pro");
+    expect(unauthCheckout.status).toBe(401);
 
-    // Signed subscription.canceled -> 201 and downgrades user_subscriptions back to free
-    const cancelPayload = JSON.stringify({
-      event_id: "evt_paddle_1002",
-      event_type: "subscription.canceled",
-      data: {
-        currency_code: "USD",
-        custom_data: { userId: "user_paddle_1", tier: "pro" },
-      },
-    });
-    const cancelH1 = await signWebhookHmac(paddleSecret, `${ts}:${cancelPayload}`);
-    const cancelRes = await worker.fetch(
-      new Request("https://shadowflow.work/webhook/payments", {
+    const foreignPlanCheckout = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Paddle-Signature": `ts=${ts};h1=${cancelH1}`,
+          Authorization: `Bearer ${token}`,
         },
-        body: cancelPayload,
+        body: JSON.stringify({ planIdentifier: "pro", chargePeriod: "MONTHLY" }),
       }),
       env
     );
-    expect(cancelRes.status).toBe(201);
-    expect(mock.userSubscriptions.get("user_paddle_1")).toBe("free");
+    expect(foreignPlanCheckout.status).toBe(400);
 
-    // Dynamic Paddle IP allowlist rejects non-Paddle IPs with 403 and accepts fetched Paddle IPs
-    const origIpFetch = globalThis.fetch;
-    globalThis.fetch = (async (input: RequestInfo | URL) => {
-      const u = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
-      if (u === "https://api.paddle.com/ips") {
+    // 2. Mock Kelviq API calls for checkout, portal (400 vs 200), and entitlements (fail-closed)
+    let capturedCheckoutBody: Record<string, unknown> | null = null;
+    let portalMode: "missing_customer" | "ok" = "missing_customer";
+    let entitlementMode: "error" | "ok" = "error";
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const urlStr = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      if (urlStr.includes("/checkout")) {
+        const bodyText =
+          typeof init?.body === "string"
+            ? init.body
+            : input instanceof Request
+              ? await input.clone().text()
+              : "{}";
+        capturedCheckoutBody = JSON.parse(bodyText) as Record<string, unknown>;
         return new Response(
-          JSON.stringify({ data: { ipv4_cidrs: ["34.237.3.244/32"] } }),
+          JSON.stringify({
+            checkoutSessionId: "cs_live_123",
+            checkoutUrl: "https://www.kelviq.com/checkout/cs_live_123/",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      if (urlStr.includes("/portal")) {
+        if (portalMode === "missing_customer") {
+          return new Response(JSON.stringify({ message: "Customer not found or missing email" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return new Response(
+          JSON.stringify({
+            token: "portal_tok_abc",
+            email: "kelviq-buyer@shadowflow.work",
+            customerPortalUrl: "https://www.kelviq.com/portal/shadowflow/",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      if (urlStr.includes("/entitlements")) {
+        if (entitlementMode === "error") {
+          return new Response(JSON.stringify({ message: "Upstream error" }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return new Response(
+          JSON.stringify({
+            customerId: `sf_${user.id}`,
+            entitlements: [{ featureId: "shadowflow-unlimited-workflows", hasAccess: true }],
+          }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       }
       return new Response("Not Found", { status: 404 });
     }) as typeof fetch;
-    try {
-      const ipBlockedRes = await worker.fetch(
-        new Request("https://shadowflow.work/webhook/payments", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "cf-connecting-ip": "203.0.113.10",
-            "Paddle-Signature": `ts=${ts};h1=${h1}`,
-          },
-          body: paddlePayload,
-        }),
-        env
-      );
-      expect(ipBlockedRes.status).toBe(403);
 
-      const allowedEvent = JSON.stringify({
-        event_id: "evt_paddle_1003",
-        event_type: "transaction.completed",
-        data: {
-          currency_code: "USD",
-          custom_data: { userId: "user_paddle_2", tier: "pro" },
-          details: { totals: { total: "1900" } },
-        },
-      });
-      const allowedH1 = await signWebhookHmac(paddleSecret, `${ts}:${allowedEvent}`);
-      const ipAllowedRes = await worker.fetch(
-        new Request("https://shadowflow.work/webhook/payments", {
+    try {
+      // Spoofed customerId in request body is ignored; server uses namespaced sf_<user.id> from JWT
+      const okCheckout = await worker.fetch(
+        new Request("https://shadowflow.work/api/kelviq/checkout", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "cf-connecting-ip": "34.237.3.244",
-            "Paddle-Signature": `ts=${ts};h1=${allowedH1}`,
+            Authorization: `Bearer ${token}`,
           },
-          body: allowedEvent,
+          body: JSON.stringify({
+            planIdentifier: "shadowflow-pro",
+            chargePeriod: "MONTHLY",
+            customerId: "spoofed_attacker_id",
+          }),
         }),
         env
       );
-      expect(ipAllowedRes.status).toBe(201);
-      expect(mock.userSubscriptions.get("user_paddle_2")).toBe("pro");
+      expect(okCheckout.status).toBe(200);
+      const checkoutJson = (await okCheckout.json()) as { checkoutUrl: string };
+      expect(checkoutJson.checkoutUrl).toBe("https://www.kelviq.com/checkout/cs_live_123/");
+      expect(capturedCheckoutBody?.customer_id).toBe(`sf_${user.id}`);
+      expect((capturedCheckoutBody?.metadata as Record<string, unknown>)?.app).toBe("shadowflow");
+      expect(capturedCheckoutBody?.success_url).toBe(
+        "https://shadowflow.work/dashboard?checkout=success&plan=shadowflow-pro"
+      );
+
+      // Portal returns clean 400 when customer record does not exist in Kelviq yet
+      const portal400 = await worker.fetch(
+        new Request("https://shadowflow.work/api/kelviq/portal", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        env
+      );
+      expect(portal400.status).toBe(400);
+
+      // Portal returns signed URL when customer exists
+      portalMode = "ok";
+      const portalOk = await worker.fetch(
+        new Request("https://shadowflow.work/api/kelviq/portal", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        env
+      );
+      expect(portalOk.status).toBe(200);
+      const portalJson = (await portalOk.json()) as { portalUrl: string };
+      expect(portalJson.portalUrl).toBe("https://www.kelviq.com/portal/shadowflow/?token=portal_tok_abc");
+
+      // Entitlements fails closed (hasAccess: false) if Kelviq API errors
+      const entFailClosed = await worker.fetch(
+        new Request("https://shadowflow.work/api/kelviq/entitlements?feature=shadowflow-unlimited-workflows", {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        env
+      );
+      expect(entFailClosed.status).toBe(200);
+      expect(((await entFailClosed.json()) as { hasAccess: boolean }).hasAccess).toBe(false);
     } finally {
-      globalThis.fetch = origIpFetch;
+      globalThis.fetch = origFetch;
     }
+
+    // 3. Webhooks: invalid signature -> 403
+    const webhookId = "wh_msg_1001";
+    const ts = String(Math.floor(Date.now() / 1000));
+    const checkoutEventBody = JSON.stringify({
+      id: "evt_kelviq_1001",
+      type: "checkout.completed",
+      data: {
+        customerId: `sf_${user.id}`,
+        planIdentifier: "shadowflow-pro",
+        metadata: { app: "shadowflow", userId: user.id },
+        amountCents: 1900,
+        currency: "USD",
+      },
+    });
+    const invalidWebhookRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/webhooks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "webhook-id": webhookId,
+          "webhook-timestamp": ts,
+          "webhook-signature": `v1,${"0".repeat(64)}`,
+        },
+        body: checkoutEventBody,
+      }),
+      env
+    );
+    expect(invalidWebhookRes.status).toBe(403);
+
+    // Multi-project isolation: valid signed webhook from another project (styloric) is ignored cleanly
+    const styloricWebhookId = "wh_msg_styloric_1";
+    const styloricEventBody = JSON.stringify({
+      id: "evt_styloric_9001",
+      type: "checkout.completed",
+      data: {
+        customerId: "styloric_cust_99",
+        planIdentifier: "pro",
+        amountCents: 9900,
+        currency: "USD",
+      },
+    });
+    const styloricSig = await signWebhookHmac(kelviqWebhookSecret, `${styloricWebhookId}.${ts}.${styloricEventBody}`);
+    const styloricRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/webhooks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "webhook-id": styloricWebhookId,
+          "webhook-timestamp": ts,
+          "webhook-signature": `v1,${styloricSig}`,
+        },
+        body: styloricEventBody,
+      }),
+      env
+    );
+    expect(styloricRes.status).toBe(200);
+    expect(((await styloricRes.json()) as { ignored?: boolean }).ignored).toBe(true);
+    expect(mock.payments.length).toBe(0);
+    expect(mock.userSubscriptions.size).toBe(0);
+
+    // Valid Kelviq signature for ShadowFlow -> 201 and upgrades user_subscriptions using unprefixed user.id
+    const validSig = await signWebhookHmac(kelviqWebhookSecret, `${webhookId}.${ts}.${checkoutEventBody}`);
+    const validWebhookRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/webhooks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "webhook-id": webhookId,
+          "webhook-timestamp": ts,
+          "webhook-signature": `v1,${validSig}`,
+        },
+        body: checkoutEventBody,
+      }),
+      env
+    );
+    expect(validWebhookRes.status).toBe(201);
+    expect(mock.payments.length).toBe(1);
+    expect(mock.payments[0].provider).toBe("kelviq");
+    expect(mock.payments[0].user_id).toBe(user.id);
+    expect(mock.userSubscriptions.get(user.id)).toBe("pro");
+
+    // Duplicate event ID -> 200 { duplicate: true } without re-inserting
+    const dupWebhookRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/webhooks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "webhook-id": webhookId,
+          "webhook-timestamp": ts,
+          "webhook-signature": `v1,${validSig}`,
+        },
+        body: checkoutEventBody,
+      }),
+      env
+    );
+    expect(dupWebhookRes.status).toBe(200);
+    expect(((await dupWebhookRes.json()) as { duplicate?: boolean }).duplicate).toBe(true);
+    expect(mock.payments.length).toBe(1);
+
+    // Signed subscription.cancelled -> 201 and downgrades user back to free
+    const cancelWebhookId = "wh_msg_1002";
+    const cancelEventBody = JSON.stringify({
+      id: "evt_kelviq_1002",
+      type: "subscription.cancelled",
+      data: {
+        customerId: `sf_${user.id}`,
+        planIdentifier: "shadowflow-pro",
+      },
+    });
+    const cancelSig = await signWebhookHmac(kelviqWebhookSecret, `${cancelWebhookId}.${ts}.${cancelEventBody}`);
+    const cancelRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/webhooks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "webhook-id": cancelWebhookId,
+          "webhook-timestamp": ts,
+          "webhook-signature": `v1,${cancelSig}`,
+        },
+        body: cancelEventBody,
+      }),
+      env
+    );
+    expect(cancelRes.status).toBe(201);
+    expect(mock.userSubscriptions.get(user.id)).toBe("free");
   });
 });

@@ -1,10 +1,14 @@
 // ============================================================================
-// Shadow Flow — Zero-Cost SaaS Subscription, Quota & Merchant-of-Record Engine
-// Supports Lemon Squeezy & Polar.sh ($0/mo Merchant of Record) + License Keys
+// Shadow Flow — SaaS Subscription, Quota & Kelviq Billing Engine
+// Supports Kelviq server-side checkout & portal + License Key fallback
 // ============================================================================
+
+import { d1Api } from '@/lib/api';
 
 export type PlanTier = 'free' | 'pro' | 'enterprise';
 export type BillingInterval = 'monthly' | 'annual';
+export type KelviqPlanIdentifier = 'shadowflow-pro' | 'shadowflow-enterprise';
+export type KelviqChargePeriod = 'MONTHLY' | 'YEARLY';
 
 export interface PlanDefinition {
   id: PlanTier;
@@ -113,7 +117,7 @@ export interface UserSubscriptionState {
   tier: PlanTier;
   interval: BillingInterval;
   status: 'active' | 'trialing' | 'canceled';
-  provider: 'paddle' | 'lemonsqueezy' | 'polar' | 'license_key' | 'free';
+  provider: 'kelviq' | 'lemonsqueezy' | 'polar' | 'license_key' | 'free';
   licenseKey?: string;
   activatedAt: string;
   renewsAt?: string;
@@ -317,89 +321,51 @@ export function getCheckoutUrl(
   };
 }
 
-export const PADDLE_PRICE_IDS: Record<'pro' | 'enterprise', Record<BillingInterval, string>> = {
-  pro: {
-    monthly: 'pri_01m8dt7zc4jw9y7tfak2xmkdze',
-    annual: 'pri_01m8dt7zp8pn85b9pff3hdc3ee',
-  },
-  enterprise: {
-    monthly: 'pri_01m8dvcj1dwm7w13gx7tfddfr6',
-    annual: 'pri_01m8dvcjapftt6ppm9gk759vvt',
-  },
-};
-
-declare global {
-  interface Window {
-    Paddle?: {
-      Initialize: (opts: { token: string; pwCustomer?: { id: string } }) => void;
-      Checkout: {
-        open: (opts: {
-          items: Array<{ priceId: string; quantity: number }>;
-          customer?: { email?: string };
-          customData?: Record<string, string>;
-          settings?: { successUrl?: string };
-        }) => void;
-      };
-    };
-  }
-}
-
-let paddleScriptPromise: Promise<void> | null = null;
-let paddleInitialized = false;
-
-function loadPaddleJs(): Promise<void> {
-  if (typeof window === 'undefined') return Promise.reject(new Error('No window'));
-  if (window.Paddle) return Promise.resolve();
-  if (paddleScriptPromise) return paddleScriptPromise;
-
-  paddleScriptPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      paddleScriptPromise = null;
-      reject(new Error('Failed to load Paddle checkout script'));
-    };
-    document.head.appendChild(script);
-  });
-  return paddleScriptPromise;
-}
-
-export async function openPaddleCheckout(params: {
-  tier: 'pro' | 'enterprise';
-  interval: BillingInterval;
-  userEmail?: string;
-  userId?: string;
-  paddleCustomerId?: string;
-}): Promise<void> {
+function buildWorkerUrl(path: string): string {
   const env = (import.meta as unknown as { env?: Record<string, string> }).env || {};
-  const clientToken = env.VITE_PADDLE_CLIENT_TOKEN || 'live_0b5b8fa03ac914179b3291dbd61';
-  const priceId = PADDLE_PRICE_IDS[params.tier][params.interval];
+  const base = (env.VITE_WORKER_API_URL || '').trim().replace(/\/+$/, '');
+  return base ? `${base}${path}` : path;
+}
 
-  await loadPaddleJs();
-  if (!window.Paddle) {
-    throw new Error('Paddle checkout unavailable');
+function assertSafeHttpsUrl(rawUrl: string, label: string): string {
+  const parsed = new URL(rawUrl);
+  if (parsed.protocol !== 'https:') {
+    throw new Error(`Unsafe ${label} protocol`);
   }
-  const hasPaddleCustomerId =
-    typeof params.paddleCustomerId === 'string' && params.paddleCustomerId.startsWith('ctm_');
-  if (!paddleInitialized) {
-    window.Paddle.Initialize({
-      token: clientToken,
-      ...(hasPaddleCustomerId ? { pwCustomer: { id: params.paddleCustomerId! } } : {}),
-    });
-    paddleInitialized = true;
-  }
+  return parsed.toString();
+}
 
-  window.Paddle.Checkout.open({
-    items: [{ priceId, quantity: 1 }],
-    ...(params.userEmail ? { customer: { email: params.userEmail } } : {}),
-    customData: {
-      tier: params.tier,
-      ...(params.userId ? { userId: params.userId } : {}),
-    },
-    settings: {
-      successUrl: `${window.location.origin}/dashboard?upgraded=${params.tier}`,
-    },
+/**
+ * Starts a server-side Kelviq checkout session for the signed-in user.
+ * `customerId` is always resolved on the server from the user's verified JWT.
+ */
+export async function createKelviqCheckout(params: {
+  planIdentifier: KelviqPlanIdentifier;
+  chargePeriod: KelviqChargePeriod;
+  features?: Array<{ identifier: string; quantity: number }>;
+}): Promise<{ checkoutUrl: string; checkoutSessionId: string }> {
+  const res = await d1Api.request<{ checkoutUrl: string; checkoutSessionId: string }>(
+    buildWorkerUrl('/api/kelviq/checkout'),
+    {
+      method: 'POST',
+      body: JSON.stringify(params),
+    }
+  );
+  return {
+    checkoutUrl: assertSafeHttpsUrl(res.checkoutUrl, 'checkout URL'),
+    checkoutSessionId: res.checkoutSessionId,
+  };
+}
+
+/**
+ * Creates a short-lived signed Kelviq customer billing portal session
+ * for the signed-in user.
+ */
+export async function openKelviqPortal(): Promise<{ portalUrl: string }> {
+  const res = await d1Api.request<{ portalUrl: string }>(buildWorkerUrl('/api/kelviq/portal'), {
+    method: 'POST',
   });
+  return {
+    portalUrl: assertSafeHttpsUrl(res.portalUrl, 'portal URL'),
+  };
 }

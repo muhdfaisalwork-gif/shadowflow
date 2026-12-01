@@ -30,11 +30,11 @@ export default function RefundPolicy() {
 
           <div className="space-y-8 text-xs sm:text-sm text-muted-foreground leading-relaxed">
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">1. Merchant of Record</h2>
+              <h2 className="text-lg font-bold text-foreground">1. Billing &amp; Payment Processing</h2>
               <p>
-                Our order process is conducted by our online reseller <strong>Paddle.com</strong>. Paddle.com is the
-                Merchant of Record for all ShadowFlow paid subscriptions, handles payment processing and sales tax
-                compliance, and provides customer billing support for all orders.
+                ShadowFlow paid subscriptions and one-time plan purchases are billed securely through{" "}
+                <strong>Kelviq</strong>. You can manage payment methods, invoices, and active subscriptions directly
+                from your account billing portal.
               </p>
             </section>
 
@@ -46,16 +46,16 @@ export default function RefundPolicy() {
                 Refunds are issued back to the original payment method used at checkout.
               </p>
               <p>
-                Requests submitted within the 14-day window are handled in line with Paddle&apos;s Consumer Buyer Terms
-                and applicable consumer protection laws.
+                Requests submitted within the 14-day window are reviewed and processed in accordance with applicable
+                consumer protection laws.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-foreground">3. Subscription Cancellation</h2>
               <p>
-                You may cancel your ShadowFlow subscription at any time before your next billing date from your billing
-                receipt link or by contacting support. When you cancel:
+                You may cancel your ShadowFlow subscription at any time before your next billing date from the billing
+                portal in Account Settings or by contacting support. When you cancel:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-foreground/90">
                 <li>No further recurring charges will be billed after the cancellation is confirmed.</li>
@@ -67,8 +67,8 @@ export default function RefundPolicy() {
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-foreground">4. How to Request a Refund or Cancel</h2>
               <p>
-                To request a refund or help with an order, include your Paddle order reference or account email and reach
-                out through either option:
+                To request a refund or help with an order, include your invoice/order reference or account email and
+                reach out through either option:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-foreground/90">
                 <li>
@@ -80,7 +80,7 @@ export default function RefundPolicy() {
                   <Link to="/contact" className="text-primary underline underline-offset-4">
                     Contact page
                   </Link>{" "}
-                  or use the billing management link in your Paddle purchase receipt.
+                  or manage your subscription directly from Account Settings.
                 </li>
               </ul>
             </section>

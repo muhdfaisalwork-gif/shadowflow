@@ -3,6 +3,22 @@
 // Powered by Cloudflare Workers, Cloudflare D1 (SQLite), and Workers AI
 // ============================================================================
 
+import {
+  createKelviqClient,
+  hasFeature,
+  verifyKelviqWebhook,
+  isValidKelviqPlanAndPeriod,
+  resolveAppBaseUrl,
+  toShadowFlowCustomerId,
+  fromShadowFlowCustomerId,
+  isShadowFlowWebhookEvent,
+  SHADOWFLOW_APP_ID,
+  WebhookVerificationError,
+  KelviqApiError,
+  type ChargePeriod,
+  type FeatureListItem,
+} from './kelviq';
+
 export interface D1Result<T = unknown> {
   results?: T[];
   success: boolean;
@@ -40,6 +56,10 @@ export interface Env {
   SEO_BOT_SECRET?: string;
   PAYMENTS_WEBHOOK_SECRET?: string;
   PAYMENTS_PROVIDER?: string;
+  KELVIQ_SERVER_API_KEY?: string;
+  KELVIQ_WEBHOOK_SECRET?: string;
+  KELVIQ_ENV?: string;
+  APP_BASE_URL?: string;
   DB: D1Database;
   AI?: {
     run: (model: string, input: Record<string, unknown>) => Promise<unknown>;
@@ -62,36 +82,6 @@ const ALLOWED_ORIGINS = [
   'http://localhost:4173',
   'http://localhost:4180',
 ];
-
-let cachedPaddleIps: { ips: Set<string>; expiresAt: number } | null = null;
-
-async function getPaddleAllowedIps(useCache: boolean): Promise<Set<string> | null> {
-  const now = Date.now();
-  if (useCache && cachedPaddleIps && cachedPaddleIps.expiresAt > now) {
-    return cachedPaddleIps.ips;
-  }
-  try {
-    const res = await fetch('https://api.paddle.com/ips', {
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { data?: { ipv4_cidrs?: unknown } };
-    const cidrs = Array.isArray(body?.data?.ipv4_cidrs) ? body.data.ipv4_cidrs : [];
-    const ips = new Set<string>();
-    for (const entry of cidrs) {
-      if (typeof entry !== 'string') continue;
-      const ip = entry.trim().split('/')[0];
-      if (ip) ips.add(ip);
-    }
-    if (ips.size === 0) return null;
-    if (useCache) {
-      cachedPaddleIps = { ips, expiresAt: now + 3600_000 };
-    }
-    return ips;
-  } catch {
-    return null;
-  }
-}
 
 function getCorsHeaders(request: Request): HeadersInit {
   const origin = request.headers.get('Origin') || '';
@@ -123,7 +113,7 @@ function jsonResponse(
   if (request) {
     try {
       const p = new URL(request.url).pathname;
-      isSensitiveRoute = p.startsWith('/api/auth/') || p.startsWith('/api/admin/');
+      isSensitiveRoute = p.startsWith('/api/auth/') || p.startsWith('/api/admin/') || p.startsWith('/api/kelviq/');
     } catch {
       isSensitiveRoute = false;
     }
@@ -2213,6 +2203,7 @@ async function getUserPlan(userId: string, env: Env): Promise<{ plan: string; li
   try {
     const sub = (await env.DB.prepare('SELECT plan FROM user_subscriptions WHERE user_id = ?').bind(userId).first()) as { plan: string } | null;
     const plan = (sub?.plan || 'free').toLowerCase();
+    if (plan === 'starter') return { plan: 'starter', limit: 50 };
     if (plan === 'pro') return { plan: 'pro', limit: 100 };
     if (plan === 'max' || plan === 'enterprise') return { plan: 'max', limit: 999999 };
     return { plan: 'free', limit: 20 };
@@ -2584,7 +2575,8 @@ async function syncGitHubRepoStats(
 async function buildAdminSummary(env: Env, rangeInfo: RangeInfo): Promise<Record<string, unknown>> {
   const { range, days, sinceDay } = rangeInfo;
   const repoName = (env.GITHUB_REPO || 'muhdfaisalwork-gif/shadowflow').trim();
-  const paymentsConfigured = Boolean(env.PAYMENTS_WEBHOOK_SECRET);
+  const paymentsConfigured = Boolean(env.KELVIQ_WEBHOOK_SECRET || env.PAYMENTS_WEBHOOK_SECRET);
+  const paymentsProvider = env.PAYMENTS_PROVIDER || (env.KELVIQ_WEBHOOK_SECRET ? 'kelviq' : paymentsConfigured ? 'custom' : 'none');
 
   const [
     viewsAgg,
@@ -2705,7 +2697,7 @@ async function buildAdminSummary(env: Env, rangeInfo: RangeInfo): Promise<Record
     },
     payments: {
       status: paymentsConfigured ? 'connected' : 'not_connected',
-      provider: env.PAYMENTS_PROVIDER || (paymentsConfigured ? 'custom' : 'none'),
+      provider: paymentsProvider,
       totalRevenueCents: Number(paymentsAggRow?.totalRevenueCents || 0),
       succeededCount: Number(paymentsAggRow?.succeededCount || 0),
       planBreakdown: (planBreakdownRes.results || []).map((r) => ({
@@ -2916,7 +2908,345 @@ export default {
       return Response.redirect(downloadUrl, 302);
     }
 
-    // POST /webhook/payments - Provider-agnostic webhook (on hold when PAYMENTS_WEBHOOK_SECRET unset)
+    // POST /api/kelviq/checkout - Server-side Kelviq checkout session creation
+    if (url.pathname === '/api/kelviq/checkout') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method Not Allowed', allowed: ['POST', 'OPTIONS'] }, 405, request, {
+          Allow: 'POST, OPTIONS',
+        });
+      }
+      const user = await getAuthUser(request, env);
+      if (!user) {
+        return jsonResponse({ error: 'Unauthorized: please sign in before starting checkout' }, 401, request);
+      }
+      if (!env.KELVIQ_SERVER_API_KEY) {
+        return jsonResponse({ error: 'Kelviq billing is not configured on this server' }, 503, request);
+      }
+
+      const parsedBody = await readBoundedJson<Record<string, unknown>>(request, 16 * 1024);
+      if (!parsedBody.ok) {
+        return jsonResponse({ error: parsedBody.error }, parsedBody.status, request);
+      }
+
+      const planIdentifier =
+        typeof parsedBody.data.planIdentifier === 'string' ? parsedBody.data.planIdentifier.trim() : '';
+      const chargePeriod =
+        typeof parsedBody.data.chargePeriod === 'string' ? parsedBody.data.chargePeriod.trim() : '';
+
+      if (!isValidKelviqPlanAndPeriod(planIdentifier, chargePeriod)) {
+        return jsonResponse(
+          { error: 'Invalid planIdentifier or chargePeriod for Kelviq checkout' },
+          400,
+          request
+        );
+      }
+
+      let features: FeatureListItem[] | undefined;
+      if (parsedBody.data.features !== undefined) {
+        if (!Array.isArray(parsedBody.data.features) || parsedBody.data.features.length > 25) {
+          return jsonResponse({ error: 'features must be a valid array' }, 400, request);
+        }
+        const validated: FeatureListItem[] = [];
+        for (const item of parsedBody.data.features) {
+          if (typeof item !== 'object' || item === null) {
+            return jsonResponse({ error: 'Each feature item must be an object' }, 400, request);
+          }
+          const rec = item as Record<string, unknown>;
+          const identifier = typeof rec.identifier === 'string' ? rec.identifier.trim() : '';
+          const quantity = Number(rec.quantity);
+          if (!identifier || !Number.isInteger(quantity) || quantity < 1 || quantity > 10000) {
+            return jsonResponse(
+              { error: 'Each feature item requires a non-empty identifier and positive integer quantity' },
+              400,
+              request
+            );
+          }
+          validated.push({ identifier, quantity });
+        }
+        if (validated.length > 0) {
+          features = validated;
+        }
+      }
+
+      const baseUrl = resolveAppBaseUrl(env);
+      const successUrl = `${baseUrl}/dashboard?checkout=success&plan=${encodeURIComponent(planIdentifier)}`;
+      const kelviqCustomerId = toShadowFlowCustomerId(user.id);
+
+      try {
+        const client = createKelviqClient(env);
+        const session = await client.checkout.createSession({
+          planIdentifier,
+          chargePeriod: chargePeriod as ChargePeriod,
+          customerId: kelviqCustomerId,
+          successUrl,
+          metadata: {
+            app: SHADOWFLOW_APP_ID,
+            userId: user.id,
+            planIdentifier,
+          },
+          ...(features ? { features } : {}),
+        });
+        return jsonResponse(
+          {
+            checkoutUrl: session.checkoutUrl,
+            checkoutSessionId: session.checkoutSessionId,
+          },
+          200,
+          request
+        );
+      } catch (err) {
+        if (err instanceof KelviqApiError && err.statusCode && err.statusCode >= 400 && err.statusCode < 500) {
+          return jsonResponse({ error: err.message || 'Unable to create checkout session' }, err.statusCode, request);
+        }
+        console.error('[Kelviq] Checkout session error:', err instanceof Error ? err.message : String(err));
+        return jsonResponse({ error: 'Failed to create Kelviq checkout session' }, 502, request);
+      }
+    }
+
+    // POST /api/kelviq/portal - Server-side Kelviq customer portal session creation
+    if (url.pathname === '/api/kelviq/portal') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method Not Allowed', allowed: ['POST', 'OPTIONS'] }, 405, request, {
+          Allow: 'POST, OPTIONS',
+        });
+      }
+      const user = await getAuthUser(request, env);
+      if (!user) {
+        return jsonResponse({ error: 'Unauthorized: please sign in to open the billing portal' }, 401, request);
+      }
+      if (!env.KELVIQ_SERVER_API_KEY) {
+        return jsonResponse({ error: 'Kelviq billing is not configured on this server' }, 503, request);
+      }
+
+      try {
+        const client = createKelviqClient(env);
+        const session = await client.portal.createSession({ customerId: toShadowFlowCustomerId(user.id) });
+        const portalUrl = `${session.customerPortalUrl}?token=${encodeURIComponent(session.token)}`;
+        return jsonResponse({ portalUrl }, 200, request);
+      } catch (err) {
+        if (err instanceof KelviqApiError && (err.statusCode === 400 || err.statusCode === 404)) {
+          return jsonResponse(
+            {
+              error:
+                'No Kelviq billing profile with an email exists for your account yet. Complete a checkout first to manage billing.',
+            },
+            400,
+            request
+          );
+        }
+        console.error('[Kelviq] Portal session error:', err instanceof Error ? err.message : String(err));
+        return jsonResponse({ error: 'Failed to create billing portal session' }, 502, request);
+      }
+    }
+
+    // GET /api/kelviq/entitlements?feature=<featureId> - Fail-closed server-side feature check
+    if (url.pathname === '/api/kelviq/entitlements') {
+      if (request.method !== 'GET') {
+        return jsonResponse({ error: 'Method Not Allowed', allowed: ['GET', 'OPTIONS'] }, 405, request, {
+          Allow: 'GET, OPTIONS',
+        });
+      }
+      const user = await getAuthUser(request, env);
+      if (!user) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, request);
+      }
+      const featureId = (url.searchParams.get('feature') || '').trim();
+      if (!featureId || featureId.length > 128) {
+        return jsonResponse({ error: 'feature query parameter is required' }, 400, request);
+      }
+      const allowed = await hasFeature(env, toShadowFlowCustomerId(user.id), featureId);
+      return jsonResponse({ customerId: user.id, featureId, hasAccess: allowed }, 200, request);
+    }
+
+    // POST /api/kelviq/webhooks - Verified Kelviq webhook receiver with idempotency & project isolation
+    if (url.pathname === '/api/kelviq/webhooks') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method Not Allowed', allowed: ['POST', 'OPTIONS'] }, 405, request, {
+          Allow: 'POST, OPTIONS',
+        });
+      }
+      if (!env.KELVIQ_WEBHOOK_SECRET) {
+        return jsonResponse(
+          { error: 'Kelviq webhook secret is not configured', status: 'not_connected' },
+          503,
+          request
+        );
+      }
+
+      const { text: rawBody, tooLarge } = await readBoundedText(request, 64 * 1024);
+      if (tooLarge) {
+        return jsonResponse({ error: 'Payload Too Large: maximum webhook payload is 64KB' }, 413, request);
+      }
+
+      let event: Record<string, unknown>;
+      try {
+        event = verifyKelviqWebhook(rawBody, request.headers, env.KELVIQ_WEBHOOK_SECRET);
+      } catch (err) {
+        if (err instanceof WebhookVerificationError) {
+          return jsonResponse({ error: err.message || 'Invalid Kelviq webhook signature' }, 403, request);
+        }
+        return jsonResponse({ error: 'Invalid Kelviq webhook signature' }, 403, request);
+      }
+
+      const eventIdRaw =
+        (typeof event.id === 'string' && event.id.trim()) ||
+        (typeof event.eventId === 'string' && event.eventId.trim()) ||
+        (request.headers.get('webhook-id') || '').trim();
+      if (!eventIdRaw) {
+        return jsonResponse({ error: 'Webhook event ID is required' }, 400, request);
+      }
+
+      const eventType = String(event.type || event.event || event.event_type || 'unknown').trim();
+      const eventData =
+        typeof event.data === 'object' && event.data !== null
+          ? (event.data as Record<string, unknown>)
+          : event;
+      const customerObj =
+        typeof eventData.customer === 'object' && eventData.customer !== null
+          ? (eventData.customer as Record<string, unknown>)
+          : null;
+      const planObj =
+        typeof eventData.plan === 'object' && eventData.plan !== null
+          ? (eventData.plan as Record<string, unknown>)
+          : null;
+      const metadata =
+        typeof eventData.metadata === 'object' && eventData.metadata !== null
+          ? (eventData.metadata as Record<string, unknown>)
+          : typeof event.metadata === 'object' && event.metadata !== null
+            ? (event.metadata as Record<string, unknown>)
+            : null;
+
+      const customerId =
+        (typeof eventData.customerId === 'string' && eventData.customerId.trim()) ||
+        (typeof eventData.customer_id === 'string' && eventData.customer_id.trim()) ||
+        (typeof customerObj?.id === 'string' && customerObj.id.trim()) ||
+        null;
+
+      const rawPlan = String(
+        eventData.planIdentifier ||
+          eventData.plan_identifier ||
+          planObj?.identifier ||
+          eventData.plan ||
+          ''
+      )
+        .trim()
+        .toLowerCase();
+
+      // Ignore events from other projects in the same Kelviq organization (e.g. styloric)
+      if (!isShadowFlowWebhookEvent({ rawPlan, customerId, metadata })) {
+        return jsonResponse({ received: true, ignored: true, reason: 'non_shadowflow_project' }, 200, request);
+      }
+
+      const existing = (await env.DB.prepare('SELECT id FROM payments WHERE external_event_id = ?')
+        .bind(eventIdRaw)
+        .first()) as { id: string } | null;
+      if (existing) {
+        return jsonResponse({ received: true, duplicate: true, id: existing.id }, 200, request);
+      }
+
+      const localUserId =
+        fromShadowFlowCustomerId(customerId) ||
+        (typeof metadata?.userId === 'string' && metadata.userId.trim() ? metadata.userId.trim() : null) ||
+        customerId;
+
+      const plan =
+        rawPlan === 'shadowflow-enterprise' || rawPlan === 'enterprise' || rawPlan === 'max'
+          ? 'max'
+          : rawPlan === 'free'
+            ? 'free'
+            : 'pro';
+
+      const amountRaw = Number(eventData.amountCents ?? eventData.amount_cents ?? eventData.amount ?? 0);
+      const amountCents = Number.isFinite(amountRaw) && amountRaw >= 0 ? Math.round(amountRaw) : 0;
+      const currency = String(eventData.currency || eventData.currency_code || 'USD')
+        .trim()
+        .toUpperCase()
+        .slice(0, 8);
+
+      const status =
+        eventType === 'invoice.payment_failed'
+          ? 'failed'
+          : eventType === 'subscription.cancelled'
+            ? 'cancelled'
+            : ['checkout.completed', 'subscription.created', 'subscription.updated', 'subscription.plan_changed'].includes(
+                  eventType
+                )
+              ? 'succeeded'
+              : eventType.slice(0, 32);
+
+      const paymentId = randomId('pay');
+      const nowIso = new Date().toISOString();
+
+      await env.DB.prepare(
+        `INSERT INTO payments (id, provider, external_event_id, user_id, plan, amount_cents, currency, status, metadata, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+        .bind(paymentId, 'kelviq', eventIdRaw, localUserId, plan, amountCents, currency, status, '{}', nowIso)
+        .run();
+
+      switch (eventType) {
+        case 'checkout.completed':
+          // TODO: Grant purchased plan items, send onboarding email, and invalidate cached entitlements
+          if (localUserId) {
+            await env.DB.prepare(
+              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
+               VALUES (?, ?, ?, ?)
+               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
+            )
+              .bind(localUserId, plan, nowIso, nowIso)
+              .run();
+          }
+          break;
+        case 'invoice.payment_failed':
+          // TODO: Notify customer of failed renewal payment and direct them to the billing portal to update payment method
+          break;
+        case 'subscription.created':
+          // TODO: Initialize recurring subscription state and sync initial feature entitlements
+          if (localUserId) {
+            await env.DB.prepare(
+              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
+               VALUES (?, ?, ?, ?)
+               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
+            )
+              .bind(localUserId, plan, nowIso, nowIso)
+              .run();
+          }
+          break;
+        case 'subscription.updated':
+          // TODO: Sync subscription metadata / scheduled end_date without revoking active access before period ends
+          break;
+        case 'subscription.plan_changed':
+          // TODO: Apply upgraded/downgraded tier limits and clear cached entitlements for customerId
+          if (localUserId) {
+            await env.DB.prepare(
+              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
+               VALUES (?, ?, ?, ?)
+               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
+            )
+              .bind(localUserId, plan, nowIso, nowIso)
+              .run();
+          }
+          break;
+        case 'subscription.cancelled':
+          // TODO: Revoke paid entitlements now that the subscription has actually ended and downgrade to free tier
+          if (localUserId) {
+            await env.DB.prepare(
+              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
+               VALUES (?, ?, ?, ?)
+               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
+            )
+              .bind(localUserId, 'free', nowIso, nowIso)
+              .run();
+          }
+          break;
+        default:
+          break;
+      }
+
+      return jsonResponse({ received: true, id: paymentId, eventType }, 201, request);
+    }
+
+    // POST /webhook/payments - Generic HMAC webhook (on hold when PAYMENTS_WEBHOOK_SECRET unset)
     if (url.pathname === '/webhook/payments') {
       if (request.method !== 'POST') {
         return jsonResponse({ error: 'Method Not Allowed', allowed: ['POST', 'OPTIONS'] }, 405, request, {
@@ -2935,65 +3265,26 @@ export default {
         );
       }
 
-      if (
-        (env.PAYMENTS_PROVIDER || '').toLowerCase() === 'paddle' &&
-        (env.ENVIRONMENT !== 'test' || request.headers.has('cf-connecting-ip'))
-      ) {
-        const clientIp = (request.headers.get('cf-connecting-ip') || '').trim();
-        const allowedIps = await getPaddleAllowedIps(env.ENVIRONMENT !== 'test');
-        if (!allowedIps) {
-          return jsonResponse({ error: 'Unable to verify Paddle webhook source IPs' }, 503, request);
-        }
-        if (!clientIp || !allowedIps.has(clientIp)) {
-          return jsonResponse({ error: 'Webhook source IP not allowed' }, 403, request);
-        }
-      }
-
       const { text: rawBody, tooLarge } = await readBoundedText(request, 64 * 1024);
       if (tooLarge) {
         return jsonResponse({ error: 'Payload Too Large: maximum webhook payload is 64KB' }, 413, request);
       }
 
-      const paddleSigHeader = request.headers.get('Paddle-Signature');
-      let sigVerified = false;
-      if (paddleSigHeader) {
-        const parts = Object.fromEntries(
-          paddleSigHeader.split(';').map((seg) => {
-            const idx = seg.indexOf('=');
-            return idx > 0 ? [seg.slice(0, idx).trim(), seg.slice(idx + 1).trim()] : ['', ''];
-          })
-        );
-        const ts = parts.ts || '';
-        const h1 = (parts.h1 || '').toLowerCase();
-        const tsSec = Number(ts);
-        const nowSec = Math.floor(Date.now() / 1000);
-        if (!ts || !h1 || !Number.isFinite(tsSec) || Math.abs(nowSec - tsSec) > 300) {
-          return jsonResponse({ error: 'Expired or invalid Paddle-Signature header' }, 401, request);
-        }
-        const expectedPaddleSig = await computeHmacSha256Hex(env.PAYMENTS_WEBHOOK_SECRET, `${ts}:${rawBody}`);
-        if (!timingSafeEqual(h1, expectedPaddleSig)) {
-          return jsonResponse({ error: 'Invalid Paddle-Signature' }, 401, request);
-        }
-        sigVerified = true;
+      const sigHeader = (request.headers.get('X-Payments-Signature') || '').trim().replace(/^sha256=/i, '').toLowerCase();
+      const rawTs = (request.headers.get('X-Payments-Timestamp') || '').trim();
+      if (!sigHeader || !rawTs) {
+        return jsonResponse({ error: 'Missing payment webhook signature header' }, 401, request);
       }
 
-      if (!sigVerified) {
-        const sigHeader = (request.headers.get('X-Payments-Signature') || '').trim().replace(/^sha256=/i, '').toLowerCase();
-        const rawTs = (request.headers.get('X-Payments-Timestamp') || '').trim();
-        if (!sigHeader || !rawTs) {
-          return jsonResponse({ error: 'Missing payment webhook signature header' }, 401, request);
-        }
+      const tsSec = Number(rawTs);
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (!Number.isFinite(tsSec) || Math.abs(nowSec - tsSec) > 300) {
+        return jsonResponse({ error: 'Expired or invalid payment webhook timestamp' }, 401, request);
+      }
 
-        const tsSec = Number(rawTs);
-        const nowSec = Math.floor(Date.now() / 1000);
-        if (!Number.isFinite(tsSec) || Math.abs(nowSec - tsSec) > 300) {
-          return jsonResponse({ error: 'Expired or invalid payment webhook timestamp' }, 401, request);
-        }
-
-        const expectedSig = await computeHmacSha256Hex(env.PAYMENTS_WEBHOOK_SECRET, `${rawTs}.${rawBody}`);
-        if (!timingSafeEqual(sigHeader, expectedSig)) {
-          return jsonResponse({ error: 'Invalid payment webhook signature' }, 401, request);
-        }
+      const expectedSig = await computeHmacSha256Hex(env.PAYMENTS_WEBHOOK_SECRET, `${rawTs}.${rawBody}`);
+      if (!timingSafeEqual(sigHeader, expectedSig)) {
+        return jsonResponse({ error: 'Invalid payment webhook signature' }, 401, request);
       }
 
       let payload: Record<string, unknown>;
@@ -3007,22 +3298,7 @@ export default {
         return jsonResponse({ error: 'Invalid JSON payment webhook payload' }, 400, request);
       }
 
-      const isPaddlePayload = typeof payload.event_id === 'string' && typeof payload.event_type === 'string';
-      const paddleData = isPaddlePayload && typeof payload.data === 'object' && payload.data !== null
-        ? (payload.data as Record<string, unknown>)
-        : null;
-      const paddleCustomData = paddleData && typeof paddleData.custom_data === 'object' && paddleData.custom_data !== null
-        ? (paddleData.custom_data as Record<string, unknown>)
-        : null;
-      const paddleTotals = paddleData && typeof paddleData.details === 'object' && paddleData.details !== null
-        ? ((paddleData.details as Record<string, unknown>).totals as Record<string, unknown> | undefined)
-        : undefined;
-
-      const eventId = isPaddlePayload
-        ? String(payload.event_id).trim()
-        : typeof payload.eventId === 'string'
-          ? payload.eventId.trim()
-          : '';
+      const eventId = typeof payload.eventId === 'string' ? payload.eventId.trim() : '';
       if (!eventId) {
         return jsonResponse({ error: 'eventId is required' }, 400, request);
       }
@@ -3035,38 +3311,25 @@ export default {
       }
 
       const paymentId = randomId('pay');
-      const provider = isPaddlePayload
-        ? 'paddle'
-        : typeof payload.provider === 'string' && payload.provider.trim()
+      const provider =
+        typeof payload.provider === 'string' && payload.provider.trim()
           ? payload.provider.trim().slice(0, 64)
           : env.PAYMENTS_PROVIDER || 'custom';
-      const userId = isPaddlePayload
-        ? typeof paddleCustomData?.userId === 'string' && paddleCustomData.userId.trim()
-          ? paddleCustomData.userId.trim()
-          : null
-        : typeof payload.userId === 'string' && payload.userId.trim()
-          ? payload.userId.trim()
-          : null;
-      const rawTier = isPaddlePayload
-        ? String(paddleCustomData?.tier || 'pro').toLowerCase()
-        : typeof payload.plan === 'string' && payload.plan.trim()
+      const userId =
+        typeof payload.userId === 'string' && payload.userId.trim() ? payload.userId.trim() : null;
+      const rawTier =
+        typeof payload.plan === 'string' && payload.plan.trim()
           ? payload.plan.trim().toLowerCase().slice(0, 32)
           : 'pro';
       const plan = rawTier === 'enterprise' || rawTier === 'max' ? 'max' : rawTier === 'free' ? 'free' : 'pro';
-      const amountCentsRaw = isPaddlePayload
-        ? Number(paddleTotals?.total ?? 0)
-        : Number(payload.amountCents ?? 0);
+      const amountCentsRaw = Number(payload.amountCents ?? 0);
       const amountCents = Number.isFinite(amountCentsRaw) && amountCentsRaw >= 0 ? Math.round(amountCentsRaw) : 0;
-      const currency = isPaddlePayload
-        ? String(paddleData?.currency_code || 'USD').toUpperCase().slice(0, 8)
-        : typeof payload.currency === 'string' && payload.currency.trim()
+      const currency =
+        typeof payload.currency === 'string' && payload.currency.trim()
           ? payload.currency.trim().toUpperCase().slice(0, 8)
           : 'USD';
-      const status = isPaddlePayload
-        ? ['transaction.completed', 'subscription.activated', 'subscription.updated'].includes(String(payload.event_type))
-          ? 'succeeded'
-          : String(payload.event_type).slice(0, 32)
-        : typeof payload.status === 'string' && payload.status.trim()
+      const status =
+        typeof payload.status === 'string' && payload.status.trim()
           ? payload.status.trim().slice(0, 32)
           : 'succeeded';
       const nowIso = new Date().toISOString();
@@ -3169,7 +3432,9 @@ export default {
       }
 
       if (url.pathname === '/api/admin/stats/payments' && (request.method === 'GET' || request.method === 'HEAD')) {
-        const paymentsConfigured = Boolean(env.PAYMENTS_WEBHOOK_SECRET);
+        const paymentsConfigured = Boolean(env.KELVIQ_WEBHOOK_SECRET || env.PAYMENTS_WEBHOOK_SECRET);
+        const paymentsProvider =
+          env.PAYMENTS_PROVIDER || (env.KELVIQ_WEBHOOK_SECRET ? 'kelviq' : paymentsConfigured ? 'custom' : 'none');
         const [aggRow, planRes, recentRes] = await Promise.all([
           env.DB.prepare(
             `SELECT COALESCE(SUM(CASE WHEN status = 'succeeded' THEN amount_cents ELSE 0 END), 0) as totalRevenueCents, SUM(CASE WHEN status = 'succeeded' THEN 1 ELSE 0 END) as succeededCount FROM payments WHERE created_at >= ?`
@@ -3189,7 +3454,7 @@ export default {
             range: rangeInfo.range,
             days: rangeInfo.days,
             status: paymentsConfigured ? 'connected' : 'not_connected',
-            provider: env.PAYMENTS_PROVIDER || (paymentsConfigured ? 'custom' : 'none'),
+            provider: paymentsProvider,
             note: paymentsConfigured
               ? 'Payments webhook active.'
               : 'Payments are on hold until a merchant provider is connected. Plan breakdown reflects user_subscriptions plan changes, not revenue.',
@@ -6651,7 +6916,7 @@ Write the full unique Markdown article now (900-1300 words).`;
       headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
       headers.set(
         'Content-Security-Policy',
-        "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co https://shadowflow.work https://api.github.com https://checkout.paddle.com https://buy.paddle.com https://api.paddle.com http://127.0.0.1:11434 http://localhost:11434; frame-src 'self' https://checkout.paddle.com https://buy.paddle.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://accounts.google.com"
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co https://shadowflow.work https://api.github.com http://127.0.0.1:11434 http://localhost:11434; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://accounts.google.com"
       );
       return new Response(html, {
         status: 200,

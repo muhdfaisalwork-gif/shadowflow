@@ -7,6 +7,7 @@ import {
   SAAS_PLANS,
   getStoredSubscription,
   activateLicenseKey,
+  openKelviqPortal,
   saveSubscription,
   isDemoBillingEnabled,
   type PlanTier,
@@ -57,6 +58,23 @@ const Settings: FC = () => {
   const [runCount, setRunCount] = useState(14);
   const [subscription, setSubscription] = useState(getStoredSubscription());
   const [licenseKeyInput, setLicenseKeyInput] = useState('');
+  const [isOpeningPortal, setIsOpeningPortal] = useState(false);
+
+  const handleOpenPortal = async () => {
+    setIsOpeningPortal(true);
+    try {
+      const { portalUrl } = await openKelviqPortal();
+      window.location.assign(portalUrl);
+    } catch (err) {
+      toast({
+        variant: 'destructive',
+        title: 'Billing Portal Unavailable',
+        description: err instanceof Error ? err.message : 'Unable to open billing portal.',
+      });
+    } finally {
+      setIsOpeningPortal(false);
+    }
+  };
 
   useEffect(() => {
     document.title = 'Account Settings & API Credentials | ShadowFlow';
@@ -364,6 +382,14 @@ const Settings: FC = () => {
                       View Plans
                     </Button>
                   </Link>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={handleOpenPortal}
+                    disabled={isOpeningPortal}
+                  >
+                    {isOpeningPortal ? 'Opening…' : 'Manage Billing'}
+                  </Button>
                   {subscription.tier !== 'free' && (
                     <Button size="sm" variant="ghost" onClick={() => handleResetPlan('free')}>
                       Downgrade

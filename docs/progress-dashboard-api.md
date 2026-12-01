@@ -46,7 +46,7 @@ Logs an asset download to `downloads` and redirects (`302`) to GitHub's latest r
 
 ### `POST /webhook/payments`
 
-Provider-agnostic webhook endpoint for future merchant integration (Stripe/PayFast/Paddle/Lemon Squeezy).
+Provider-agnostic webhook endpoint for future merchant integration (Kelviq/Stripe/PayFast/Lemon Squeezy).
 
 - While payments are on hold (`PAYMENTS_WEBHOOK_SECRET` unset): returns `503`:
   ```json

@@ -166,7 +166,7 @@ EDITORIAL_TOPICS: List[Dict[str, Any]] = [
         "schema_type": "TechArticle",
     },
     {
-        "id": "paddle-billing-webhook-automation",
+        "id": "kelviq-billing-webhook-automation",
         "slug": "automating-saas-billing-webhooks-d1-subscription-sync",
         "title": "Automating SaaS Subscription Sync with HMAC Webhooks, IP Allowlists, and D1 SQLite",
         "excerpt": "A production blueprint for verifying signed billing webhooks, preventing replay events, and updating plan entitlements at the edge.",

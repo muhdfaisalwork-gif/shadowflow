@@ -1,6 +1,7 @@
 name = "shadowflow-worker"
 main = "src/index.ts"
 compatibility_date = "2024-10-01"
+compatibility_flags = ["nodejs_compat"]
 
 routes = [
   { pattern = "shadowflow.work/*", zone_id = "8b9009e9c3ba569d835757ebd23c24d3" },
@@ -11,6 +12,8 @@ routes = [
 ENVIRONMENT = "production"
 APP_NAME = "Shadow Flow Worker & Automation Engine"
 PAGES_ORIGIN = "https://shadowflow-kdy.pages.dev"
+KELVIQ_ENV = "production"
+APP_BASE_URL = "https://shadowflow.work"
 
 [[d1_databases]]
 binding = "DB"
