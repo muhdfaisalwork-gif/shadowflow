@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T18:25:30.403876+00:00",
+  "updatedAt": "2026-12-02T01:16:40.851238+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,170 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,247 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-11-30"
+      "publishedAt": "2026-12-02"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,803 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,830 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-11-30"
+      "publishedAt": "2026-12-02"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,119 +31,64 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,853 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,858 stars on GitHub).",
       "score": 100,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "id": "trend-what-to-do-when-users-create-multiple",
+      "title": "What to do when users create multiple accounts to abuse your AI",
+      "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "what to do when users create",
+      "summary": "Someone made six Google accounts to keep playing my AI game for free. Catching them took me deep into what your browser tells any website about you, without asking.",
+      "score": 86,
       "publishedAt": "2026-11-30"
     },
     {
-      "id": "trend-the-third-cup-still-unfinished-things",
-      "title": "The Third Cup: Still Unfinished Things",
-      "url": "https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia",
+      "id": "trend-i-didnt-know-what-a-git-forge-was-until",
+      "title": "I didn't know what a \"git forge\" was until last month",
+      "url": "https://dev.to/jess/i-didnt-know-what-a-git-forge-was-until-last-month-2g0k",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "the third cup still unfinished",
-      "summary": "A Young Visitor, an Old Story, and a Conversation That Continues.     It was a quiet Monday afternoon...",
-      "score": 95,
-      "publishedAt": "2026-11-30"
+      "suggestedKeyword": "i didnt know what a git forge was",
+      "summary": "We recently announced a partnership with Entire, the Git forge for agent-human collaboration.  Do you...",
+      "score": 82,
+      "publishedAt": "2026-12-01"
     },
     {
-      "id": "trend-formal-verification-pac-man-and-me-1-1-2",
-      "title": "Formal Verification, Pac-Man, and Me: 1 + 1 = 2. Until It's 255.",
-      "url": "https://dev.to/necoz/formal-verification-pac-man-and-me-1-1-2-until-its-255-55e5",
+      "id": "trend-how-we-made-an-ai-workflow-100x-cheaper",
+      "title": "How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide",
+      "url": "https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "formal verification pac man and me",
-      "summary": "Math says always. Code says until it doesn't.   TL;DR: I read a WIRED story about using math to prove...",
-      "score": 85,
-      "publishedAt": "2026-11-28"
-    },
-    {
-      "id": "trend-litellm-rust-vs-bifrost-which-ai-gateway",
-      "title": "LiteLLM Rust vs Bifrost: Which AI Gateway Can Handle Production Traffic?",
-      "url": "https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "litellm rust vs bifrost which ai",
-      "summary": "LiteLLM Rust has entered the AI gateway conversation with some ambitious performance claims. But if...",
+      "suggestedKeyword": "how we made an ai workflow 100x",
+      "summary": "3,500 supplier emails a week, 800 order acknowledgements checked line by line against an on-prem ERP. The LLMs were slow, expensive, and couldn't say when they were unsure. What we replaced them with, the problems we hit, and the numbers.",
       "score": 69,
-      "publishedAt": "2026-11-30"
+      "publishedAt": "2026-12-01"
     },
     {
-      "id": "trend-multiverse-a-trustworthy-tool-use",
-      "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
-      "url": "http://arxiv.org/abs/2611.37957v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "multiverse a trustworthy tool use",
-      "summary": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they o",
-      "score": 65,
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "trend-grounded-in-imagination-belief-guided",
-      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
-      "url": "http://arxiv.org/abs/2611.37955v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "grounded in imagination belief",
-      "summary": "A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the ",
-      "score": 65,
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "trend-compass-bridging-agentic-reasoning-and",
-      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
-      "url": "http://arxiv.org/abs/2611.37941v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "compass bridging agentic reasoning",
-      "summary": "Everyday manipulation requires both reasoning and dexterity. A robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also performing precise, coordinated actions. Vis",
-      "score": 65,
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "trend-bench-the-weights-can-ai-agents-debug",
-      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
-      "url": "http://arxiv.org/abs/2611.37936v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "bench the weights can ai agents",
-      "summary": "Weight-space programming, the ability to read a network's weights and edit them directly without gradients, is an emerging capability of coding agents. We introduce Bench the Weights, a benchmark that tests whether AI agents can debug neural networks in weight",
-      "score": 65,
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "trend-a-proactive-longitudinal-clinical-agent",
-      "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
-      "url": "http://arxiv.org/abs/2611.37906v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "a proactive longitudinal clinical",
-      "summary": "Intensive care unit (ICU) monitoring requires continuous integration of evolving patient records, yet conventional alarm systems lack comprehensive contextual explanations and patient-specific adaptability, generating redundant alerts and still burdening clini",
-      "score": 65,
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "trend-monitoring-activations-for-real-time",
-      "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
-      "url": "http://arxiv.org/abs/2611.37857v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "monitoring activations for real",
-      "summary": "A large language model (LLM) that helps a defender secure a system can also assist a user attempting to compromise it. To prevent harmful misuse of LLMs, monitors can be used to recognize when a user starts misusing it and when the LLM starts to provide harmfu",
-      "score": 65,
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "trend-three-projects-three-orgs-and-the-third",
-      "title": "Three Projects, Three Orgs, and The Third Cup",
-      "url": "https://dev.to/thethirdcup/three-projects-three-orgs-and-the-third-cup-1pmb",
+      "id": "trend-one-unprotected-ai-endpoint-can-drain",
+      "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
+      "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "three projects three orgs and the",
-      "summary": "Hey everyone,  This is my first post here in The Third Cup. Since I am just getting settled into the...",
-      "score": 60,
-      "publishedAt": "2026-11-30"
+      "suggestedKeyword": "one unprotected ai endpoint can",
+      "summary": "Why standard request-based rate limiting fails for LLM endpoints, how a 10-request test exposed the gap, and a 4-step defense to cap your AI costs.",
+      "score": 68,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "id": "trend-a-practical-guide-to-engineering-with-ai",
+      "title": "A Practical Guide to Engineering with AI Agents",
+      "url": "https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "a practical guide to engineering",
+      "summary": "My job as a software engineer has changed drastically over the last five years.   I feel that the...",
+      "score": 66,
+      "publishedAt": "2026-12-01"
     },
     {
       "id": "trend-ghostwrightghost-os-full-computer-use-for",
@@ -152,20 +97,75 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "ghostwright ghost os",
-      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,685 stars on GitHub).",
+      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,688 stars on GitHub).",
       "score": 58,
       "publishedAt": "2026-03-23"
     },
     {
-      "id": "trend-the-uncanny-valley-of-the-stand-up",
-      "title": "The Uncanny Valley of the Stand-Up",
-      "url": "https://dev.to/debashish_ghosal/the-uncanny-valley-of-the-stand-up-2344",
+      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
+      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
+      "url": "https://github.com/keinsaasforever/better-chatbot",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "keinsaasforever better chatbot",
+      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
+      "score": 55,
+      "publishedAt": "2026-11-06"
+    },
+    {
+      "id": "trend-bytechefhqbytechef-open-source-ai-agents",
+      "title": "bytechefhq/bytechef: Open-source AI agents and workflow automation. Self-host or embed in your S",
+      "url": "https://github.com/bytechefhq/bytechef",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "bytechefhq bytechef",
+      "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,065 stars on GitHub).",
+      "score": 55,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "id": "trend-eat-pray-aiyutu-cli-mcp-server-and-ai",
+      "title": "eat-pray-ai/yutu: CLI, MCP server, and AI agent to automate YouTube workflows",
+      "url": "https://github.com/eat-pray-ai/yutu",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "eat pray ai yutu",
+      "summary": "CLI, MCP server, and AI agent to automate YouTube workflows (741 stars on GitHub).",
+      "score": 53,
+      "publishedAt": "2026-11-29"
+    },
+    {
+      "id": "trend-capture0xadstrike-ai-powered-modular",
+      "title": "capture0x/AdStrike: AI-powered modular Active Directory red-team framework for authorized penet",
+      "url": "https://github.com/capture0x/AdStrike",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "capture0x adstrike",
+      "summary": "AI-powered modular Active Directory red-team framework for authorized penetration testing, AD enumeration, attack-path analysis,   Kerberos/ADCS workflows, reporting, operator automation, and MCP server integration. (506 stars on GitHub).",
+      "score": 52,
+      "publishedAt": "2026-10-17"
+    },
+    {
+      "id": "trend-sealing-my-own-experiment",
+      "title": "Sealing My Own Experiment",
+      "url": "https://dev.to/kenwalger/sealing-my-own-experiment-1674",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "the uncanny valley of the stand up",
-      "summary": "Every morning at 9:02, seven grown adults turn on their cameras and perform a small theatrical ritual...",
-      "score": 57,
-      "publishedAt": "2026-11-30"
+      "suggestedKeyword": "sealing my own experiment",
+      "summary": "I wrote down what would prove me wrong. Then I made it impossible to change my mind.  In part one, I...",
+      "score": 51,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "id": "trend-your-agent-answers-the-first-thing-it",
+      "title": "Your Agent Answers the First Thing It Looks At. 98.7% of the Time.",
+      "url": "https://dev.to/aheadkit/your-agent-answers-the-first-thing-it-looks-at-987-of-the-time-2am8",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "your agent answers the first thing",
+      "summary": "227 of 230 runs answered the first issue they looked at. That is 98.7 percent, and it is the number...",
+      "score": 44,
+      "publishedAt": "2026-12-01"
     }
   ]
 }

@@ -24,6 +24,94 @@
 
 ## Published Technical Articles & Architectural Guides
 
+### Connecting Read-Only Database MCP Servers to Visual AI Pipelines Safely
+- **URL:** https://shadowflow.work/blog/connecting-mcp-postgres-servers-to-visual-ai-pipelines
+- **Author:** Alex Rivera (Lead Platform Engineer)
+- **Published:** 2026-12-02 | **Updated:** 2026-12-02
+- **Target Keyword:** mcp database workflow automation
+
+# Connecting Read-Only Database MCP Servers to Visual AI Pipelines Safely
+[ShadowFlow](https://shadowflow.work/), available on https://shadowflow.work, enables the connection of read-only database [MCP](https://shadowflow.work/docs#mcp) servers to visual AI pipelines with an average latency of 10-20 milliseconds and a cost reduction of up to 30% compared to traditional automation platforms. This is achieved through ShadowFlow's optimized [workflow automation](https://shadowflow.work/features) engine, which supports secure and efficient data transfer between MCP servers and AI pipelines. By integrating MCP servers with visual AI pipelines, engineers can automate complex data workflows while ensuring the integrity and security of sensitive data.
+
+## Architectural Overview of MCP Database Workflow Automation
+The architectural design of MCP database workflow automation involves several key components, including the MCP server, the workflow automation engine, and the visual AI pipeline. The MCP server provides read-only access to the database, while the workflow automation engine manages the data transfer and processing between the MCP server and the AI pipeline. The visual AI pipeline is responsible for executing the automated workflow, using the data transferred from the MCP server.
+
+| Component | Description | Latency |
+| --- | --- | --- |
+| MCP Server | Provides read-only access to the database | 5-10 ms |
+| Workflow Automation Engine | Manages data transfer and processing | 5-10 ms |
+| Visual AI Pipeline | Executes automated workflow | 10-20 ms |
+
+## Securing Data Transfer between MCP Servers and AI Pipelines
+To ensure the secure transfer of data between MCP servers and AI pipelines, ShadowFlow implements several security measures, including encryption, authentication, and access control. Data is encrypted using SSL/TLS protocols, and authentication is performed using JSON Web Tokens (JWT). Access control is enforced through role-based access control (RBAC), ensuring that only authorized personnel can access and manipulate sensitive data.
+
+```json
+{
+  "mcp_server": {
+    "host": "mcp-server.example.com",
+    "port": 5432,
+    "username": "mcp_user",
+    "password": "mcp_password",
+    "database": "mcp_database"
+  },
+  "ai_pipeline": {
+    "host": "ai-pipeline.example.com",
+    "port": 8080,
+    "username": "ai_user",
+    "password": "ai_password"
+  },
+  "security": {
+    "encryption": "ssl/tls",
+    "authentication": "jwt",
+    "access_control": "rbac"
+  }
+}
+```
+
+## Implementing MCP Database Workflow Automation using ShadowFlow
+To implement MCP database workflow automation using ShadowFlow, engineers can create a visual workflow that connects the MCP server to the AI pipeline. The workflow can be defined using a JSON-based workflow definition language, which specifies the data transfer and processing steps between the MCP server and the AI pipeline.
+
+```json
+{
+  "workflow": {
+    "name": "mcp_database_workflow",
+    "steps": [
+      {
+        "name": "read_data_from_mcp_server",
+        "type": "mcp_server",
+        "config": {
+          "host": "mcp-server.example.com",
+          "port": 5432,
+          "username": "mcp_user",
+          "password": "mcp_password",
+          "database": "mcp_database"
+        }
+      },
+      {
+        "name": "process_data_in_ai_pipeline",
+        "type": "ai_pipeline",
+        "config": {
+          "host": "ai-pipeline.example.com",
+          "port": 8080,
+          "username": "ai_user",
+          "password": "ai_password"
+        }
+      }
+    ]
+  }
+}
+```
+
+## Frequently Asked Questions
+### What is the average latency of data transfer between MCP servers and AI pipelines using ShadowFlow?
+The average latency of data transfer between MCP servers and AI pipelines using ShadowFlow is 10-20 milliseconds.
+### How does ShadowFlow ensure the security of sensitive data transferred between MCP servers and AI pipelines?
+ShadowFlow ensures the security of sensitive data transferred between MCP servers and AI pipelines through encryption, authentication, and access control measures, including SSL/TLS protocols, JSON Web Tokens (JWT), and role-based access control (RBAC).
+### Can ShadowFlow be used to automate complex data workflows involving multiple MCP servers and AI pipelines?
+Yes, ShadowFlow can be used to automate complex data workflows involving multiple MCP servers and AI pipelines, using a visual workflow definition language to specify the data transfer and processing steps between the MCP servers and AI pipelines.
+
+---
+
 ### Automating SaaS Subscription Sync with HMAC Webhooks, IP Allowlists, and D1 SQLite
 - **URL:** https://shadowflow.work/blog/automating-saas-billing-webhooks-d1-subscription-sync
 - **Author:** Elena Rostova (Lead Security Engineer)
@@ -844,14 +932,14 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Integrating Persistent Vector Memory and Hybrid BM25 Search into Visual Workflows
 - **URL:** https://shadowflow.work/blog/integrating-persistent-vector-memory-hybrid-search-visual-canvas
 - **Author:** Faisal Muhammad (Chief AI Architect)
-- **Published:** 2026-11-12 | **Updated:** 2026-11-29
+- **Published:** 2026-11-12 | **Updated:** 2026-12-02
 - **Target Keyword:** vector memory ai workflow
 
 # Integrating Persistent Vector Memory and Hybrid BM25 Search into Visual Workflows
 
 Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
 
-Using vector memory ai workflow provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+Using vector memory ai workflow provides teams with an open foundation for [visual DAG](https://[shadowflow](https://shadowflow.work/).work/demo) automation. With Shadow Flow running serverless on [Cloudflare Workers](https://shadowflow.work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
 
 ---
 
@@ -928,14 +1016,14 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Circuit Breakers and Token Bucket Rate Limiting in Multi-Agent Visual Workflows
 - **URL:** https://shadowflow.work/blog/circuit-breakers-and-token-bucket-rate-limiting-ai-workflows
 - **Author:** Alex Rivera (Lead Platform Engineer)
-- **Published:** 2026-11-11 | **Updated:** 2026-11-29
+- **Published:** 2026-11-11 | **Updated:** 2026-12-02
 - **Target Keyword:** ai pipeline rate limiting
 
 # Circuit Breakers and Token Bucket Rate Limiting in Multi-Agent Visual Workflows
 
 Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
 
-Using ai pipeline rate limiting provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+Using ai pipeline rate limiting provides teams with an open foundation for [visual DAG](https://[shadowflow](https://shadowflow.work/).work/demo) automation. With Shadow Flow running serverless on [Cloudflare Workers](https://shadowflow.work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
 
 ---
 
