@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T01:16:40.851238+00:00",
+  "updatedAt": "2026-12-03T06:17:17.610172+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,247 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,328 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-02"
+      "publishedAt": "2026-12-03"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,830 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,850 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-02"
+      "publishedAt": "2026-12-03"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,858 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,868 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-01"
+      "publishedAt": "2026-12-02"
     },
     {
       "id": "trend-what-to-do-when-users-create-multiple",
@@ -43,30 +43,8 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "what to do when users create",
       "summary": "Someone made six Google accounts to keep playing my AI game for free. Catching them took me deep into what your browser tells any website about you, without asking.",
-      "score": 86,
+      "score": 95,
       "publishedAt": "2026-11-30"
-    },
-    {
-      "id": "trend-i-didnt-know-what-a-git-forge-was-until",
-      "title": "I didn't know what a \"git forge\" was until last month",
-      "url": "https://dev.to/jess/i-didnt-know-what-a-git-forge-was-until-last-month-2g0k",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "i didnt know what a git forge was",
-      "summary": "We recently announced a partnership with Entire, the Git forge for agent-human collaboration.  Do you...",
-      "score": 82,
-      "publishedAt": "2026-12-01"
-    },
-    {
-      "id": "trend-how-we-made-an-ai-workflow-100x-cheaper",
-      "title": "How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide",
-      "url": "https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "how we made an ai workflow 100x",
-      "summary": "3,500 supplier emails a week, 800 order acknowledgements checked line by line against an on-prem ERP. The LLMs were slow, expensive, and couldn't say when they were unsure. What we replaced them with, the problems we hit, and the numbers.",
-      "score": 69,
-      "publishedAt": "2026-12-01"
     },
     {
       "id": "trend-one-unprotected-ai-endpoint-can-drain",
@@ -76,19 +54,107 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "one unprotected ai endpoint can",
       "summary": "Why standard request-based rate limiting fails for LLM endpoints, how a 10-request test exposed the gap, and a 4-step defense to cap your AI costs.",
-      "score": 68,
+      "score": 87,
       "publishedAt": "2026-12-01"
     },
     {
-      "id": "trend-a-practical-guide-to-engineering-with-ai",
-      "title": "A Practical Guide to Engineering with AI Agents",
-      "url": "https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j",
+      "id": "trend-i-provisioned-my-keycloak-infrastructure",
+      "title": "I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate",
+      "url": "https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa",
+      "source": "Dev.to #automation",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "i provisioned my keycloak",
+      "summary": "Keycloak Terraform automation gives teams a way to manage identity infrastructure through...",
+      "score": 85,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-grounded-policy-learning-for-computer-use",
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "url": "http://arxiv.org/abs/2612.04357v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "grounded policy learning for",
+      "summary": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not gr",
+      "score": 65,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-spatialdarwin-harness-evolution-for",
+      "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+      "url": "http://arxiv.org/abs/2612.04338v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "spatialdarwin harness evolution for",
+      "summary": "Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural, not perceptual: the model often sees the right evidence but",
+      "score": 65,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-inferring-cognitive-profiles-with",
+      "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
+      "url": "http://arxiv.org/abs/2612.04336v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "inferring cognitive profiles with",
+      "summary": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the bounde",
+      "score": 65,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-multi-surface-attack-an-agent-is-only-as",
+      "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
+      "url": "http://arxiv.org/abs/2612.04309v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "multi surface attack an agent is",
+      "summary": "Large language model (LLM) agents expose numerous attack surfaces, e.g., user messages, system prompts, tool outputs, environment states etc. Yet existing studies typically inject malicious prompts through only one specific surface or a limited combination of ",
+      "score": 65,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-what-survives-preregistered-testing-in",
+      "title": "What Survives Preregistered Testing in Multi-Agent Handoffs?",
+      "url": "http://arxiv.org/abs/2612.04274v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "what survives preregistered testing",
+      "summary": "A user tells an AI assistant that a one-week delivery delay is fine, or a packaging change is fine, but not both. An orchestrator splits the request across parallel subagents. Each part passes its own check, yet the merged plan can break the rule: accepted, bu",
+      "score": 65,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-locally-correct-globally-wrong-the",
+      "title": "Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System",
+      "url": "http://arxiv.org/abs/2612.04234v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "locally correct globally wrong the",
+      "summary": "AI coding agents can produce code that passes tests but still contains defects found during human testing. We examine these defects in a deployed software system by tracing agent written code to subsequent human directed corrections through a blame linkage pro",
+      "score": 65,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-my-read-only-ai-agent-found-3-aws-root",
+      "title": "My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong.",
+      "url": "https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "a practical guide to engineering",
-      "summary": "My job as a software engineer has changed drastically over the last five years.   I feel that the...",
-      "score": 66,
-      "publishedAt": "2026-12-01"
+      "suggestedKeyword": "my read only ai agent found 3 aws",
+      "summary": "I broke SQS, Step Functions and Lambda. A read-only AI agent named each cause in 2 to 6 seconds. Then I found my own code had told it two of them.",
+      "score": 63,
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "trend-what-breaks-after-you-ship-with-ai",
+      "title": "What Breaks After You Ship With AI?",
+      "url": "https://dev.to/codenewbie/what-breaks-after-you-ship-with-ai-1bb6",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "what breaks after you ship with ai",
+      "summary": "Hi friends! 👋 I'm so excited! I've been counting down the days, and the first episode of the new...",
+      "score": 58,
+      "publishedAt": "2026-12-02"
     },
     {
       "id": "trend-ghostwrightghost-os-full-computer-use-for",
@@ -100,72 +166,6 @@
       "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,688 stars on GitHub).",
       "score": 58,
       "publishedAt": "2026-03-23"
-    },
-    {
-      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
-      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
-      "url": "https://github.com/keinsaasforever/better-chatbot",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "keinsaasforever better chatbot",
-      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-11-06"
-    },
-    {
-      "id": "trend-bytechefhqbytechef-open-source-ai-agents",
-      "title": "bytechefhq/bytechef: Open-source AI agents and workflow automation. Self-host or embed in your S",
-      "url": "https://github.com/bytechefhq/bytechef",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "bytechefhq bytechef",
-      "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,065 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-12-01"
-    },
-    {
-      "id": "trend-eat-pray-aiyutu-cli-mcp-server-and-ai",
-      "title": "eat-pray-ai/yutu: CLI, MCP server, and AI agent to automate YouTube workflows",
-      "url": "https://github.com/eat-pray-ai/yutu",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "eat pray ai yutu",
-      "summary": "CLI, MCP server, and AI agent to automate YouTube workflows (741 stars on GitHub).",
-      "score": 53,
-      "publishedAt": "2026-11-29"
-    },
-    {
-      "id": "trend-capture0xadstrike-ai-powered-modular",
-      "title": "capture0x/AdStrike: AI-powered modular Active Directory red-team framework for authorized penet",
-      "url": "https://github.com/capture0x/AdStrike",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "capture0x adstrike",
-      "summary": "AI-powered modular Active Directory red-team framework for authorized penetration testing, AD enumeration, attack-path analysis,   Kerberos/ADCS workflows, reporting, operator automation, and MCP server integration. (506 stars on GitHub).",
-      "score": 52,
-      "publishedAt": "2026-10-17"
-    },
-    {
-      "id": "trend-sealing-my-own-experiment",
-      "title": "Sealing My Own Experiment",
-      "url": "https://dev.to/kenwalger/sealing-my-own-experiment-1674",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "sealing my own experiment",
-      "summary": "I wrote down what would prove me wrong. Then I made it impossible to change my mind.  In part one, I...",
-      "score": 51,
-      "publishedAt": "2026-12-01"
-    },
-    {
-      "id": "trend-your-agent-answers-the-first-thing-it",
-      "title": "Your Agent Answers the First Thing It Looks At. 98.7% of the Time.",
-      "url": "https://dev.to/aheadkit/your-agent-answers-the-first-thing-it-looks-at-987-of-the-time-2am8",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "your agent answers the first thing",
-      "summary": "227 of 230 runs answered the first issue they looked at. That is 98.7 percent, and it is the number...",
-      "score": 44,
-      "publishedAt": "2026-12-01"
     }
   ]
 }
