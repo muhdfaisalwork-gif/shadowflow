@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T06:17:17.610172+00:00",
+  "updatedAt": "2026-12-04T14:21:41.966731+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,328 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,416 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-04"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,7 +20,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,850 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,870 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-03"
     },
@@ -31,9 +31,20 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,868 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,873 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-02"
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "id": "trend-i-built-a-vs-code-extension-to-replace",
+      "title": "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈",
+      "url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "i built a vs code extension to",
+      "summary": "Here's a simplified look at what happens behind the scenes when an AI agent works:   You type a...",
+      "score": 95,
+      "publishedAt": "2026-12-04"
     },
     {
       "id": "trend-what-to-do-when-users-create-multiple",
@@ -47,125 +58,114 @@
       "publishedAt": "2026-11-30"
     },
     {
-      "id": "trend-one-unprotected-ai-endpoint-can-drain",
-      "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
-      "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
+      "id": "trend-make-claude-code-lean-spend-less-move",
+      "title": "Make Claude Code Lean: Spend Less, Move Faster, Get More Done",
+      "url": "https://dev.to/necoz/make-claude-code-lean-spend-less-move-faster-get-more-done-e1h",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "one unprotected ai endpoint can",
-      "summary": "Why standard request-based rate limiting fails for LLM endpoints, how a 10-request test exposed the gap, and a 4-step defense to cap your AI costs.",
-      "score": 87,
-      "publishedAt": "2026-12-01"
+      "suggestedKeyword": "make claude code lean spend less",
+      "summary": "Four simple habits to stop wasting tokens on clutter, with a ready-to-use example for each.          ...",
+      "score": 76,
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-i-provisioned-my-keycloak-infrastructure",
-      "title": "I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate",
-      "url": "https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa",
-      "source": "Dev.to #automation",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "i provisioned my keycloak",
-      "summary": "Keycloak Terraform automation gives teams a way to manage identity infrastructure through...",
-      "score": 85,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-grounded-policy-learning-for-computer-use",
-      "title": "Grounded Policy Learning for Computer Use Agents",
-      "url": "http://arxiv.org/abs/2612.04357v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "grounded policy learning for",
-      "summary": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not gr",
-      "score": 65,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-spatialdarwin-harness-evolution-for",
-      "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
-      "url": "http://arxiv.org/abs/2612.04338v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "spatialdarwin harness evolution for",
-      "summary": "Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural, not perceptual: the model often sees the right evidence but",
-      "score": 65,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-inferring-cognitive-profiles-with",
-      "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
-      "url": "http://arxiv.org/abs/2612.04336v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "inferring cognitive profiles with",
-      "summary": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the bounde",
-      "score": 65,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-multi-surface-attack-an-agent-is-only-as",
-      "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
-      "url": "http://arxiv.org/abs/2612.04309v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "multi surface attack an agent is",
-      "summary": "Large language model (LLM) agents expose numerous attack surfaces, e.g., user messages, system prompts, tool outputs, environment states etc. Yet existing studies typically inject malicious prompts through only one specific surface or a limited combination of ",
-      "score": 65,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-what-survives-preregistered-testing-in",
-      "title": "What Survives Preregistered Testing in Multi-Agent Handoffs?",
-      "url": "http://arxiv.org/abs/2612.04274v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "what survives preregistered testing",
-      "summary": "A user tells an AI assistant that a one-week delivery delay is fine, or a packaging change is fine, but not both. An orchestrator splits the request across parallel subagents. Each part passes its own check, yet the merged plan can break the rule: accepted, bu",
-      "score": 65,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-locally-correct-globally-wrong-the",
-      "title": "Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System",
-      "url": "http://arxiv.org/abs/2612.04234v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "locally correct globally wrong the",
-      "summary": "AI coding agents can produce code that passes tests but still contains defects found during human testing. We examine these defects in a deployed software system by tracing agent written code to subsequent human directed corrections through a blame linkage pro",
-      "score": 65,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-my-read-only-ai-agent-found-3-aws-root",
-      "title": "My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong.",
-      "url": "https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd",
+      "id": "trend-how-i-turned-gemini-neon-into-a-full",
+      "title": "How I Turned Gemini Neon Into a Full Video Production Pipeline",
+      "url": "https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "my read only ai agent found 3 aws",
-      "summary": "I broke SQS, Step Functions and Lambda. A read-only AI agent named each cause in 2 to 6 seconds. Then I found my own code had told it two of them.",
+      "suggestedKeyword": "how i turned gemini neon into a",
+      "summary": "Part of my job as a staff engineer at Google Cloud is creating content: videos, blogs, and...",
+      "score": 74,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-agentic-geometric-perception",
+      "title": "Agentic Geometric Perception",
+      "url": "http://arxiv.org/abs/2612.06322v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "agentic geometric perception",
+      "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D",
+      "score": 65,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-fireant-efficient-on-device-agentic-phone",
+      "title": "FireAnt: Efficient on-device agentic phone control",
+      "url": "http://arxiv.org/abs/2612.06285v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "fireant efficient on device agentic",
+      "summary": "Most work on autonomous phone control treats efficiency as a question of agent design alone: shrink or speed up the policy while leaving the environment it acts in - almost always a real, GUI-first application, driven through screenshots and a vision-language ",
+      "score": 65,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-style-or-signature-emoji-fingerprints-of",
+      "title": "Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests",
+      "url": "http://arxiv.org/abs/2612.06172v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "style or signature emoji",
+      "summary": "AI coding agents now open millions of pull requests (PRs) on GitHub, and their descriptions often contain emoji. If each agent uses emoji in its own way, emoji could act as a fingerprint that reveals which agent wrote a PR. However, many of these emoji come fr",
+      "score": 65,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-waiting-for-gdel-do-self-improving-agents",
+      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+      "url": "http://arxiv.org/abs/2612.06167v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "waiting for gdel do self improving",
+      "summary": "Recursive self-improvement (RSI) is a feedback loop in which improvements to a system also make it better at producing further improvements. As AI models contribute to the research and engineering behind their successors, measuring the strength of this feedbac",
+      "score": 65,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-usc-aihub-design-and-empirical",
+      "title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+      "url": "http://arxiv.org/abs/2612.06141v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "usc aihub design and empirical",
+      "summary": "Universities face growing demand for generative AI while managing constraints in GPU capacity, service governance, and model integration. We present USC AIHub, a university-hosted generative AI service integrating Open WebUI, LiteLLM, Ollama, and vLLM on a ser",
+      "score": 65,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-deviant-machines-20-mertons-adaptations",
+      "title": "Deviant Machines 2.0: Merton's Adaptations from Conformity to Rebellion in AI Agents",
+      "url": "http://arxiv.org/abs/2612.06139v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "deviant machines 20 mertons",
+      "summary": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structur",
+      "score": 65,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-catbot-skin-update-and-performance",
+      "title": "Catbot Skin Update and Performance Optimization 🪞",
+      "url": "https://dev.to/annavi11arrea1/catbot-skin-update-and-performance-optimization-1n5g",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "catbot skin update and performance",
+      "summary": "I had previously written a post about an attempt to create Catbot's fur by hand, and I was making...",
+      "score": 64,
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "trend-do-better-webmcp-descriptions-improve",
+      "title": "Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation",
+      "url": "https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "do better webmcp descriptions",
+      "summary": "A description such as “Prepare event” leaves several interpretations open. Does the tool read the...",
       "score": 63,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-what-breaks-after-you-ship-with-ai",
-      "title": "What Breaks After You Ship With AI?",
-      "url": "https://dev.to/codenewbie/what-breaks-after-you-ship-with-ai-1bb6",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "what breaks after you ship with ai",
-      "summary": "Hi friends! 👋 I'm so excited! I've been counting down the days, and the first episode of the new...",
-      "score": 58,
-      "publishedAt": "2026-12-02"
-    },
-    {
-      "id": "trend-ghostwrightghost-os-full-computer-use-for",
-      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
-      "url": "https://github.com/ghostwright/ghost-os",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "ghostwright ghost os",
-      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,688 stars on GitHub).",
-      "score": 58,
-      "publishedAt": "2026-03-23"
+      "publishedAt": "2026-12-03"
     }
   ]
 }
