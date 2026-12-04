@@ -3177,67 +3177,56 @@ export default {
       const paymentId = randomId('pay');
       const nowIso = new Date().toISOString();
 
-      await env.DB.prepare(
-        `INSERT INTO payments (id, provider, external_event_id, user_id, plan, amount_cents, currency, status, metadata, created_at)
+      const paymentInsert = await env.DB.prepare(
+        `INSERT OR IGNORE INTO payments (id, provider, external_event_id, user_id, plan, amount_cents, currency, status, metadata, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
         .bind(paymentId, 'kelviq', eventIdRaw, localUserId, plan, amountCents, currency, status, '{}', nowIso)
         .run();
 
+      const insertedChanges = Number((paymentInsert as { meta?: { changes?: number } }).meta?.changes ?? 1);
+      if (insertedChanges === 0) {
+        const dupRow = (await env.DB.prepare('SELECT id FROM payments WHERE external_event_id = ?')
+          .bind(eventIdRaw)
+          .first()) as { id: string } | null;
+        return jsonResponse({ received: true, duplicate: true, id: dupRow?.id || paymentId }, 200, request);
+      }
+
+      const verifiedUser = localUserId
+        ? ((await env.DB.prepare('SELECT id FROM users WHERE id = ?')
+            .bind(localUserId)
+            .first()) as { id: string } | null)
+        : null;
+
+      const upsertUserSubscription = async (targetPlan: string) => {
+        if (!verifiedUser) return;
+        await env.DB.prepare(
+          `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
+           VALUES (?, ?, ?, ?)
+           ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
+        )
+          .bind(verifiedUser.id, targetPlan, nowIso, nowIso)
+          .run();
+      };
+
       switch (eventType) {
         case 'checkout.completed':
-          // TODO: Grant purchased plan items, send onboarding email, and invalidate cached entitlements
-          if (localUserId) {
-            await env.DB.prepare(
-              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
-               VALUES (?, ?, ?, ?)
-               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
-            )
-              .bind(localUserId, plan, nowIso, nowIso)
-              .run();
-          }
+          await upsertUserSubscription(plan);
           break;
         case 'invoice.payment_failed':
-          // TODO: Notify customer of failed renewal payment and direct them to the billing portal to update payment method
+          // Renewal failures are recorded in payments; active entitlements remain until cancellation.
           break;
         case 'subscription.created':
-          // TODO: Initialize recurring subscription state and sync initial feature entitlements
-          if (localUserId) {
-            await env.DB.prepare(
-              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
-               VALUES (?, ?, ?, ?)
-               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
-            )
-              .bind(localUserId, plan, nowIso, nowIso)
-              .run();
-          }
+          await upsertUserSubscription(plan);
           break;
         case 'subscription.updated':
-          // TODO: Sync subscription metadata / scheduled end_date without revoking active access before period ends
+          // Preserve active subscription state until explicit plan_changed or cancelled event.
           break;
         case 'subscription.plan_changed':
-          // TODO: Apply upgraded/downgraded tier limits and clear cached entitlements for customerId
-          if (localUserId) {
-            await env.DB.prepare(
-              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
-               VALUES (?, ?, ?, ?)
-               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
-            )
-              .bind(localUserId, plan, nowIso, nowIso)
-              .run();
-          }
+          await upsertUserSubscription(plan);
           break;
         case 'subscription.cancelled':
-          // TODO: Revoke paid entitlements now that the subscription has actually ended and downgrade to free tier
-          if (localUserId) {
-            await env.DB.prepare(
-              `INSERT INTO user_subscriptions (user_id, plan, created_at, updated_at)
-               VALUES (?, ?, ?, ?)
-               ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, updated_at = excluded.updated_at`
-            )
-              .bind(localUserId, 'free', nowIso, nowIso)
-              .run();
-          }
+          await upsertUserSubscription('free');
           break;
         default:
           break;

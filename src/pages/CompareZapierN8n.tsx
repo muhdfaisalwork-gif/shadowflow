@@ -130,7 +130,7 @@ export default function CompareZapierN8n() {
                 }))
               }
             ]
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

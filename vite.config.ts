@@ -10,8 +10,43 @@ export default defineConfig(() => ({
     hmr: {
       overlay: false,
     },
+    proxy: {
+      "/api/": {
+        target: "http://127.0.0.1:8787",
+        changeOrigin: true,
+      },
+      "/webhook/": {
+        target: "http://127.0.0.1:8787",
+        changeOrigin: true,
+      },
+      "/sitemap.xml": {
+        target: "http://127.0.0.1:8787",
+        changeOrigin: true,
+      },
+      "/llms.txt": {
+        target: "http://127.0.0.1:8787",
+        changeOrigin: true,
+      },
+      "/llms-full.txt": {
+        target: "http://127.0.0.1:8787",
+        changeOrigin: true,
+      },
+    },
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "spa-license-fallback",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url && (req.url === "/license" || req.url.startsWith("/license?"))) {
+            req.url = "/index.html";
+          }
+          next();
+        });
+      },
+    },
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

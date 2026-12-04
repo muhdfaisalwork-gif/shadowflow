@@ -173,9 +173,9 @@ const App = () => (
                 <Route
                   path="/settings"
                   element={
-                    <DemoProvider>
+                    <ProtectedRoute>
                       <Settings />
-                    </DemoProvider>
+                    </ProtectedRoute>
                   }
                 />
                 {/* Marketing & Public Hub Routes */}

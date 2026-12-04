@@ -171,6 +171,11 @@ function createMockDb(options?: { failHealthCheck?: boolean }): {
           const found = Array.from(users.values()).find((u) => u.email === email);
           return (found ? { id: found.id } : null) as T | null;
         }
+        if (query.startsWith("SELECT id FROM users WHERE id =")) {
+          const id = String(args[0]);
+          const found = users.get(id);
+          return (found ? { id: found.id } : null) as T | null;
+        }
         if (query.startsWith("SELECT id, email, password_hash, password_salt, display_name FROM users WHERE email =")) {
           const email = String(args[0]);
           const found = Array.from(users.values()).find((u) => u.email === email);
@@ -492,7 +497,7 @@ function createMockDb(options?: { failHealthCheck?: boolean }): {
         } else if (query.startsWith("INSERT INTO downloads")) {
           const [id, asset, source, country, referrer_domain, day, created_at] = args as string[];
           downloads.push({ id, asset, source, country, referrer_domain, day, created_at });
-        } else if (query.startsWith("INSERT INTO payments")) {
+        } else if (query.startsWith("INSERT OR IGNORE INTO payments") || query.startsWith("INSERT INTO payments")) {
           const [id, provider, external_event_id, user_id, plan, amount_cents, currency, status, metadata, created_at] = args as [
             string,
             string,
@@ -505,7 +510,14 @@ function createMockDb(options?: { failHealthCheck?: boolean }): {
             string,
             string,
           ];
+          if (payments.some((p) => p.external_event_id === external_event_id)) {
+            if (query.startsWith("INSERT OR IGNORE")) {
+              return { success: true, meta: { changes: 0 } };
+            }
+            throw new Error("UNIQUE constraint failed: payments.external_event_id");
+          }
           payments.push({ id, provider, external_event_id, user_id, plan, amount_cents, currency, status, metadata, created_at });
+          return { success: true, meta: { changes: 1 } };
         } else if (query.startsWith("INSERT OR REPLACE INTO repo_stats_daily")) {
           const [day, repo, stars, forks, watchers, open_issues, clones_count, clones_uniques, views_count, views_uniques, release_downloads, top_referrers, synced_at] = args as [
             string,
@@ -539,6 +551,9 @@ function createMockDb(options?: { failHealthCheck?: boolean }): {
           });
         } else if (query.startsWith("INSERT INTO user_subscriptions")) {
           const [userId, plan] = args as string[];
+          if (!users.has(userId)) {
+            throw new Error("FOREIGN KEY constraint failed: user_subscriptions.user_id");
+          }
           userSubscriptions.set(userId, plan);
         } else if (query.startsWith("UPDATE users SET email_verified = 1 WHERE id = ?")) {
           const userId = String(args[0]);
@@ -4151,5 +4166,35 @@ describe("Worker Backend Security & Contract Suite", () => {
     );
     expect(cancelRes.status).toBe(201);
     expect(mock.userSubscriptions.get(user.id)).toBe("free");
+
+    // Signed checkout.completed for unknown userId -> 201 (logs payment without throwing FK error on user_subscriptions)
+    const unknownWebhookId = "wh_msg_1003";
+    const unknownEventBody = JSON.stringify({
+      id: "evt_kelviq_1003",
+      type: "checkout.completed",
+      data: {
+        customerId: "sf_nonexistent_user",
+        planIdentifier: "shadowflow-pro",
+        amountCents: 1900,
+        currency: "USD",
+      },
+    });
+    const unknownSig = await signWebhookHmac(kelviqWebhookSecret, `${unknownWebhookId}.${ts}.${unknownEventBody}`);
+    const unknownUserRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/kelviq/webhooks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "webhook-id": unknownWebhookId,
+          "webhook-timestamp": ts,
+          "webhook-signature": `v1,${unknownSig}`,
+        },
+        body: unknownEventBody,
+      }),
+      env
+    );
+    expect(unknownUserRes.status).toBe(201);
+    expect(mock.userSubscriptions.has("sf_nonexistent_user")).toBe(false);
+    expect(mock.userSubscriptions.has("nonexistent_user")).toBe(false);
   });
 });

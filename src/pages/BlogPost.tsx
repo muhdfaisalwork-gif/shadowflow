@@ -244,13 +244,16 @@ export default function BlogPost() {
         return;
       }
 
-      // Headings
+      // Headings (article header already renders post.title as <h1>)
       if (line.startsWith("# ")) {
-        elements.push(
-          <h1 key={index} className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-8 mb-4 text-foreground">
-            {renderInlineMarkdown(line.replace("# ", ""))}
-          </h1>
-        );
+        const headingText = line.replace("# ", "").trim();
+        if (post && headingText.toLowerCase() !== post.title.trim().toLowerCase()) {
+          elements.push(
+            <h2 key={index} className="text-2xl sm:text-3xl font-bold tracking-tight mt-8 mb-4 text-foreground">
+              {renderInlineMarkdown(headingText)}
+            </h2>
+          );
+        }
       } else if (line.startsWith("## ")) {
         elements.push(
           <h2 key={index} className="text-2xl sm:text-3xl font-bold tracking-tight mt-8 mb-4 text-foreground border-b border-border pb-2">
@@ -327,7 +330,7 @@ export default function BlogPost() {
       {/* Inject JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <Header />

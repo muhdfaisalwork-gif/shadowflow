@@ -72,7 +72,7 @@ export default function UseCaseSalesLeadAutomation() {
                 "author": { "@type": "Organization", "name": "ShadowFlow" }
               }
             ]
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

@@ -46,11 +46,11 @@ const VerifyEmail: FC = () => {
                 <Zap className="w-8 h-8 text-white" aria-hidden="true" />
               </div>
             </div>
-            <CardTitle className="text-2xl">
+            <h1 className="text-2xl font-semibold leading-none tracking-tight">
               {status === 'verifying' && 'Confirming your email'}
               {status === 'success' && 'Email confirmed'}
               {status === 'error' && 'Link not valid'}
-            </CardTitle>
+            </h1>
             <CardDescription>
               {status === 'verifying' && 'This takes a second.'}
               {status === 'success' && 'Your address is verified and your account is fully unlocked.'}

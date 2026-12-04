@@ -66,7 +66,7 @@ export default function UseCaseSocialMediaAgents() {
                 "author": { "@type": "Organization", "name": "ShadowFlow" }
               }
             ]
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 
