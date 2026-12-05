@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:21:41.966731+00:00",
+  "updatedAt": "2026-12-05T15:13:58.494803+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,416 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,458 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-04"
+      "publishedAt": "2026-12-05"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,870 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,892 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-05"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,8 +31,19 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,873 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,891 stars on GitHub).",
       "score": 100,
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "id": "trend-her-ai-studios-year-end-fundraiser-is",
+      "title": "Her AI Studio's year-end fundraiser is live, and we'd love your help!",
+      "url": "https://dev.to/heraistudio/her-ai-studios-year-end-fundraiser-is-live-and-wed-love-your-help-25ha",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "her ai studios year end fundraiser",
+      "summary": "Back in June, @jenlooper announced a new nonprofit called Her AI Studio. I left a comment saying I'd...",
+      "score": 95,
       "publishedAt": "2026-12-04"
     },
     {
@@ -47,37 +58,15 @@
       "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-what-to-do-when-users-create-multiple",
-      "title": "What to do when users create multiple accounts to abuse your AI",
-      "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
+      "id": "trend-i-wanted-to-build-something-using-ai-so-i",
+      "title": "I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You",
+      "url": "https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "what to do when users create",
-      "summary": "Someone made six Google accounts to keep playing my AI game for free. Catching them took me deep into what your browser tells any website about you, without asking.",
-      "score": 95,
-      "publishedAt": "2026-11-30"
-    },
-    {
-      "id": "trend-make-claude-code-lean-spend-less-move",
-      "title": "Make Claude Code Lean: Spend Less, Move Faster, Get More Done",
-      "url": "https://dev.to/necoz/make-claude-code-lean-spend-less-move-faster-get-more-done-e1h",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "make claude code lean spend less",
-      "summary": "Four simple habits to stop wasting tokens on clutter, with a ready-to-use example for each.          ...",
-      "score": 76,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-how-i-turned-gemini-neon-into-a-full",
-      "title": "How I Turned Gemini Neon Into a Full Video Production Pipeline",
-      "url": "https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "how i turned gemini neon into a",
-      "summary": "Part of my job as a staff engineer at Google Cloud is creating content: videos, blogs, and...",
-      "score": 74,
-      "publishedAt": "2026-12-03"
+      "suggestedKeyword": "i wanted to build something using",
+      "summary": "Yo Developers!!  So, a few days ago, I was thinking about building something using AI.  I didn't want...",
+      "score": 82,
+      "publishedAt": "2026-12-05"
     },
     {
       "id": "trend-agentic-geometric-perception",
@@ -146,26 +135,37 @@
       "publishedAt": "2026-12-03"
     },
     {
-      "id": "trend-catbot-skin-update-and-performance",
-      "title": "Catbot Skin Update and Performance Optimization 🪞",
-      "url": "https://dev.to/annavi11arrea1/catbot-skin-update-and-performance-optimization-1n5g",
+      "id": "trend-has-an-ai-agent-ever-deleted-your-data",
+      "title": "Has an AI Agent Ever Deleted Your Data? Tell Us What Happened",
+      "url": "https://dev.to/codenewbie/has-an-ai-agent-ever-deleted-your-data-tell-us-what-happened-4j9a",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "catbot skin update and performance",
-      "summary": "I had previously written a post about an attempt to create Catbot's fur by hand, and I was making...",
-      "score": 64,
-      "publishedAt": "2026-12-03"
+      "suggestedKeyword": "has an ai agent ever deleted your",
+      "summary": "Hi friends! 👋  Raise your hand if an AI agent has ever done something to your data that made your...",
+      "score": 63,
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-do-better-webmcp-descriptions-improve",
-      "title": "Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation",
-      "url": "https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai",
+      "id": "trend-ghostwrightghost-os-full-computer-use-for",
+      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
+      "url": "https://github.com/ghostwright/ghost-os",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "ghostwright ghost os",
+      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,687 stars on GitHub).",
+      "score": 58,
+      "publishedAt": "2026-03-23"
+    },
+    {
+      "id": "trend-long-contexts-on-constrained-deployments",
+      "title": "Long Contexts on Constrained Deployments: Gemma 4 E2B on a 4 GB GTX 1650 Ti",
+      "url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "do better webmcp descriptions",
-      "summary": "A description such as “Prepare event” leaves several interpretations open. Does the tool read the...",
-      "score": 63,
-      "publishedAt": "2026-12-03"
+      "suggestedKeyword": "long contexts on constrained",
+      "summary": "A 4 GB GTX 1650 Ti runs Gemma 4 E2B as accurately as an 8 GB RTX 3050, and on both cards E2B finds about one hidden code in eight in a 127k-token document. The 4 GB card takes 27 minutes to read it.",
+      "score": 57,
+      "publishedAt": "2026-12-04"
     }
   ]
 }
