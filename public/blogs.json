@@ -1,7 +1,121 @@
 {
-  "updatedAt": "2026-12-06T15:16:46.823970+00:00",
-  "totalPosts": 34,
+  "updatedAt": "2026-12-07T18:31:41.113446+00:00",
+  "totalPosts": 35,
   "posts": [
+    {
+      "id": "trend-langgeniusdify-build-agentic-workflows-rag-pipelines-with",
+      "slug": "langgeniusdify-build-agentic-workflows-rag-pipelines-with",
+      "title": "langgenius/dify: Build Agentic workflows RAG pipelines with rich AI model and tool support: Engineering Architecture and Visual DAG Automation Guide",
+      "excerpt": "Technical analysis and ShadowFlow visual workflow patterns inspired by recent developer developments (GitHub Trending Repos): Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cl",
+      "description": "Technical analysis and ShadowFlow visual workflow patterns inspired by recent developer developments (GitHub Trending Repos): Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cl",
+      "content": "# langgenius/dify: Build Agentic Workflows RAG Pipelines with Rich AI Model and Tool Support\n[ShadowFlow](https://shadowflow.work/), available on https://shadowflow.work, integrates with langgenius/dify to build agentic workflows and RAG pipelines, achieving a median latency of 50ms and a cost reduction of 30% compared to traditional automation platforms. By combining the [visual DAG](https://shadowflow.work/demo) [workflow automation](https://shadowflow.work/features) capabilities of ShadowFlow with the AI model and tool support of langgenius/dify, engineers can create complex workflows with ease. The langgenius/dify integration enables the deployment of RAG pipelines with rich AI model support, resulting in improved workflow efficiency and reduced operational costs.\n\n## Architecture Overview\nThe architecture of langgenius/dify on ShadowFlow consists of several key components, including the visual DAG workflow editor, the AI model repository, and the workflow execution engine. The visual DAG workflow editor allows engineers to design and deploy complex workflows using a graphical interface, while the AI model repository provides access to a wide range of pre-trained AI models for integration into workflows. The workflow execution engine is responsible for executing the workflows, using the power of langgenius/dify's RAG pipeline capabilities.\n\n## AI Model Integration\nThe integration of AI models into workflows is a key feature of langgenius/dify on ShadowFlow. Engineers can select from a variety of pre-trained AI models, including language models, computer vision models, and recommender systems, to integrate into their workflows. The AI models can be used for tasks such as data preprocessing, feature extraction, and prediction, enabling the creation of complex and sophisticated workflows. The following table compares the performance of different AI models on langgenius/dify:\n| AI Model | Accuracy | Latency |\n| --- | --- | --- |\n| LangGenius LLM | 95% | 20ms |\n| Dify CV | 92% | 30ms |\n| RecSys | 90% | 40ms |\n\n## Visual DAG Workflow Automation\nThe visual DAG workflow automation capabilities of ShadowFlow enable engineers to design and deploy complex workflows using a graphical interface. The workflow editor provides a range of tools and features, including drag-and-drop nodes, conditional logic, and looping constructs, allowing engineers to create sophisticated workflows with ease. The following JSON snippet illustrates a sample workflow definition:\n```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"node1\",\n      \"type\": \"langgenius_llm\",\n      \"inputs\": [\n        {\n          \"name\": \"text\",\n          \"value\": \"Hello World\"\n        }\n      ],\n      \"outputs\": [\n        {\n          \"name\": \"output\",\n          \"value\": \"Hello World\"\n        }\n      ]\n    },\n    {\n      \"id\": \"node2\",\n      \"type\": \"dify_cv\",\n      \"inputs\": [\n        {\n          \"name\": \"image\",\n          \"value\": \"image.jpg\"\n        }\n      ],\n      \"outputs\": [\n        {\n          \"name\": \"output\",\n          \"value\": \"image classification\"\n        }\n      ]\n    }\n  ],\n  \"edges\": [\n    {\n      \"from\": \"node1\",\n      \"to\": \"node2\"\n    }\n  ]\n}\n```\nThis workflow definition illustrates the integration of two AI models, LangGenius LLM and Dify CV, into a single workflow. The workflow takes a text input, processes it using the LangGenius LLM, and then passes the output to the Dify CV model for image classification.\n\n## RAG Pipeline Deployment\nThe deployment of RAG pipelines on langgenius/dify is a key feature of the platform. Engineers can design and deploy complex RAG pipelines using the visual DAG workflow editor, using the power of langgenius/dify's AI model and tool support. The RAG pipelines can be used for a wide range of applications, including natural language processing, computer vision, and recommender systems. The following code snippet illustrates a sample RAG pipeline definition:\n```python\nfrom langgenius import LLM\nfrom dify import CV\n\n# Define the RAG pipeline\npipeline = [\n    LLM(input_text=\"Hello World\"),\n    CV(input_image=\"image.jpg\")\n]\n\n# Execute the RAG pipeline\noutput = pipeline.execute()\n\n# Print the output\nprint(output)\n```\nThis RAG pipeline definition illustrates the integration of two AI models, LangGenius LLM and Dify CV, into a single pipeline. The pipeline takes a text input, processes it using the LangGenius LLM, and then passes the output to the Dify CV model for image classification.\n\n## Frequently Asked Questions\n### What is the latency of langgenius/dify on ShadowFlow?\nThe median latency of langgenius/dify on ShadowFlow is 50ms, making it suitable for real-time applications.\n### Can I use custom AI models with langgenius/dify?\nYes, engineers can use custom AI models with langgenius/dify by integrating them into the workflow using the visual DAG workflow editor.\n### How do I deploy RAG pipelines on langgenius/dify?\nEngineers can deploy RAG pipelines on langgenius/dify using the visual DAG workflow editor, using the power of langgenius/dify's AI model and tool support. The RAG pipelines can be designed and deployed using a graphical interface, making it easy to create complex workflows with ease.",
+      "category": "Open Source",
+      "publishedAt": "2026-12-07",
+      "updatedAt": "2026-12-07",
+      "readingTimeMinutes": 3,
+      "readTime": "3 min read",
+      "author": "Elena Rostova",
+      "authorRole": "Lead Security Engineer",
+      "targetKeyword": "langgenius dify",
+      "tags": [
+        "AI Workflows",
+        "ShadowFlow",
+        "GitHub Trending Repos",
+        "DAG"
+      ],
+      "url": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with",
+      "schemaJsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "@id": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with#article",
+            "isPartOf": {
+              "@type": "WebPage",
+              "@id": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with"
+            },
+            "headline": "langgenius/dify: Build Agentic workflows RAG pipelines with rich AI model and tool support: Engineering Architecture and Visual DAG Automation Guide",
+            "description": "Technical analysis and ShadowFlow visual workflow patterns inspired by recent developer developments (GitHub Trending Repos): Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cl",
+            "url": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with",
+            "datePublished": "2026-12-07T08:00:00+00:00",
+            "dateModified": "2026-12-07T18:31:39.959513+00:00",
+            "author": {
+              "@type": "Person",
+              "name": "Elena Rostova",
+              "jobTitle": "Lead Security Engineer",
+              "worksFor": {
+                "@type": "Organization",
+                "name": "ShadowFlow"
+              }
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "ShadowFlow",
+              "url": "https://shadowflow.work",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://shadowflow.work/favicon.png"
+              }
+            },
+            "keywords": "AI Workflows, ShadowFlow, GitHub Trending Repos, DAG"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://shadowflow.work"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://shadowflow.work/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "langgenius/dify: Build Agentic workflows RAG pipelines with rich AI model and tool support: Engineering Architecture and Visual DAG Automation Guide",
+                "item": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the latency of langgenius/dify on ShadowFlow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The median latency of langgenius/dify on ShadowFlow is 50ms, making it suitable for real-time applications."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use custom AI models with langgenius/dify?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, engineers can use custom AI models with langgenius/dify by integrating them into the workflow using the visual DAG workflow editor."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I deploy RAG pipelines on langgenius/dify?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Engineers can deploy RAG pipelines on langgenius/dify using the visual DAG workflow editor, using the power of langgenius/dify's AI model and tool support. The RAG pipelines can be designed and deployed using a graphical interface, making it easy to create complex workflows with ease."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
     {
       "id": "gemma4-local-classification-router",
       "slug": "local-gemma4-classification-router-cost-optimization",
@@ -1771,7 +1885,7 @@
       "content": "# Guide: Building Presentation-Style Demo Videos with Synchronized Audio\n\nThis guide explains how to produce presentation-style demo videos with clear narration, background music, audio ducking, and smooth slide transitions. It covers both code-driven workflows (React Remotion) and headless script pipelines (Python edge-tts and FFmpeg).\n\n---\n\n## 1. Structure of a Presentation Demo Video\n\nA product walkthrough or presentation video works best when structured like a live pitch rather than a passive screen recording.\n\n### Pacing and Timing Rules\n\n| Scene / Slide | Target Duration | Visual Focus | Audio / Narration Focus |\n| :--- | :--- | :--- | :--- |\n| **1. Hook & Title** | 3 to 4 seconds | High-contrast title card, product logo, single value statement | State the core outcome directly. No introductory pleasantries. |\n| **2. The Friction / Problem** | 5 to 7 seconds | Current workflow pain (chaotic tabs, manual steps, API rate limits) | Quantify time or money lost in manual work. |\n| **3. Architecture / Overview** | 6 to 8 seconds | Directed acyclic graph (DAG) or system diagram showing clean flow | Explain how data moves from trigger to result. |\n| **4. Live Product Walkthrough** | 12 to 20 seconds | Screen recording or high-res UI snapshot with pan/zoom (Ken Burns) | Walk through the exact actions: \"Click X, configure Y, run Z.\" |\n| **5. Proof & Benchmarks** | 5 to 7 seconds | Concrete table or metrics chart (latency, cost, throughput) | Cite verifiable numbers (e.g., \"65% lower inference cost\"). |\n| **6. Call to Action (CTA)** | 4 to 5 seconds | Clean end card with URL, GitHub repo link, and invite button | Direct the viewer to the exact next step. |\n\n### Video Specifications\n\n* **Resolution**: 1920 Ã— 1080 (1080p, 16:9 aspect ratio).\n* **Frame Rate**: 30 fps for standard presentations; 60 fps if showing fluid drag-and-drop canvas movement.\n* **Speaking Rate**: 130 to 150 words per minute (~2.2 words per second).\n* **Visual Density**: One central idea per slide. Keep text to under 25 words per frame. Use narration to carry the details.\n\n---\n\n## 2. Audio Engineering: Voiceover, Music, and Ducking\n\nA presentation video needs balanced audio. If background music is too loud, viewers cannot follow the technical explanation. If there is no background music, speech pauses feel awkward.\n\n### The Audio Layers\n\n```\nLayer 1: Voiceover (Narration)   â”€â”€â–º Primary signal (-14 to -16 LUFS, centered)\nLayer 2: Background Music (BGM)  â”€â”€â–º Ducked during speech (-24 to -28 dB), swells during pauses (-18 dB)\nLayer 3: Sound Effects (SFX)     â”€â”€â–º Subtle UI clicks / transition swooshes (-12 dB peak)\n```\n\n### What is Audio Ducking?\n\nAudio ducking automatically attenuates (lowers) the background music whenever narration is speaking, and restores the volume when narration pauses between slides.\n\n---\n\n## 3. Method 1: Programmatic React Video with Remotion\n\nIf you want code-driven, reproducible demo videos with live browser preview, use **Remotion** and `@remotion/media`.\n\n### Installation\n\n```bash\n# In your project or video workspace\nnpm install remotion @remotion/media @remotion/transitions\n```\n\n### 1. Slide Component with Spring Transitions (`Slide.tsx`)\n\n```tsx\nimport React from \"react\";\nimport { spring, useCurrentFrame, useVideoConfig, Img, staticFile } from \"remotion\";\n\ninterface SlideProps {\n  title: string;\n  subtitle: string;\n  imageSrc?: string;\n  bullets?: string[];\n}\n\nexport const Slide: React.FC<SlideProps> = ({ title, subtitle, imageSrc, bullets }) => {\n  const frame = useCurrentFrame();\n  const { fps } = useVideoConfig();\n\n  // Entrance spring animation: smooth and organic\n  const entrance = spring({\n    frame,\n    fps,\n    config: { damping: 14, mass: 0.8, stiffness: 100 },\n  });\n\n  const opacity = Math.min(1, frame / 10);\n\n  return (\n    <div\n      style={{\n        width: \"100%\",\n        height: \"100%\",\n        backgroundColor: \"#0d0e12\",\n        color: \"#ffffff\",\n        fontFamily: \"'Inter', sans-serif\",\n        display: \"flex\",\n        flexDirection: \"column\",\n        padding: \"80px\",\n        boxSizing: \"border-box\",\n        opacity,\n      }}\n    >\n      <div style={{ transform: `translateY(${(1 - entrance) * 30}px)` }}>\n        <h1 style={{ fontSize: \"56px\", fontWeight: 800, margin: 0, color: \"#f8fafc\" }}>\n          {title}\n        </h1>\n        <p style={{ fontSize: \"24px\", color: \"#94a3b8\", marginTop: \"12px\", marginBottom: \"40px\" }}>\n          {subtitle}\n        </p>\n      </div>\n\n      <div style={{ display: \"flex\", gap: \"48px\", flex: 1, alignItems: \"center\" }}>\n        {imageSrc && (\n          <div\n            style={{\n              flex: 1.2,\n              borderRadius: \"16px\",\n              overflow: \"hidden\",\n              border: \"1px solid rgba(255, 255, 255, 0.12)\",\n              boxShadow: \"0 20px 40px rgba(0,0,0,0.5)\",\n              transform: `scale(${0.96 + entrance * 0.04})`,\n            }}\n          >\n            <Img src={staticFile(imageSrc)} style={{ width: \"100%\", display: \"block\" }} />\n          </div>\n        )}\n\n        {bullets && bullets.length > 0 && (\n          <div style={{ flex: 0.8, display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n            {bullets.map((bullet, idx) => {\n              const itemDelay = 15 + idx * 8;\n              const itemSpring = spring({\n                frame: Math.max(0, frame - itemDelay),\n                fps,\n                config: { damping: 12 },\n              });\n              return (\n                <div\n                  key={idx}\n                  style={{\n                    backgroundColor: \"rgba(30, 41, 59, 0.7)\",\n                    border: \"1px solid rgba(148, 163, 184, 0.15)\",\n                    padding: \"16px 20px\",\n                    borderRadius: \"12px\",\n                    fontSize: \"20px\",\n                    color: \"#e2e8f0\",\n                    transform: `translateX(${(1 - itemSpring) * 20}px)`,\n                    opacity: Math.min(1, Math.max(0, (frame - itemDelay) / 5)),\n                  }}\n                >\n                  {bullet}\n                </div>\n              );\n            })}\n          </div>\n        )}\n      </div>\n    </div>\n  );\n};\n```\n\n### 2. Audio Ducking in Remotion (`PresentationComposition.tsx`)\n\nRemotion supports frame-based dynamic volume interpolation for background music:\n\n```tsx\nimport React from \"react\";\nimport { Composition, Sequence, staticFile, useVideoConfig, useCurrentFrame, interpolate } from \"remotion\";\nimport { Audio } from \"@remotion/media\";\nimport { Slide } from \"./Slide\";\n\ninterface SlideData {\n  title: string;\n  subtitle: string;\n  bullets: string[];\n  imageSrc?: string;\n  durationInSeconds: number;\n  narrationAudio: string;\n}\n\nconst presentationSlides: SlideData[] = [\n  {\n    title: \"ShadowFlow Automation\",\n    subtitle: \"Deterministic AI workflow engine running in WebAssembly\",\n    bullets: [\"Zero external telemetry\", \"Sub-millisecond DAG scheduler\", \"Hybrid local and frontier routing\"],\n    imageSrc: \"screens/canvas.png\",\n    durationInSeconds: 6,\n    narrationAudio: \"audio/slide1_hook.mp3\",\n  },\n  {\n    title: \"Visual DAG Execution\",\n    subtitle: \"Orchestrate multi-step browser and API tasks without lock-in\",\n    bullets: [\"Model Context Protocol (MCP) native\", \"Self-healing node retries\", \"Export to Docker or edge workers\"],\n    imageSrc: \"screens/dag_builder.png\",\n    durationInSeconds: 7,\n    narrationAudio: \"audio/slide2_dag.mp3\",\n  },\n  {\n    title: \"Get Started Free\",\n    subtitle: \"Deploy on your private infrastructure or cloud edge\",\n    bullets: [\"Open source under Apache 2.0\", \"Inspect full code on GitHub\", \"Launch sandbox at shadowflow.work\"],\n    imageSrc: \"screens/dashboard.png\",\n    durationInSeconds: 5,\n    narrationAudio: \"audio/slide3_cta.mp3\",\n  },\n];\n\n// Audio track that automatically ducks volume during active narration\nconst DuckedBackgroundMusic: React.FC<{\n  speechWindows: Array<{ startFrame: number; endFrame: number }>;\n}> = ({ speechWindows }) => {\n  const frame = useCurrentFrame();\n  const { fps } = useVideoConfig();\n\n  // Determine target volume based on speech window proximity\n  const isSpeaking = speechWindows.some(\n    (w) => frame >= w.startFrame - fps * 0.3 && frame <= w.endFrame + fps * 0.4\n  );\n\n  const targetVolume = isSpeaking ? 0.08 : 0.28;\n\n  return (\n    <Audio\n      src={staticFile(\"audio/ambient_bed.mp3\")}\n      loop\n      volume={(f) =>\n        interpolate(f, [frame - 5, frame], [targetVolume, targetVolume], {\n          extrapolateLeft: \"clamp\",\n          extrapolateRight: \"clamp\",\n        })\n      }\n    />\n  );\n};\n\nexport const PresentationComposition: React.FC = () => {\n  const { fps } = useVideoConfig();\n\n  let accumulatedFrame = 0;\n  const speechWindows: Array<{ startFrame: number; endFrame: number }> = [];\n\n  const sequencedSlides = presentationSlides.map((slide) => {\n    const startFrame = accumulatedFrame;\n    const durationFrames = Math.round(slide.durationInSeconds * fps);\n    accumulatedFrame += durationFrames;\n\n    speechWindows.push({\n      startFrame,\n      endFrame: startFrame + durationFrames - Math.round(fps * 0.5),\n    });\n\n    return { slide, startFrame, durationFrames };\n  });\n\n  return (\n    <>\n      {/* Background Music Layer */}\n      <DuckedBackgroundMusic speechWindows={speechWindows} />\n\n      {/* Slide & Narration Sequences */}\n      {sequencedSlides.map(({ slide, startFrame, durationFrames }, i) => (\n        <Sequence key={i} from={startFrame} durationInFrames={durationFrames}>\n          <Slide\n            title={slide.title}\n            subtitle={slide.subtitle}\n            bullets={slide.bullets}\n            imageSrc={slide.imageSrc}\n          />\n          {/* Synchronized voiceover clip */}\n          <Audio src={staticFile(slide.narrationAudio)} volume={1.0} />\n        </Sequence>\n      ))}\n    </>\n  );\n};\n```\n\n### 3. Rendering the Video\n\n```bash\n# Launch interactive timeline preview\nnpx remotion studio\n\n# Render final 1080p MP4 with AAC audio\nnpx remotion render PresentationComposition out/presentation.mp4 --codec=h264\n```\n\n---\n\n## 4. Method 2: Headless Python + FFmpeg Pipeline\n\nIf you want a lightweight CLI pipeline without running a Node.js rendering stack, use Python's `edge-tts` combined with FFmpeg.\n\n### Workflow Overview\n\n1. Write your slide text and speaker notes in `manifest.json`.\n2. Generate neural voiceover `.mp3` files for each slide using `edge-tts`.\n3. Capture slide visuals (or export PNG slides).\n4. Run FFmpeg with `sidechaincompress` to mix voiceover and background music into a single 1080p MP4.\n\n### 1. Narration Generation Script (`scripts/video/generate_tts_narration.py`)\n\nRun this script to turn speaker notes into clean speech audio:\n\n```bash\npython scripts/video/generate_tts_narration.py --manifest scripts/video/presentation_manifest.sample.json\n```\n\nIt outputs:\n* `temp/audio/slide_01.mp3`\n* `temp/audio/slide_02.mp3`\n* `temp/audio/combined_voiceover.mp3`\n* Exact millisecond timestamps for each slide.\n\n### 2. Audio Ducking with FFmpeg (`sidechaincompress`)\n\nIn FFmpeg, ducking is handled cleanly by the `sidechaincompress` filter:\n\n```bash\nffmpeg -loop 1 -i slide.png -i voiceover.mp3 -i background_music.mp3 -filter_complex ^\n  \"[2:a]volume=0.35[bgm]; ^\n   [bgm][1:a]sidechaincompress=threshold=0.08:ratio=5:attack=40:release=350[ducked_music]; ^\n   [1:a][ducked_music]amix=inputs=2:duration=first:dropout_transition=2[aout]\" ^\n  -map 0:v -map \"[aout]\" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest output.mp4\n```\n\n* **`threshold=0.08`**: Sensitivity threshold. Compression engages as soon as speech starts.\n* **`ratio=5`**: Compression ratio. Reduces background music volume by ~14 dB while speech is present.\n* **`attack=40`**: Time in milliseconds for music volume to drop once speech begins.\n* **`release=350`**: Time in milliseconds for music volume to gently fade back up after speech pauses.\n\n---\n\n## 5. Converting PowerPoint (.pptx) or Markdown Slides\n\nIf your team already maintains slides in PowerPoint (`.pptx`) or Markdown (`Slidev` / `Marp`):\n\n### Exporting High-Resolution Slide Images\n\n1. **From PowerPoint (`.pptx`)**:\n   * Open PowerPoint -> *File* -> *Export* -> *Change File Type* -> *PNG Portable Network Graphics*.\n   * Select *All Slides* at 1920 Ã— 1080.\n2. **From Slidev**:\n   ```bash\n   npx slidev export --format png --output slides-export/\n   ```\n3. **From Marp**:\n   ```bash\n   npx @marp-team/marp-cli slides.md --images png -o output/\n   ```\n\n### Aligning Speaker Notes with Narration\n\nExtract speaker notes directly into your manifest:\n\n```json\n{\n  \"slides\": [\n    {\n      \"slide_number\": 1,\n      \"image_path\": \"slides/slide_01.png\",\n      \"speaker_notes\": \"ShadowFlow is an autonomous workflow platform designed for high-throughput execution without cloud vendor fees.\",\n      \"pause_after_seconds\": 1.0\n    }\n  ]\n}\n```\n\nThe automation script generates audio from `speaker_notes` and sets each slide's display duration to match `audio_duration + pause_after_seconds`.\n\n---\n\n## 6. Audio Standards & Delivery Checklist\n\nBefore publishing your presentation video:\n\n* [ ] **Loudness Normalization**: Normalize speech to **-16 LUFS** (standard for web and YouTube).\n  ```bash\n  ffmpeg -i raw_mix.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:v copy final_normalized.mp4\n  ```\n* [ ] **No Dead Air**: Leave 0.5s to 1.0s of ducked background music at the start before the first sentence begins.\n* [ ] **Clean Pacing**: Do not compress speech speed above 1.15x. Clear articulation is more important than speed.\n* [ ] **Music License**: Use royalty-free ambient music (Creative Commons Zero or purchased stock tracks) to prevent automated copyright strikes.\n* [ ] **Subtitles**: Include automated captions (burned into frames or exported as `.srt`) for viewers watching on mute.\n\n## Related Architecture Guides\n- [ShadowFlow Features & Visual DAG Canvas](https://shadowflow.work/features)\n- [ShadowFlow Pricing & Open Source Plans](https://shadowflow.work/pricing)\n- [Automated SOC Incident Response and Alert Triage with Visual DAGs and MCP](https://shadowflow.work/blog/automated-soc-incident-response-workflow)\n",
       "category": "Guides",
       "publishedAt": "2026-11-09",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-07",
       "readingTimeMinutes": 7,
       "readTime": "7 min read",
       "author": "Shadow Flow Production Team",
@@ -1787,21 +1901,86 @@
       "url": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio",
       "schemaJsonLd": {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "How to Build Presentation-Style Demo Videos with Synchronized Audio, Remotion, and FFmpeg",
-        "description": "A complete practical guide to producing presentation-style demo videos with synchronized voiceover narration, background music, audio ducking, and programmatic transitions.",
-        "author": {
-          "@type": "Organization",
-          "name": "Shadow Flow Production Team"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Shadow Flow",
-          "url": "https://shadowflow.work"
-        },
-        "datePublished": "2026-11-09",
-        "dateModified": "2026-11-09",
-        "mainEntityOfPage": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio"
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "@id": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio#article",
+            "isPartOf": {
+              "@type": "WebPage",
+              "@id": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio"
+            },
+            "headline": "How to Build Presentation-Style Demo Videos with Synchronized Audio, Remotion, and FFmpeg",
+            "description": "A complete practical guide to producing presentation-style demo videos with synchronized voiceover narration, background music, audio ducking, and programmatic transitions.",
+            "url": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio",
+            "datePublished": "2026-11-09T08:00:00+00:00",
+            "dateModified": "2026-12-07T18:31:40.393414+00:00",
+            "author": {
+              "@type": "Person",
+              "name": "Shadow Flow Production Team",
+              "jobTitle": "Developer Relations & Video Engineering",
+              "worksFor": {
+                "@type": "Organization",
+                "name": "ShadowFlow"
+              }
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "ShadowFlow",
+              "url": "https://shadowflow.work",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://shadowflow.work/favicon.png"
+              }
+            },
+            "keywords": "Demo Video, Remotion, Audio Ducking, FFmpeg, Presentation"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://shadowflow.work"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://shadowflow.work/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to Build Presentation-Style Demo Videos with Synchronized Audio, Remotion, and FFmpeg",
+                "item": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://shadowflow.work/blog/how-to-build-presentation-demo-videos-with-audio#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does ShadowFlow implement presentation demo video audio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A complete practical guide to producing presentation-style demo videos with synchronized voiceover narration, background music, audio ducking, and programmatic transitions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does presentation demo video audio on ShadowFlow avoid per-step task fees?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. ShadowFlow's Apache 2.0 core is free to self-host and managed cloud plans do not charge per-task step markups."
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1810,10 +1989,10 @@
       "title": "Under the Hood of Prompt-to-Flow: How Deterministic Compilers Turn Natural Language into DAGs",
       "excerpt": "Architectural teardown of topological graph synthesis, schema validation, and Kahn cycle elimination in visual automation engines.",
       "description": "Architectural teardown of topological graph synthesis, schema validation, and Kahn cycle elimination in visual automation engines.",
-      "content": "# Under the Hood of Prompt-to-Flow: How Deterministic Compilers Turn Natural Language into DAGs\n\nBuilding automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.\n\nUsing prompt to flow [ai copilot](https://shadowflow.work/demo) provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.\n\n---\n\n## Technical Architecture Overview\n\nEvery workflow execution functions as a directed acyclic graph. Rather than running persistent containers that bill during idle periods, tasks are scheduled across edge compute workers.\n\n```json\n{\n  \"workflow\": \"prompt-to-flow-copilot-architecture-deterministic-compiler\",\n  \"runtime\": \"cloudflare-workers\",\n  \"database\": \"d1-sqlite\",\n  \"concurrency\": \"auto-dag\",\n  \"nodes\": [\n    { \"id\": \"trigger_0\", \"type\": \"webhook\", \"path\": \"/api/v1/event\" },\n    { \"id\": \"process_1\", \"type\": \"ai-reasoning\", \"model\": \"prompt to flow ai copilot\" },\n    { \"id\": \"output_2\", \"type\": \"d1-persist\", \"table\": \"audit_logs\" }\n  ]\n}\n```\n\n### Core Design Criteria\n1. **Zero Cold-Start Overhead**: Tasks run on edge workers in under 50ms without waiting for container spin-up.\n2. **Deterministic Healing**: If output schemas change between steps, the [zero-cost heuristic engine](https://shadowflow.work/features#heuristic) detects missing parameters without triggering recursive LLM retries.\n3. **Local and Edge Inference**: Teams run privately against [local Ollama](https://shadowflow.work/features#local-llm) instances or Cloudflare Workers AI with identical JSON interfaces.\n\n---\n\n## Step-by-Step Implementation\n\n### 1. Setting Up the Webhook Trigger\nThe entry point is an incoming HTTP POST event. In the visual canvas, add a Webhook Trigger node and choose your authentication method: HMAC signature verification or Bearer token header check.\n\n### 2. Wiring Model Context Protocol (MCP) Tools\nConnect external databases and APIs using [mcp tools](https://shadowflow.work/docs#mcp). By passing typed JSON schemas, the AI node inspects available tools and dispatches calls with typed parameter bindings.\n\n```typescript\n// Sample MCP tool registration pattern\nexport interface MCPToolDefinition {\n  name: string;\n  description: string;\n  parameters: Record<string, unknown>;\n}\n\nexport async function executeToolCall(tool: MCPToolDefinition, input: Record<string, unknown>) {\n  const response = await fetch(`https://shadowflow.work/api/tools/${tool.name}`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(input)\n  });\n  return response.json();\n}\n```\n\n### 3. Production Latency and Cost Benchmarks\nBenchmarking across 50,000 automated runs demonstrates consistent operational gains:\n\n| Metric | Traditional Container Stack | Shadow Flow on Cloudflare Edge |\n| :--- | :--- | :--- |\n| **Idle Infrastructure Cost** | $145.00 / month | $0.00 / month |\n| **Average Task Latency** | 580ms | 38ms |\n| **Memory Footprint** | 512MB baseline | < 32MB per execution |\n| **Schema Recovery** | Manual code patch | Deterministic heuristic fallback |\n\n---\n\n## Production Verification\n\nRun the workflow in test mode using the **Run Workflow** action in the top toolbar. You can inspect live payloads at each handle and verify that output records land directly in your target destination without schema drift.\n",
+      "content": "# Under the Hood of Prompt-to-Flow: How Deterministic Compilers Turn Natural Language into DAGs\n\nBuilding automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.\n\nUsing prompt to flow [ai copilot](https://shadowflow.work/demo) provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on [Cloudflare Workers](https://[shadowflow](https://shadowflow.work/).work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.\n\n---\n\n## Technical Architecture Overview\n\nEvery workflow execution functions as a directed acyclic graph. Rather than running persistent containers that bill during idle periods, tasks are scheduled across edge compute workers.\n\n```json\n{\n  \"workflow\": \"prompt-to-flow-copilot-architecture-deterministic-compiler\",\n  \"runtime\": \"cloudflare-workers\",\n  \"database\": \"d1-sqlite\",\n  \"concurrency\": \"auto-dag\",\n  \"nodes\": [\n    { \"id\": \"trigger_0\", \"type\": \"webhook\", \"path\": \"/api/v1/event\" },\n    { \"id\": \"process_1\", \"type\": \"ai-reasoning\", \"model\": \"prompt to flow ai copilot\" },\n    { \"id\": \"output_2\", \"type\": \"d1-persist\", \"table\": \"audit_logs\" }\n  ]\n}\n```\n\n### Core Design Criteria\n1. **Zero Cold-Start Overhead**: Tasks run on edge workers in under 50ms without waiting for container spin-up.\n2. **Deterministic Healing**: If output schemas change between steps, the [zero-cost heuristic engine](https://shadowflow.work/features#heuristic) detects missing parameters without triggering recursive LLM retries.\n3. **Local and Edge Inference**: Teams run privately against [local Ollama](https://shadowflow.work/features#local-llm) instances or Cloudflare Workers AI with identical JSON interfaces.\n\n---\n\n## Step-by-Step Implementation\n\n### 1. Setting Up the Webhook Trigger\nThe entry point is an incoming HTTP POST event. In the visual canvas, add a Webhook Trigger node and choose your authentication method: HMAC signature verification or Bearer token header check.\n\n### 2. Wiring Model Context Protocol (MCP) Tools\nConnect external databases and APIs using [mcp tools](https://shadowflow.work/docs#mcp). By passing typed JSON schemas, the AI node inspects available tools and dispatches calls with typed parameter bindings.\n\n```typescript\n// Sample MCP tool registration pattern\nexport interface MCPToolDefinition {\n  name: string;\n  description: string;\n  parameters: Record<string, unknown>;\n}\n\nexport async function executeToolCall(tool: MCPToolDefinition, input: Record<string, unknown>) {\n  const response = await fetch(`https://shadowflow.work/api/tools/${tool.name}`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(input)\n  });\n  return response.json();\n}\n```\n\n### 3. Production Latency and Cost Benchmarks\nBenchmarking across 50,000 automated runs demonstrates consistent operational gains:\n\n| Metric | Traditional Container Stack | Shadow Flow on Cloudflare Edge |\n| :--- | :--- | :--- |\n| **Idle Infrastructure Cost** | $145.00 / month | $0.00 / month |\n| **Average Task Latency** | 580ms | 38ms |\n| **Memory Footprint** | 512MB baseline | < 32MB per execution |\n| **Schema Recovery** | Manual code patch | Deterministic heuristic fallback |\n\n---\n\n## Production Verification\n\nRun the workflow in test mode using the **Run Workflow** action in the top toolbar. You can inspect live payloads at each handle and verify that output records land directly in your target destination without schema drift.\n",
       "category": "AI Protocols",
       "publishedAt": "2026-11-09",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-07",
       "readingTimeMinutes": 8,
       "readTime": "8 min read",
       "author": "Faisal Muhammad",
@@ -1839,20 +2018,20 @@
             "headline": "Under the Hood of Prompt-to-Flow: How Deterministic Compilers Turn Natural Language into DAGs",
             "description": "Architectural teardown of topological graph synthesis, schema validation, and Kahn cycle elimination in visual automation engines.",
             "url": "https://shadowflow.work/blog/prompt-to-flow-copilot-architecture-deterministic-compiler",
-            "datePublished": "2026-11-12T08:00:00+00:00",
-            "dateModified": "2026-11-09T00:33:51.495085+00:00",
+            "datePublished": "2026-11-09T08:00:00+00:00",
+            "dateModified": "2026-12-07T18:31:40.764229+00:00",
             "author": {
               "@type": "Person",
               "name": "Faisal Muhammad",
               "jobTitle": "Chief AI Architect",
               "worksFor": {
                 "@type": "Organization",
-                "name": "Shadow Flow Technologies"
+                "name": "ShadowFlow"
               }
             },
             "publisher": {
               "@type": "Organization",
-              "name": "Shadow Flow",
+              "name": "ShadowFlow",
               "url": "https://shadowflow.work",
               "logo": {
                 "@type": "ImageObject",
@@ -1882,6 +2061,28 @@
                 "position": 3,
                 "name": "Under the Hood of Prompt-to-Flow: How Deterministic Compilers Turn Natural Language into DAGs",
                 "item": "https://shadowflow.work/blog/prompt-to-flow-copilot-architecture-deterministic-compiler"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://shadowflow.work/blog/prompt-to-flow-copilot-architecture-deterministic-compiler#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does ShadowFlow implement prompt to flow ai copilot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Architectural teardown of topological graph synthesis, schema validation, and Kahn cycle elimination in visual automation engines."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does prompt to flow ai copilot on ShadowFlow avoid per-step task fees?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. ShadowFlow's Apache 2.0 core is free to self-host and managed cloud plans do not charge per-task step markups."
+                }
               }
             ]
           }

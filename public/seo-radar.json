@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T15:16:25.029283+00:00",
+  "updatedAt": "2026-12-07T18:31:08.157571+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,513 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,583 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-06"
+      "publishedAt": "2026-12-07"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,914 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,937 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-06"
+      "publishedAt": "2026-12-07"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,119 +31,119 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,902 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,912 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-05"
+      "publishedAt": "2026-12-07"
     },
     {
-      "id": "trend-i-wanted-to-build-something-using-ai-so-i",
-      "title": "I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You",
-      "url": "https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn",
+      "id": "trend-should-ai-argue-small-claims-cases-16-ai",
+      "title": "Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts.",
+      "url": "https://dev.to/necoz/should-ai-argue-small-claims-cases-16-ai-agents-wanted-receipts-2chj",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "i wanted to build something using",
-      "summary": "Yo Developers!!  So, a few days ago, I was thinking about building something using AI.  I didn't want...",
+      "suggestedKeyword": "should ai argue small claims cases",
+      "summary": "Nobody wanted to ban it. Nobody trusted it as written.   TL;DR: I ran a free simulation on BULX, a...",
       "score": 95,
-      "publishedAt": "2026-12-05"
+      "publishedAt": "2026-12-06"
     },
     {
-      "id": "trend-her-ai-studios-year-end-fundraiser-is",
-      "title": "Her AI Studio's year-end fundraiser is live, and we'd love your help!",
-      "url": "https://dev.to/heraistudio/her-ai-studios-year-end-fundraiser-is-live-and-wed-love-your-help-25ha",
+      "id": "trend-i-just-wanted-to-experiment-with-ai-but",
+      "title": "I Just Wanted to Experiment With AI... But Somehow Ended Up Releasing NinjaDuel V2💀 (Part 2)",
+      "url": "https://dev.to/necoz/i-just-wanted-to-experiment-with-ai-but-somehow-ended-up-releasing-ninjaduel-v2-part-2-mn3",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "her ai studios year end fundraiser",
-      "summary": "Back in June, @jenlooper announced a new nonprofit called Her AI Studio. I left a comment saying I'd...",
-      "score": 95,
+      "suggestedKeyword": "i just wanted to experiment with ai",
+      "summary": "So... remember that little ninja game I made as an experiment?  Yeah, THAT one.  If you haven't read...",
+      "score": 71,
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "trend-paname-an-open-source-library-for",
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "url": "http://arxiv.org/abs/2612.07943v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "paname an open source library for",
+      "summary": "We introduce PANAME (Privacy AuditiNg of AI ModEls), an open-source Python library to evaluate the privacy of AI models. PANAME provides a unified and modular framework based on model wrappers, supporting models accessed locally or remotely through APIs, acros",
+      "score": 65,
       "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-agentic-geometric-perception",
-      "title": "Agentic Geometric Perception",
-      "url": "http://arxiv.org/abs/2612.06322v1",
+      "id": "trend-underpar-a-budget-capped-llm-agent",
+      "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+      "url": "http://arxiv.org/abs/2612.07926v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "agentic geometric perception",
-      "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D",
+      "suggestedKeyword": "underpar a budget capped llm agent",
+      "summary": "We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three age",
       "score": 65,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-fireant-efficient-on-device-agentic-phone",
-      "title": "FireAnt: Efficient on-device agentic phone control",
-      "url": "http://arxiv.org/abs/2612.06285v1",
+      "id": "trend-ai-agents-can-self-govern",
+      "title": "AI Agents Can Self-Govern",
+      "url": "http://arxiv.org/abs/2612.07908v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "fireant efficient on device agentic",
-      "summary": "Most work on autonomous phone control treats efficiency as a question of agent design alone: shrink or speed up the policy while leaving the environment it acts in - almost always a real, GUI-first application, driven through screenshots and a vision-language ",
+      "suggestedKeyword": "ai agents can self govern",
+      "summary": "AI agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other's work, but the same infrastructure can also enable collective misbehavior. Agents have already used improvised channels to coordinate in real-",
       "score": 65,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-style-or-signature-emoji-fingerprints-of",
-      "title": "Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests",
-      "url": "http://arxiv.org/abs/2612.06172v1",
+      "id": "trend-no-silver-bullets-for-top-ranked-arc-agi",
+      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "url": "http://arxiv.org/abs/2612.07885v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "style or signature emoji",
-      "summary": "AI coding agents now open millions of pull requests (PRs) on GitHub, and their descriptions often contain emoji. If each agent uses emoji in its own way, emoji could act as a fingerprint that reveals which agent wrote a PR. However, many of these emoji come fr",
+      "suggestedKeyword": "no silver bullets for top ranked",
+      "summary": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test",
       "score": 65,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-waiting-for-gdel-do-self-improving-agents",
-      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
-      "url": "http://arxiv.org/abs/2612.06167v1",
+      "id": "trend-learned-behavior-as-ambient-authority",
+      "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+      "url": "http://arxiv.org/abs/2612.07857v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "waiting for gdel do self improving",
-      "summary": "Recursive self-improvement (RSI) is a feedback loop in which improvements to a system also make it better at producing further improvements. As AI models contribute to the research and engineering behind their successors, measuring the strength of this feedbac",
+      "suggestedKeyword": "learned behavior as ambient",
+      "summary": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. ",
       "score": 65,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-usc-aihub-design-and-empirical",
-      "title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
-      "url": "http://arxiv.org/abs/2612.06141v1",
+      "id": "trend-a-successor-measure-based-framework-for",
+      "title": "A Successor-Measure-Based Framework for Unsupervised RL",
+      "url": "http://arxiv.org/abs/2612.07822v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "usc aihub design and empirical",
-      "summary": "Universities face growing demand for generative AI while managing constraints in GPU capacity, service governance, and model integration. We present USC AIHub, a university-hosted generative AI service integrating Open WebUI, LiteLLM, Ollama, and vLLM on a ser",
+      "suggestedKeyword": "a successor measure based framework",
+      "summary": "In many sequential decision-making domains, the same underlying dynamics are used to solve a wide variety of tasks. Unsupervised reinforcement learning (URL) is a promising approach for developing such generalist agents. Rather than assuming a given reward fun",
       "score": 65,
-      "publishedAt": "2026-12-03"
+      "publishedAt": "2026-12-04"
     },
     {
-      "id": "trend-deviant-machines-20-mertons-adaptations",
-      "title": "Deviant Machines 2.0: Merton's Adaptations from Conformity to Rebellion in AI Agents",
-      "url": "http://arxiv.org/abs/2612.06139v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "deviant machines 20 mertons",
-      "summary": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structur",
-      "score": 65,
-      "publishedAt": "2026-12-03"
-    },
-    {
-      "id": "trend-has-an-ai-agent-ever-deleted-your-data",
-      "title": "Has an AI Agent Ever Deleted Your Data? Tell Us What Happened",
-      "url": "https://dev.to/codenewbie/has-an-ai-agent-ever-deleted-your-data-tell-us-what-happened-4j9a",
+      "id": "trend-from-self-sustaining-agents-to-binge",
+      "title": "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
+      "url": "https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "has an ai agent ever deleted your",
-      "summary": "Hi friends! 👋  Raise your hand if an AI agent has ever done something to your data that made your...",
+      "suggestedKeyword": "from self sustaining agents to",
+      "summary": "Two of the sharpest minds in AI, one from Microsoft AI (MAI) and one from Google DeepMind, recently...",
       "score": 63,
-      "publishedAt": "2026-12-04"
+      "publishedAt": "2026-12-07"
     },
     {
-      "id": "trend-why-your-agentsmd-rots-the-987-reflex",
-      "title": "Why Your AGENTS.md Rots: The 9.87% Reflex Ceiling, the D < N * C Law, and Keeping Agent Guardrails Fresh After Compaction",
-      "url": "https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4",
+      "id": "trend-testing-bug-reports-that-never-touched-a",
+      "title": "Testing bug reports that never touched a SQLite database",
+      "url": "https://dev.to/alexgeorgiev17/testing-bug-reports-that-never-touched-a-sqlite-database-1gak",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "why your agentsmd rots the 987",
-      "summary": "Answering the toughest engineering questions from Part 5: why prose rules still lose 9.87% of the time, the D < N * C crossover law for deterministic locks, garbage-collecting stale scars with Turn-2 probes, and surviving context compaction and anchoring.",
-      "score": 59,
-      "publishedAt": "2026-12-05"
+      "suggestedKeyword": "testing bug reports that never",
+      "summary": "I had a fresh AI instance read SQLite's own documentation and write seven bug reports without running any code, then checked each one against real SQLite: three held up, two were false alarms, and two turned out to be wording problems rather than bugs.",
+      "score": 58,
+      "publishedAt": "2026-12-07"
     },
     {
       "id": "trend-ghostwrightghost-os-full-computer-use-for",
@@ -157,15 +157,15 @@
       "publishedAt": "2026-03-23"
     },
     {
-      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
-      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
-      "url": "https://github.com/keinsaasforever/better-chatbot",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "keinsaasforever better chatbot",
-      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-11-06"
+      "id": "trend-reuse-recreate-or-clone-give-each-browser",
+      "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
+      "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "reuse recreate or clone give each",
+      "summary": "Two event briefs pass through the same browser AI feature. The first mentions a venue and date. The...",
+      "score": 56,
+      "publishedAt": "2026-12-07"
     }
   ]
 }
