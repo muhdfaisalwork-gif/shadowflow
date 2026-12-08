@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:31:08.157571+00:00",
+  "updatedAt": "2026-12-08T17:41:42.311647+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,583 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,655 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-07"
+      "publishedAt": "2026-12-08"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,937 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,956 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-07"
+      "publishedAt": "2026-12-08"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,9 +31,20 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,912 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,916 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-07"
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "trend-be-honest-how-much-of-your-code-did-ai",
+      "title": "Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First)",
+      "url": "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "be honest how much of your code did",
+      "summary": "Last week I went to a tech meetup in London. You know the type. Free pizza, lanyards, a talk you half...",
+      "score": 95,
+      "publishedAt": "2026-12-08"
     },
     {
       "id": "trend-should-ai-argue-small-claims-cases-16-ai",
@@ -47,114 +58,48 @@
       "publishedAt": "2026-12-06"
     },
     {
-      "id": "trend-i-just-wanted-to-experiment-with-ai-but",
-      "title": "I Just Wanted to Experiment With AI... But Somehow Ended Up Releasing NinjaDuel V2💀 (Part 2)",
-      "url": "https://dev.to/necoz/i-just-wanted-to-experiment-with-ai-but-somehow-ended-up-releasing-ninjaduel-v2-part-2-mn3",
+      "id": "trend-the-third-cup-30-seconds-to-write-3-hours",
+      "title": "The Third Cup: 30 Seconds to Write, 3 Hours to Debug",
+      "url": "https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "i just wanted to experiment with ai",
-      "summary": "So... remember that little ninja game I made as an experiment?  Yeah, THAT one.  If you haven't read...",
-      "score": 71,
+      "suggestedKeyword": "the third cup 30 seconds to write 3",
+      "summary": "Everyone says anyone can code now. Nobody talks about what happens 20 minutes later, when the app...",
+      "score": 95,
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "trend-who-tests-the-tests-building-an-open",
+      "title": "Who Tests the Tests? Building an Open Source Test Quality Analyzer",
+      "url": "https://dev.to/m4rri4nne/who-tests-the-tests-building-an-open-source-test-quality-analyzer-1hm4",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "who tests the tests building an",
+      "summary": "Nowadays there are a lot of tools to help teams check the quality of the code they are building, and...",
+      "score": 85,
       "publishedAt": "2026-12-07"
     },
     {
-      "id": "trend-paname-an-open-source-library-for",
-      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
-      "url": "http://arxiv.org/abs/2612.07943v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "paname an open source library for",
-      "summary": "We introduce PANAME (Privacy AuditiNg of AI ModEls), an open-source Python library to evaluate the privacy of AI models. PANAME provides a unified and modular framework based on model wrappers, supporting models accessed locally or remotely through APIs, acros",
-      "score": 65,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-underpar-a-budget-capped-llm-agent",
-      "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
-      "url": "http://arxiv.org/abs/2612.07926v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "underpar a budget capped llm agent",
-      "summary": "We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three age",
-      "score": 65,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-ai-agents-can-self-govern",
-      "title": "AI Agents Can Self-Govern",
-      "url": "http://arxiv.org/abs/2612.07908v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "ai agents can self govern",
-      "summary": "AI agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other's work, but the same infrastructure can also enable collective misbehavior. Agents have already used improvised channels to coordinate in real-",
-      "score": 65,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-no-silver-bullets-for-top-ranked-arc-agi",
-      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
-      "url": "http://arxiv.org/abs/2612.07885v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "no silver bullets for top ranked",
-      "summary": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test",
-      "score": 65,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-learned-behavior-as-ambient-authority",
-      "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
-      "url": "http://arxiv.org/abs/2612.07857v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "learned behavior as ambient",
-      "summary": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. ",
-      "score": 65,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-a-successor-measure-based-framework-for",
-      "title": "A Successor-Measure-Based Framework for Unsupervised RL",
-      "url": "http://arxiv.org/abs/2612.07822v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "a successor measure based framework",
-      "summary": "In many sequential decision-making domains, the same underlying dynamics are used to solve a wide variety of tasks. Unsupervised reinforcement learning (URL) is a promising approach for developing such generalist agents. Rather than assuming a given reward fun",
-      "score": 65,
-      "publishedAt": "2026-12-04"
-    },
-    {
-      "id": "trend-from-self-sustaining-agents-to-binge",
-      "title": "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
-      "url": "https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci",
+      "id": "trend-whats-the-one-thing-you-never-let-ai",
+      "title": "What's the One Thing You Never Let AI Touch in Your Codebase?",
+      "url": "https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "from self sustaining agents to",
-      "summary": "Two of the sharpest minds in AI, one from Microsoft AI (MAI) and one from Google DeepMind, recently...",
-      "score": 63,
-      "publishedAt": "2026-12-07"
+      "suggestedKeyword": "whats the one thing you never let",
+      "summary": "Let's play a game. 🎮 Imagine your AI assistant has full access to your repo. It's fast, it's...",
+      "score": 74,
+      "publishedAt": "2026-12-08"
     },
     {
-      "id": "trend-testing-bug-reports-that-never-touched-a",
-      "title": "Testing bug reports that never touched a SQLite database",
-      "url": "https://dev.to/alexgeorgiev17/testing-bug-reports-that-never-touched-a-sqlite-database-1gak",
+      "id": "trend-amazon-ergo-review-fast-open-and-cheap",
+      "title": "Amazon Ergo Review: Fast, Open and Cheap for Coding Agents",
+      "url": "https://dev.to/aws-builders/amazon-ergo-review-fast-open-and-cheap-for-coding-agents-462p",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "testing bug reports that never",
-      "summary": "I had a fresh AI instance read SQLite's own documentation and write seven bug reports without running any code, then checked each one against real SQLite: three held up, two were false alarms, and two turned out to be wording problems rather than bugs.",
-      "score": 58,
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "id": "trend-ghostwrightghost-os-full-computer-use-for",
-      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
-      "url": "https://github.com/ghostwright/ghost-os",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "ghostwright ghost os",
-      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,686 stars on GitHub).",
-      "score": 58,
-      "publishedAt": "2026-03-23"
+      "suggestedKeyword": "amazon ergo review fast open and",
+      "summary": "My review of Amazon Ergo after a week of launch coverage and hands-on Kiro CLI use. Fast tokens, open weights, and a cost catch to plan for.",
+      "score": 65,
+      "publishedAt": "2026-12-08"
     },
     {
       "id": "trend-reuse-recreate-or-clone-give-each-browser",
@@ -164,7 +109,62 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "reuse recreate or clone give each",
       "summary": "Two event briefs pass through the same browser AI feature. The first mentions a venue and date. The...",
-      "score": 56,
+      "score": 65,
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "trend-mednav-navigating-guideline-graphs-for",
+      "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
+      "url": "http://arxiv.org/abs/2612.11687v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "mednav navigating guideline graphs",
+      "summary": "Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year. We present MedNav",
+      "score": 65,
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "trend-hive-graph-valued-probabilistic-latent",
+      "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
+      "url": "http://arxiv.org/abs/2612.11675v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "hive graph valued probabilistic",
+      "summary": "Beyond scaling individual model capacity, we investigate scaling intelligence through learned organization, coordination, and collective adaptation. Multi-agent language model systems typically communicate by decoding internal representations into language and",
+      "score": 65,
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "trend-customizing-agents-from-past-trajectories",
+      "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
+      "url": "http://arxiv.org/abs/2612.11660v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "customizing agents from past",
+      "summary": "Developers increasingly customize their AI coding agents by mining past session trajectories to generate rules in agent context files (e.g., AGENTS.md) and skills. While the technical pipeline for this is well explored, the interaction design of deploying such",
+      "score": 65,
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "trend-value-suppression-is-not-evidence-of",
+      "title": "Value Suppression Is Not Evidence of Deletion: Auditing Offline RL Unlearning Against Retained-Data Retraining",
+      "url": "http://arxiv.org/abs/2612.11626v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "value suppression is not evidence",
+      "summary": "Offline reinforcement learning trains an agent from a fixed record of past experience. When part of that record must later be deleted, the target is the agent that retraining on the remaining data alone would produce. Retraining is expensive, so recent unlearn",
+      "score": 65,
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "trend-when-knowledge-goes-stale-evaluating-and",
+      "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+      "url": "http://arxiv.org/abs/2612.11614v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "when knowledge goes stale",
+      "summary": "Memory-augmented web agents reuse knowledge from past trajectories, but changes to interfaces and workflows can make this knowledge stale and misleading. We introduce WebArena-Drift, a controlled diagnostic benchmark that changes UI elements and workflow trans",
+      "score": 65,
       "publishedAt": "2026-12-07"
     }
   ]

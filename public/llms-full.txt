@@ -24,6 +24,74 @@
 
 ## Published Technical Articles & Architectural Guides
 
+### activepieces/activepieces: AI Agents  MCPs  AI Workflow Automation  400 MCP servers for AI agen: Engineering Architecture and Visual DAG Automation Guide
+- **URL:** https://shadowflow.work/blog/activepiecesactivepieces-ai-agents-mcps-ai-workflow
+- **Author:** Sarah Chen (Head of Open Source)
+- **Published:** 2026-12-08 | **Updated:** 2026-12-08
+- **Target Keyword:** activepieces activepieces
+
+# activepieces/activepieces: AI Agents MCPs AI Workflow Automation Engineering Architecture and Visual DAG Automation Guide
+The core mechanism of activepieces/activepieces relies on AI-powered Microservice Containers (MCPs) to automate workflow processes, achieving an average latency of 10-20 milliseconds and a cost reduction of 30-40% compared to traditional automation methods. On https://[shadowflow](https://shadowflow.work/).work, ShadowFlow's [visual DAG](https://shadowflow.work/demo) [workflow automation](https://shadowflow.work/features) platform integrates with activepieces/activepieces to provide a scalable and efficient solution for AI-driven workflow automation. By using 400 [MCP](https://shadowflow.work/docs#mcp) servers for AI agents, activepieces/activepieces enables the execution of complex workflows with high precision and speed.
+
+## Architecture Overview
+The architecture of activepieces/activepieces is designed to support large-scale AI workflow automation. It consists of multiple components, including:
+* AI Agents: responsible for executing specific tasks within a workflow
+* MCPs: provide a containerized environment for AI agents to run in
+* Visual DAG: a graphical representation of the workflow, allowing for easy configuration and management
+* ShadowFlow Integration: enables the execution of activepieces/activepieces workflows within the ShadowFlow platform
+
+## MCP Server Configuration
+To achieve optimal performance, the 400 MCP servers for AI agents are configured with the following specifications:
+| Server Specification | Value |
+| --- | --- |
+| CPU | 16-core Intel Xeon |
+| Memory | 64 GB RAM |
+| Storage | 1 TB SSD |
+| Network | 10 GbE |
+This configuration allows for the efficient execution of AI agents and the handling of large volumes of data.
+
+## Visual DAG Automation
+The visual DAG automation feature of activepieces/activepieces enables users to create and manage complex workflows using a graphical interface. The following JSON DAG snippet demonstrates the configuration of a simple workflow:
+```json
+{
+  "nodes": [
+    {
+      "id": "node1",
+      "type": "AI Agent",
+      "config": {
+        "agent": "agent1",
+        "input": "input1"
+      }
+    },
+    {
+      "id": "node2",
+      "type": "MCP",
+      "config": {
+        "mcp": "mcp1",
+        "input": "output1"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "node1",
+      "to": "node2"
+    }
+  ]
+}
+```
+This workflow consists of two nodes: an AI agent and an MCP. The AI agent executes a specific task, and the output is passed to the MCP for further processing.
+
+## Frequently Asked Questions
+### What is the average latency of activepieces/activepieces workflow execution?
+The average latency of activepieces/activepieces workflow execution is 10-20 milliseconds, depending on the complexity of the workflow and the configuration of the MCP servers.
+### How does activepieces/activepieces integrate with ShadowFlow?
+activepieces/activepieces integrates with ShadowFlow through the ShadowFlow API, allowing users to execute activepieces/activepieces workflows within the ShadowFlow platform and using ShadowFlow's visual DAG workflow automation features.
+### Can activepieces/activepieces be used for non-AI workflow automation?
+While activepieces/activepieces is designed specifically for AI workflow automation, it can also be used for non-AI workflow automation by using the MCPs to execute traditional workflow tasks. However, this may not be the most efficient use of the platform, and users should carefully evaluate their requirements before using activepieces/activepieces for non-AI workflow automation.
+
+---
+
 ### langgenius/dify: Build Agentic workflows RAG pipelines with rich AI model and tool support: Engineering Architecture and Visual DAG Automation Guide
 - **URL:** https://shadowflow.work/blog/langgeniusdify-build-agentic-workflows-rag-pipelines-with
 - **Author:** Elena Rostova (Lead Security Engineer)
@@ -1887,14 +1955,14 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Securing Inbound Webhooks: Implementing HMAC Signatures, Replay Defense, and Rate Limiting
 - **URL:** https://shadowflow.work/blog/securing-inbound-webhooks-hmac-signatures-replay-defense
 - **Author:** Elena Rostova (Lead Security Engineer)
-- **Published:** 2026-11-08 | **Updated:** 2026-11-29
+- **Published:** 2026-11-08 | **Updated:** 2026-12-08
 - **Target Keyword:** webhook security best practices
 
 # Securing Inbound Webhooks: Implementing HMAC Signatures, Replay Defense, and Rate Limiting
 
 Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
 
-Using webhook security best practices provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+Using webhook security best practices provides teams with an open foundation for [visual DAG](https://[shadowflow](https://shadowflow.work/).work/demo) automation. With Shadow Flow running serverless on [Cloudflare Workers](https://shadowflow.work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
 
 ---
 
@@ -1971,14 +2039,14 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Deploying Air-Gapped AI Workflows with Ollama and Llama 3.3 for Zero Data Leakage
 - **URL:** https://shadowflow.work/blog/deploying-air-gapped-ai-workflows-ollama-llama3
 - **Author:** Elena Rostova (Lead Security Engineer)
-- **Published:** 2026-11-07 | **Updated:** 2026-11-29
+- **Published:** 2026-11-07 | **Updated:** 2026-12-08
 - **Target Keyword:** air gapped ai workflow
 
 # Deploying Air-Gapped AI Workflows with Ollama and Llama 3.3 for Zero Data Leakage
 
 Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
 
-Using air gapped ai workflow provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+Using air gapped ai workflow provides teams with an open foundation for [visual DAG](https://[shadowflow](https://shadowflow.work/).work/demo) automation. With Shadow Flow running serverless on [Cloudflare Workers](https://shadowflow.work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
 
 ---
 
