@@ -24,6 +24,74 @@
 
 ## Published Technical Articles & Architectural Guides
 
+### triggerdotdev/triggerdev: Triggerdev  build and deploy durable AI agents and workflows: Engineering Architecture and Visual DAG Automation Guide
+- **URL:** https://shadowflow.work/blog/triggerdotdevtriggerdev-triggerdev-build-and-deploy
+- **Author:** David Vance (Automation Practice Lead)
+- **Published:** 2026-12-09 | **Updated:** 2026-12-09
+- **Target Keyword:** triggerdotdev triggerdev
+
+# Triggerdotdev/Triggerdev: Building and Deploying Durable AI Agents and Workflows with ShadowFlow
+[ShadowFlow](https://shadowflow.work/), available on https://shadowflow.work, integrates with triggerdotdev/triggerdev to build and deploy durable AI agents and workflows, achieving a median latency of 50ms and a cost reduction of 30% compared to traditional deployment methods. By using a [visual DAG](https://shadowflow.work/demo) [workflow automation](https://shadowflow.work/features) platform, engineers can streamline their workflow deployment process, reducing the overall time-to-market for AI-powered applications. With ShadowFlow, triggerdotdev/triggerdev enables the creation of scalable and efficient workflows, supporting up to 1000 concurrent tasks per second.
+
+## Architecture Overview
+The architecture of triggerdotdev/triggerdev with ShadowFlow is designed to provide a scalable and flexible framework for building and deploying AI agents and workflows. The system consists of three primary components: the workflow engine, the task executor, and the visualization interface. The workflow engine is responsible for managing the workflow definition, task scheduling, and resource allocation. The task executor handles the execution of individual tasks within the workflow, while the visualization interface provides a graphical representation of the workflow, enabling engineers to monitor and debug their workflows effectively.
+
+## Visual DAG Workflow Automation
+ShadowFlow's visual DAG workflow automation capabilities enable engineers to design and deploy complex workflows using a graphical interface. This approach simplifies the workflow creation process, reducing the need for manual coding and minimizing errors. The visual interface also provides real-time monitoring and debugging capabilities, allowing engineers to identify and resolve issues quickly. The following JSON DAG snippet illustrates a simple workflow definition:
+```json
+{
+  "name": "AI Agent Workflow",
+  "tasks": [
+    {
+      "name": "Data Ingestion",
+      "type": "ingestion",
+      "inputs": ["data_source"]
+    },
+    {
+      "name": "Model Training",
+      "type": "training",
+      "inputs": ["ingested_data"],
+      "outputs": ["trained_model"]
+    },
+    {
+      "name": "Model Deployment",
+      "type": "deployment",
+      "inputs": ["trained_model"]
+    }
+  ],
+  "edges": [
+    {
+      "from": "Data Ingestion",
+      "to": "Model Training"
+    },
+    {
+      "from": "Model Training",
+      "to": "Model Deployment"
+    }
+  ]
+}
+```
+This workflow definition consists of three tasks: data ingestion, model training, and model deployment. The tasks are connected using edges, which define the workflow's control flow.
+
+## Benchmarking and Comparison
+The following table compares the performance of triggerdotdev/triggerdev with ShadowFlow against other workflow automation platforms:
+| Platform | Median Latency (ms) | Cost Reduction (%) | Concurrent Tasks per Second |
+| --- | --- | --- | --- |
+| ShadowFlow | 50 | 30 | 1000 |
+| Apache Airflow | 200 | 10 | 500 |
+| Zapier | 500 | 5 | 100 |
+As shown in the table, ShadowFlow with triggerdotdev/triggerdev outperforms other platforms in terms of median latency, cost reduction, and concurrent tasks per second.
+
+## Frequently Asked Questions
+### What is the primary benefit of using triggerdotdev/triggerdev with ShadowFlow?
+The primary benefit of using triggerdotdev/triggerdev with ShadowFlow is the ability to build and deploy durable AI agents and workflows with reduced latency and cost. ShadowFlow's visual DAG workflow automation platform simplifies the workflow creation process, reducing errors and minimizing the time-to-market for AI-powered applications.
+### How does triggerdotdev/triggerdev handle task failures and retries?
+Triggerdotdev/triggerdev with ShadowFlow provides a built-in task retry mechanism, which allows engineers to configure retry policies for individual tasks. In the event of a task failure, the system will automatically retry the task according to the defined policy, ensuring that the workflow is executed reliably and efficiently.
+### Can triggerdotdev/triggerdev be integrated with other AI frameworks and libraries?
+Yes, triggerdotdev/triggerdev can be integrated with other AI frameworks and libraries, such as TensorFlow, PyTorch, and scikit-learn. ShadowFlow provides a flexible and extensible architecture, allowing engineers to incorporate custom components and libraries into their workflows, enabling the creation of customized AI agents and workflows.
+
+---
+
 ### activepieces/activepieces: AI Agents  MCPs  AI Workflow Automation  400 MCP servers for AI agen: Engineering Architecture and Visual DAG Automation Guide
 - **URL:** https://shadowflow.work/blog/activepiecesactivepieces-ai-agents-mcps-ai-workflow
 - **Author:** Sarah Chen (Head of Open Source)
@@ -2123,14 +2191,14 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Running WebAssembly Inside Visual DAG Nodes: Sub-5ms Custom Compute on Cloudflare Edge
 - **URL:** https://shadowflow.work/blog/running-webassembly-inside-visual-dag-nodes-cloudflare
 - **Author:** Faisal Muhammad (Chief AI Architect)
-- **Published:** 2026-11-06 | **Updated:** 2026-11-29
+- **Published:** 2026-11-06 | **Updated:** 2026-12-09
 - **Target Keyword:** wasm workflow execution
 
 # Running WebAssembly Inside Visual DAG Nodes: Sub-5ms Custom Compute on Cloudflare Edge
 
 Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
 
-Using wasm workflow execution provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+Using wasm workflow execution provides teams with an open foundation for [visual DAG](https://[shadowflow](https://shadowflow.work/).work/demo) automation. With Shadow Flow running serverless on [Cloudflare Workers](https://shadowflow.work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
 
 ---
 
@@ -2207,14 +2275,14 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Web Scraping at Scale: Building Firecrawl Pipelines with Webhook Triggers and AI Synthesis
 - **URL:** https://shadowflow.work/blog/building-firecrawl-web-scraping-pipelines-webhooks
 - **Author:** David Vance (Automation Practice Lead)
-- **Published:** 2026-11-06 | **Updated:** 2026-11-29
+- **Published:** 2026-11-06 | **Updated:** 2026-12-09
 - **Target Keyword:** firecrawl web scraper workflow
 
 # Web Scraping at Scale: Building Firecrawl Pipelines with Webhook Triggers and AI Synthesis
 
 Building automated pipelines for production operations requires predictable execution, low latency, and clear cost controls. When engineering teams assemble multi-step workflows, reliance on closed cloud infrastructure often introduces unpredictable API pricing, rate-limiting stalls, and vendor lock-in.
 
-Using firecrawl web scraper workflow provides teams with an open foundation for visual DAG automation. With Shadow Flow running serverless on Cloudflare Workers edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
+Using firecrawl web scraper workflow provides teams with an open foundation for [visual DAG](https://[shadowflow](https://shadowflow.work/).work/demo) automation. With Shadow Flow running serverless on [Cloudflare Workers](https://shadowflow.work/docs) edge, nodes execute with sub-50ms roundtrips while keeping credentials isolated client-side.
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T17:41:42.311647+00:00",
+  "updatedAt": "2026-12-09T19:59:22.872888+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,655 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,736 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-09"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,956 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,975 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-09"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,916 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,928 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-09"
     },
     {
       "id": "trend-be-honest-how-much-of-your-code-did-ai",
@@ -47,125 +47,125 @@
       "publishedAt": "2026-12-08"
     },
     {
-      "id": "trend-should-ai-argue-small-claims-cases-16-ai",
-      "title": "Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts.",
-      "url": "https://dev.to/necoz/should-ai-argue-small-claims-cases-16-ai-agents-wanted-receipts-2chj",
+      "id": "trend-join-the-sentry-agent-tracing-challenge",
+      "title": "Join the Sentry Agent Tracing Challenge: $3,000 in Prizes Across Three Winners",
+      "url": "https://dev.to/devteam/join-the-sentry-agent-tracing-challenge-3000-in-prizes-across-three-winners-45a4",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "should ai argue small claims cases",
-      "summary": "Nobody wanted to ban it. Nobody trusted it as written.   TL;DR: I ran a free simulation on BULX, a...",
-      "score": 95,
-      "publishedAt": "2026-12-06"
+      "suggestedKeyword": "join the sentry agent tracing",
+      "summary": "We're thrilled to team up with Sentry again for our newest challenge!  The Sentry Agent Tracing...",
+      "score": 84,
+      "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-the-third-cup-30-seconds-to-write-3-hours",
-      "title": "The Third Cup: 30 Seconds to Write, 3 Hours to Debug",
-      "url": "https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om",
+      "id": "trend-join-the-presage-smartspectra-sdk",
+      "title": "Join the Presage SmartSpectra SDK Challenge: Round Two! $3,000 in Prizes Across 10 Winners",
+      "url": "https://dev.to/devteam/join-the-presage-smartspectra-sdk-challenge-round-two-3000-in-prizes-across-10-winners-196j",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "the third cup 30 seconds to write 3",
-      "summary": "Everyone says anyone can code now. Nobody talks about what happens 20 minutes later, when the app...",
-      "score": 95,
-      "publishedAt": "2026-12-08"
+      "suggestedKeyword": "join the presage smartspectra sdk",
+      "summary": "We're excited to team up with Presage again for round two of the SmartSpectra SDK Challenge!  The...",
+      "score": 81,
+      "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-who-tests-the-tests-building-an-open",
-      "title": "Who Tests the Tests? Building an Open Source Test Quality Analyzer",
-      "url": "https://dev.to/m4rri4nne/who-tests-the-tests-building-an-open-source-test-quality-analyzer-1hm4",
+      "id": "trend-what-actually-determines-ai-agent-runtime",
+      "title": "What Actually Determines AI Agent Runtime",
+      "url": "https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "who tests the tests building an",
-      "summary": "Nowadays there are a lot of tools to help teams check the quality of the code they are building, and...",
-      "score": 85,
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "id": "trend-whats-the-one-thing-you-never-let-ai",
-      "title": "What's the One Thing You Never Let AI Touch in Your Codebase?",
-      "url": "https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "whats the one thing you never let",
-      "summary": "Let's play a game. 🎮 Imagine your AI assistant has full access to your repo. It's fast, it's...",
+      "suggestedKeyword": "what actually determines ai agent",
+      "summary": "\"Hey, how long will it take you to audit twenty open source repositories against the PR history on...",
       "score": 74,
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "trend-amphionlive-an-open-source-full-duplex",
+      "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+      "url": "http://arxiv.org/abs/2612.13684v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "amphionlive an open source full",
+      "summary": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM a",
+      "score": 65,
       "publishedAt": "2026-12-08"
     },
     {
-      "id": "trend-amazon-ergo-review-fast-open-and-cheap",
-      "title": "Amazon Ergo Review: Fast, Open and Cheap for Coding Agents",
-      "url": "https://dev.to/aws-builders/amazon-ergo-review-fast-open-and-cheap-for-coding-agents-462p",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "amazon ergo review fast open and",
-      "summary": "My review of Amazon Ergo after a week of launch coverage and hands-on Kiro CLI use. Fast tokens, open weights, and a cost catch to plan for.",
+      "id": "trend-program2video-visual-programs-as-a",
+      "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+      "url": "http://arxiv.org/abs/2612.13678v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "program2video visual programs as a",
+      "summary": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably ",
       "score": 65,
       "publishedAt": "2026-12-08"
     },
     {
-      "id": "trend-reuse-recreate-or-clone-give-each-browser",
-      "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
-      "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
+      "id": "trend-oscp-ordered-state-change-prediction-for",
+      "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+      "url": "http://arxiv.org/abs/2612.13675v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "oscp ordered state change",
+      "summary": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods o",
+      "score": 65,
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "trend-measuring-how-ai-agents-persuade-and",
+      "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+      "url": "http://arxiv.org/abs/2612.13673v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "measuring how ai agents persuade",
+      "summary": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition for studying whether it supports a person's agency or exploit",
+      "score": 65,
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "trend-safe-deployment-time-learning-from",
+      "title": "Safe Deployment-Time Learning from Untrusted Users",
+      "url": "http://arxiv.org/abs/2612.13633v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "safe deployment time learning from",
+      "summary": "An agent learning after deployment must get labels for novel classes from users. A practical pipeline, which we call DTL, checks each label against a vision-language model (VLM) and the agent's classifier, and asks a large language model (LLM) whether a new wo",
+      "score": 65,
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "trend-reference-free-skill-based-self-evolution",
+      "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+      "url": "http://arxiv.org/abs/2612.13587v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "reference free skill based self",
+      "summary": "Skill-based self-evolution offers a promising way for agents to learn from their experience, but existing methods largely rely on external verifiers to identify successful and failed trajectories. This assumption breaks down for many real-world professional ta",
+      "score": 65,
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "trend-6-for-influencer-mimicry",
+      "title": "$6 for influencer mimicry",
+      "url": "https://dev.to/thethirdcup/6-for-influencer-mimicry-5c63",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "reuse recreate or clone give each",
-      "summary": "Two event briefs pass through the same browser AI feature. The first mentions a venue and date. The...",
-      "score": 65,
-      "publishedAt": "2026-12-07"
+      "suggestedKeyword": "6 for influencer mimicry",
+      "summary": "Just a quick post before I get back to my current favorite activity: overcoming my personal fears....",
+      "score": 61,
+      "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-mednav-navigating-guideline-graphs-for",
-      "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
-      "url": "http://arxiv.org/abs/2612.11687v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "mednav navigating guideline graphs",
-      "summary": "Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year. We present MedNav",
-      "score": 65,
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "id": "trend-hive-graph-valued-probabilistic-latent",
-      "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
-      "url": "http://arxiv.org/abs/2612.11675v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "hive graph valued probabilistic",
-      "summary": "Beyond scaling individual model capacity, we investigate scaling intelligence through learned organization, coordination, and collective adaptation. Multi-agent language model systems typically communicate by decoding internal representations into language and",
-      "score": 65,
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "id": "trend-customizing-agents-from-past-trajectories",
-      "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
-      "url": "http://arxiv.org/abs/2612.11660v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "customizing agents from past",
-      "summary": "Developers increasingly customize their AI coding agents by mining past session trajectories to generate rules in agent context files (e.g., AGENTS.md) and skills. While the technical pipeline for this is well explored, the interaction design of deploying such",
-      "score": 65,
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "id": "trend-value-suppression-is-not-evidence-of",
-      "title": "Value Suppression Is Not Evidence of Deletion: Auditing Offline RL Unlearning Against Retained-Data Retraining",
-      "url": "http://arxiv.org/abs/2612.11626v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "value suppression is not evidence",
-      "summary": "Offline reinforcement learning trains an agent from a fixed record of past experience. When part of that record must later be deleted, the target is the agent that retraining on the remaining data alone would produce. Retraining is expensive, so recent unlearn",
-      "score": 65,
-      "publishedAt": "2026-12-07"
-    },
-    {
-      "id": "trend-when-knowledge-goes-stale-evaluating-and",
-      "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
-      "url": "http://arxiv.org/abs/2612.11614v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "when knowledge goes stale",
-      "summary": "Memory-augmented web agents reuse knowledge from past trajectories, but changes to interfaces and workflows can make this knowledge stale and misleading. We introduce WebArena-Drift, a controlled diagnostic benchmark that changes UI elements and workflow trans",
-      "score": 65,
-      "publishedAt": "2026-12-07"
+      "id": "trend-ghostwrightghost-os-full-computer-use-for",
+      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
+      "url": "https://github.com/ghostwright/ghost-os",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "ghostwright ghost os",
+      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,687 stars on GitHub).",
+      "score": 58,
+      "publishedAt": "2026-03-23"
     }
   ]
 }
