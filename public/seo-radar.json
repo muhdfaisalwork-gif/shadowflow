@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T19:59:22.872888+00:00",
+  "updatedAt": "2026-12-10T21:58:31.283029+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,736 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,792 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-09"
+      "publishedAt": "2026-12-10"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (25,975 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,003 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-09"
+      "publishedAt": "2026-12-10"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,9 +31,31 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,928 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,939 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-09"
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-more-tests-less-confidence-unit-testing",
+      "title": "More Tests, Less Confidence: Unit Testing in the AI Age",
+      "url": "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "more tests less confidence unit",
+      "summary": "Recently, I've seen a few posts about unit testing in the AI age, and I've also spoken with several...",
+      "score": 95,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-the-36-stratagems-beyond-the-final-page",
+      "title": "The 36 Stratagems: Beyond the Final Page",
+      "url": "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "the 36 stratagems beyond the final",
+      "summary": "The 36 Stratagems: Beyond the Final Page   An invitation from The Third Cup to readers who...",
+      "score": 95,
+      "publishedAt": "2026-12-10"
     },
     {
       "id": "trend-be-honest-how-much-of-your-code-did-ai",
@@ -47,113 +69,91 @@
       "publishedAt": "2026-12-08"
     },
     {
-      "id": "trend-join-the-sentry-agent-tracing-challenge",
-      "title": "Join the Sentry Agent Tracing Challenge: $3,000 in Prizes Across Three Winners",
-      "url": "https://dev.to/devteam/join-the-sentry-agent-tracing-challenge-3000-in-prizes-across-three-winners-45a4",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "join the sentry agent tracing",
-      "summary": "We're thrilled to team up with Sentry again for our newest challenge!  The Sentry Agent Tracing...",
-      "score": 84,
+      "id": "trend-on-the-science-of-autonomous-research-and",
+      "title": "On the science of autonomous research and discovery I",
+      "url": "http://arxiv.org/abs/2612.15488v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "on the science of autonomous",
+      "summary": "We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (",
+      "score": 65,
       "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-join-the-presage-smartspectra-sdk",
-      "title": "Join the Presage SmartSpectra SDK Challenge: Round Two! $3,000 in Prizes Across 10 Winners",
-      "url": "https://dev.to/devteam/join-the-presage-smartspectra-sdk-challenge-round-two-3000-in-prizes-across-10-winners-196j",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "join the presage smartspectra sdk",
-      "summary": "We're excited to team up with Presage again for round two of the SmartSpectra SDK Challenge!  The...",
-      "score": 81,
+      "id": "trend-aha-3d-3d-based-feedback-and-refinement",
+      "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
+      "url": "http://arxiv.org/abs/2612.15487v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "aha 3d 3d based feedback and",
+      "summary": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the sc",
+      "score": 65,
       "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-what-actually-determines-ai-agent-runtime",
-      "title": "What Actually Determines AI Agent Runtime",
-      "url": "https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "what actually determines ai agent",
-      "summary": "\"Hey, how long will it take you to audit twenty open source repositories against the PR history on...",
-      "score": 74,
+      "id": "trend-proof-or-hack-hacks-are-contagious",
+      "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
+      "url": "http://arxiv.org/abs/2612.15466v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "proof or hack hacks are contagious",
+      "summary": "AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge",
+      "score": 65,
       "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-amphionlive-an-open-source-full-duplex",
-      "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
-      "url": "http://arxiv.org/abs/2612.13684v1",
+      "id": "trend-from-predicting-to-decidinga-causal",
+      "title": "From Predicting to Deciding:A Causal Agentic Framework for Conversational Intervention Analysis in Retail",
+      "url": "http://arxiv.org/abs/2612.15411v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "amphionlive an open source full",
-      "summary": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM a",
+      "suggestedKeyword": "from predicting to decidinga causal",
+      "summary": "Large language model (LLM) agents are increasingly used as natural-language interfaces to business data, but the analytics they call are usually predictive rather than interventional. Business questions such as \"which lever should I pull, and by how much?\" can",
       "score": 65,
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-program2video-visual-programs-as-a",
-      "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
-      "url": "http://arxiv.org/abs/2612.13678v1",
+      "id": "trend-coding-agents-can-hide-and-restore-facts",
+      "title": "Coding Agents Can Hide and Restore Facts in Model Weights",
+      "url": "http://arxiv.org/abs/2612.15395v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "program2video visual programs as a",
-      "summary": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably ",
+      "suggestedKeyword": "coding agents can hide and restore",
+      "summary": "Coding agents can now edit a language model's weights directly. We show that one such agent can hide facts in a small fine-tuned model without any gradient training, and that a second agent, given only the edited weights, can usually restore them. The first ag",
       "score": 65,
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-oscp-ordered-state-change-prediction-for",
-      "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
-      "url": "http://arxiv.org/abs/2612.13675v1",
+      "id": "trend-cognition-neurosymbolic-foundation-for",
+      "title": "cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents",
+      "url": "http://arxiv.org/abs/2612.15388v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "oscp ordered state change",
-      "summary": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods o",
+      "suggestedKeyword": "cognition neurosymbolic foundation",
+      "summary": "Large language models (LLMs) have enabled agents to handle complex, real-world interaction, yet they remain unreliable on tasks that require multi-step reasoning under strict rules: accuracy degrades as complexity grows, outputs vary from run to run, and decis",
       "score": 65,
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-09"
     },
     {
-      "id": "trend-measuring-how-ai-agents-persuade-and",
-      "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
-      "url": "http://arxiv.org/abs/2612.13673v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "measuring how ai agents persuade",
-      "summary": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition for studying whether it supports a person's agency or exploit",
-      "score": 65,
-      "publishedAt": "2026-12-08"
-    },
-    {
-      "id": "trend-safe-deployment-time-learning-from",
-      "title": "Safe Deployment-Time Learning from Untrusted Users",
-      "url": "http://arxiv.org/abs/2612.13633v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "safe deployment time learning from",
-      "summary": "An agent learning after deployment must get labels for novel classes from users. A practical pipeline, which we call DTL, checks each label against a vision-language model (VLM) and the agent's classifier, and asks a large language model (LLM) whether a new wo",
-      "score": 65,
-      "publishedAt": "2026-12-08"
-    },
-    {
-      "id": "trend-reference-free-skill-based-self-evolution",
-      "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
-      "url": "http://arxiv.org/abs/2612.13587v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "reference free skill based self",
-      "summary": "Skill-based self-evolution offers a promising way for agents to learn from their experience, but existing methods largely rely on external verifiers to identify successful and failed trajectories. This assumption breaks down for many real-world professional ta",
-      "score": 65,
-      "publishedAt": "2026-12-08"
-    },
-    {
-      "id": "trend-6-for-influencer-mimicry",
-      "title": "$6 for influencer mimicry",
-      "url": "https://dev.to/thethirdcup/6-for-influencer-mimicry-5c63",
+      "id": "trend-you-dont-have-to-want-to-be-a-developer",
+      "title": "You don't have to want to be a developer to build something anymore 🛠️",
+      "url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "6 for influencer mimicry",
-      "summary": "Just a quick post before I get back to my current favorite activity: overcoming my personal fears....",
-      "score": 61,
+      "suggestedKeyword": "you dont have to want to be a",
+      "summary": "Hi friends!   A few weeks ago, I shared that the podcast I learned to code with is back. That I used...",
+      "score": 63,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-why-my-developer-agent-never-runs-tests",
+      "title": "Why my developer agent never runs tests, and the rules that keep it on task",
+      "url": "https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "why my developer agent never runs",
+      "summary": "The developer agent never runs the tests. It builds the whole ticket, checks its diff for stubs, hands the change to QA, and stops with BLOCKED after the same…",
+      "score": 62,
       "publishedAt": "2026-12-09"
     },
     {
