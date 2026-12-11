@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:58:31.283029+00:00",
+  "updatedAt": "2026-12-11T22:54:27.503314+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,792 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,862 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-11"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,003 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,029 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-11"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,9 +31,20 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,939 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,946 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-droidrunmobilerun-open-source-mobile",
+      "title": "droidrun/mobilerun: Open-source mobile automation framework for Android and iOS. Use Python, th",
+      "url": "https://github.com/droidrun/mobilerun",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "droidrun mobilerun",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate cloud phone fleets at scale. Automate app workflows, test apps, run benchmarks, and build LLM-powered mobile-use AI agen",
+      "score": 100,
+      "publishedAt": "2026-12-11"
     },
     {
       "id": "trend-more-tests-less-confidence-unit-testing",
@@ -43,17 +54,6 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "more tests less confidence unit",
       "summary": "Recently, I've seen a few posts about unit testing in the AI age, and I've also spoken with several...",
-      "score": 95,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-the-36-stratagems-beyond-the-final-page",
-      "title": "The 36 Stratagems: Beyond the Final Page",
-      "url": "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "the 36 stratagems beyond the final",
-      "summary": "The 36 Stratagems: Beyond the Final Page   An invitation from The Third Cup to readers who...",
       "score": 95,
       "publishedAt": "2026-12-10"
     },
@@ -69,72 +69,6 @@
       "publishedAt": "2026-12-08"
     },
     {
-      "id": "trend-on-the-science-of-autonomous-research-and",
-      "title": "On the science of autonomous research and discovery I",
-      "url": "http://arxiv.org/abs/2612.15488v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "on the science of autonomous",
-      "summary": "We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (",
-      "score": 65,
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "trend-aha-3d-3d-based-feedback-and-refinement",
-      "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
-      "url": "http://arxiv.org/abs/2612.15487v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "aha 3d 3d based feedback and",
-      "summary": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the sc",
-      "score": 65,
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "trend-proof-or-hack-hacks-are-contagious",
-      "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
-      "url": "http://arxiv.org/abs/2612.15466v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "proof or hack hacks are contagious",
-      "summary": "AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge",
-      "score": 65,
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "trend-from-predicting-to-decidinga-causal",
-      "title": "From Predicting to Deciding:A Causal Agentic Framework for Conversational Intervention Analysis in Retail",
-      "url": "http://arxiv.org/abs/2612.15411v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "from predicting to decidinga causal",
-      "summary": "Large language model (LLM) agents are increasingly used as natural-language interfaces to business data, but the analytics they call are usually predictive rather than interventional. Business questions such as \"which lever should I pull, and by how much?\" can",
-      "score": 65,
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "trend-coding-agents-can-hide-and-restore-facts",
-      "title": "Coding Agents Can Hide and Restore Facts in Model Weights",
-      "url": "http://arxiv.org/abs/2612.15395v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "coding agents can hide and restore",
-      "summary": "Coding agents can now edit a language model's weights directly. We show that one such agent can hide facts in a small fine-tuned model without any gradient training, and that a second agent, given only the edited weights, can usually restore them. The first ag",
-      "score": 65,
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "trend-cognition-neurosymbolic-foundation-for",
-      "title": "cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents",
-      "url": "http://arxiv.org/abs/2612.15388v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "cognition neurosymbolic foundation",
-      "summary": "Large language models (LLMs) have enabled agents to handle complex, real-world interaction, yet they remain unreliable on tasks that require multi-step reasoning under strict rules: accuracy degrades as complexity grows, outputs vary from run to run, and decis",
-      "score": 65,
-      "publishedAt": "2026-12-09"
-    },
-    {
       "id": "trend-you-dont-have-to-want-to-be-a-developer",
       "title": "You don't have to want to be a developer to build something anymore 🛠️",
       "url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
@@ -142,30 +76,96 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "you dont have to want to be a",
       "summary": "Hi friends!   A few weeks ago, I shared that the podcast I learned to code with is back. That I used...",
-      "score": 63,
+      "score": 86,
       "publishedAt": "2026-12-10"
     },
     {
-      "id": "trend-why-my-developer-agent-never-runs-tests",
-      "title": "Why my developer agent never runs tests, and the rules that keep it on task",
-      "url": "https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg",
+      "id": "trend-losing-a-hackathon-is-cheap-study-the",
+      "title": "Losing a Hackathon Is Cheap: Study the Winners",
+      "url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "why my developer agent never runs",
-      "summary": "The developer agent never runs the tests. It builds the whole ticket, checks its diff for stubs, hands the change to QA, and stops with BLOCKED after the same…",
-      "score": 62,
-      "publishedAt": "2026-12-09"
+      "suggestedKeyword": "losing a hackathon is cheap study",
+      "summary": "On December 10, the winners of the Presage SmartSpectra SDK Challenge were announced, and let's just...",
+      "score": 82,
+      "publishedAt": "2026-12-11"
     },
     {
-      "id": "trend-ghostwrightghost-os-full-computer-use-for",
-      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
-      "url": "https://github.com/ghostwright/ghost-os",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "ghostwright ghost os",
-      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,687 stars on GitHub).",
-      "score": 58,
-      "publishedAt": "2026-03-23"
+      "id": "trend-mi-mmsearch-multi-image-vision-centric",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "url": "http://arxiv.org/abs/2612.17347v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "mi mmsearch multi image vision",
+      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a si",
+      "score": 65,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-agentic-video-motion-editing-with-point",
+      "title": "Agentic Video Motion Editing with Point Tracks",
+      "url": "http://arxiv.org/abs/2612.17336v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "agentic video motion editing with",
+      "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet ",
+      "score": 65,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-mini-frontier-lab-can-agents-automate-ai",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "url": "http://arxiv.org/abs/2612.17333v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "mini frontier lab can agents",
+      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and",
+      "score": 65,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-physhow-grounding-procedural-knowledge",
+      "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+      "url": "http://arxiv.org/abs/2612.17324v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "physhow grounding procedural",
+      "summary": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the runni",
+      "score": 65,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-intervened-partial-replay-for-multi-turn",
+      "title": "Intervened partial replay for multi-turn agent trajectory repair",
+      "url": "http://arxiv.org/abs/2612.17271v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "intervened partial replay for multi",
+      "summary": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi",
+      "score": 65,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-fm-pochi-32b-beyond-open-weights-with-a",
+      "title": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
+      "url": "http://arxiv.org/abs/2612.17241v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "fm pochi 32b beyond open weights",
+      "summary": "We present FM-Pochi-32B, a fully open 32B-parameter model built on Olmo-3.1-32B-Think and, to our knowledge, the first fully open language model (releasing not only weights but also training data, code, and intermediate checkpoints) to achieve the equivalent o",
+      "score": 65,
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-your-browser-agent-needs-the-password",
+      "title": "Your browser agent needs the password. Your LLM doesn’t.",
+      "url": "https://dev.to/copyleftdev/your-browser-agent-needs-the-password-your-llm-doesnt-1be3",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "your browser agent needs the",
+      "summary": "How a Rust worker can fill a password from a vault, check the live form before release, and test exactly what the model saw.",
+      "score": 60,
+      "publishedAt": "2026-12-10"
     }
   ]
 }
