@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T22:54:27.503314+00:00",
+  "updatedAt": "2026-12-12T21:36:18.816045+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,862 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,915 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-11"
+      "publishedAt": "2026-12-12"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,029 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,045 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-11"
+      "publishedAt": "2026-12-12"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,946 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,948 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-11"
+      "publishedAt": "2026-12-12"
     },
     {
       "id": "trend-droidrunmobilerun-open-source-mobile",
@@ -44,7 +44,7 @@
       "suggestedKeyword": "droidrun mobilerun",
       "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate cloud phone fleets at scale. Automate app workflows, test apps, run benchmarks, and build LLM-powered mobile-use AI agen",
       "score": 100,
-      "publishedAt": "2026-12-11"
+      "publishedAt": "2026-12-12"
     },
     {
       "id": "trend-more-tests-less-confidence-unit-testing",
@@ -56,39 +56,6 @@
       "summary": "Recently, I've seen a few posts about unit testing in the AI age, and I've also spoken with several...",
       "score": 95,
       "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-be-honest-how-much-of-your-code-did-ai",
-      "title": "Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First)",
-      "url": "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "be honest how much of your code did",
-      "summary": "Last week I went to a tech meetup in London. You know the type. Free pizza, lanyards, a talk you half...",
-      "score": 95,
-      "publishedAt": "2026-12-08"
-    },
-    {
-      "id": "trend-you-dont-have-to-want-to-be-a-developer",
-      "title": "You don't have to want to be a developer to build something anymore 🛠️",
-      "url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "you dont have to want to be a",
-      "summary": "Hi friends!   A few weeks ago, I shared that the podcast I learned to code with is back. That I used...",
-      "score": 86,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-losing-a-hackathon-is-cheap-study-the",
-      "title": "Losing a Hackathon Is Cheap: Study the Winners",
-      "url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "losing a hackathon is cheap study",
-      "summary": "On December 10, the winners of the Presage SmartSpectra SDK Challenge were announced, and let's just...",
-      "score": 82,
-      "publishedAt": "2026-12-11"
     },
     {
       "id": "trend-mi-mmsearch-multi-image-vision-centric",
@@ -157,15 +124,48 @@
       "publishedAt": "2026-12-10"
     },
     {
-      "id": "trend-your-browser-agent-needs-the-password",
-      "title": "Your browser agent needs the password. Your LLM doesn’t.",
-      "url": "https://dev.to/copyleftdev/your-browser-agent-needs-the-password-your-llm-doesnt-1be3",
+      "id": "trend-ghostwrightghost-os-full-computer-use-for",
+      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
+      "url": "https://github.com/ghostwright/ghost-os",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "ghostwright ghost os",
+      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,690 stars on GitHub).",
+      "score": 58,
+      "publishedAt": "2026-03-23"
+    },
+    {
+      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
+      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
+      "url": "https://github.com/keinsaasforever/better-chatbot",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "keinsaasforever better chatbot",
+      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
+      "score": 55,
+      "publishedAt": "2026-11-06"
+    },
+    {
+      "id": "trend-bytechefhqbytechef-open-source-ai-agents",
+      "title": "bytechefhq/bytechef: Open-source AI agents and workflow automation. Self-host or embed in your S",
+      "url": "https://github.com/bytechefhq/bytechef",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "bytechefhq bytechef",
+      "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,069 stars on GitHub).",
+      "score": 55,
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "trend-apples-free-on-device-model-as-a-strands",
+      "title": "Apple's free on-device model as a Strands agent backend: CLI, Python and Rust",
+      "url": "https://dev.to/aws-heroes/apples-free-on-device-model-as-a-strands-agent-backend-cli-python-and-rust-19i3",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "your browser agent needs the",
-      "summary": "How a Rust worker can fill a password from a vault, check the live form before release, and test exactly what the model saw.",
-      "score": 60,
-      "publishedAt": "2026-12-10"
+      "suggestedKeyword": "apples free on device model as a",
+      "summary": "macOS 27 ships fm serve, a local server for Apple's on-device model. It speaks the Chat Completions...",
+      "score": 53,
+      "publishedAt": "2026-12-11"
     }
   ]
 }
