@@ -27,7 +27,9 @@ jobs:
           scope: '@muhdfaisalwork-gif'
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: |
+          npm install --legacy-peer-deps
+          npm --prefix worker ci
 
       - name: Typecheck
         run: npm run typecheck
