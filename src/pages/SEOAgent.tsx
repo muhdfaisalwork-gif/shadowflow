@@ -51,7 +51,7 @@ import { curatedKeywords, searchKeywords, getRelatedQuestions, KeywordData } fro
 import { backlinkOpportunities, fetchLiveBacklinkOpportunities, generateOutreachPitch, BacklinkOpportunity } from "@/lib/seo/backlinkEngine";
 import { aiTechNewsFeed, fetchLiveAiNews, NewsItem } from "@/lib/seo/aiNewsEngine";
 import { saveCustomBlogPost, defaultBlogPosts, injectInternalBacklinks, updateExistingBlogPost } from "@/lib/seo/blogEngine";
-import { d1Api } from "@/lib/api";
+import { d1Api, getAuthToken } from "@/lib/api";
 
 export default function SEOAgent() {
   const navigate = useNavigate();
@@ -178,26 +178,29 @@ export default function SEOAgent() {
     let artDesc = `A technical guide to ${topic}, covering pipeline design, node interfaces, benchmarks, and self-hosted deployment on Shadow Flow.`;
     let markdownBody = "";
 
-    // Attempt live Workers AI generation first
-    try {
-      setGenerationStep("Running Cloudflare Workers AI edge model...");
-      const aiResult = await d1Api.generateAiBlog({
-        topic,
-        keyword: kw,
-        audience: targetAudience,
-      });
+    // Attempt live Workers AI generation first when signed in
+    if (getAuthToken()) {
+      try {
+        setGenerationStep("Running Cloudflare Workers AI edge model...");
+        const aiResult = await d1Api.generateAiBlog({
+          topic,
+          keyword: kw,
+          audience: targetAudience,
+        });
 
-      if (aiResult?.article?.content) {
-        artTitle = aiResult.article.title || artTitle;
-        artDesc = aiResult.article.excerpt || artDesc;
-        markdownBody = aiResult.article.content;
-        if (aiResult.article.slug) {
-          generatedSlug = aiResult.article.slug;
+        const generatedArticle = aiResult?.article ?? (aiResult?.content ? aiResult : null);
+        if (generatedArticle?.content) {
+          artTitle = generatedArticle.title || artTitle;
+          artDesc = generatedArticle.excerpt || artDesc;
+          markdownBody = generatedArticle.content;
+          if (generatedArticle.slug) {
+            generatedSlug = generatedArticle.slug;
+          }
+          markdownBody = injectInternalBacklinks(markdownBody, generatedSlug);
         }
-        markdownBody = injectInternalBacklinks(markdownBody, generatedSlug);
+      } catch (err) {
+        console.warn("Workers AI live generation unavailable, using deterministic template:", err);
       }
-    } catch (err) {
-      console.warn("Workers AI live generation unavailable, using deterministic template:", err);
     }
 
     if (!markdownBody) {

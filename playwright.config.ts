@@ -1,8 +1,16 @@
+import fs from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 
 const noProxy = [process.env.NO_PROXY, '127.0.0.1', 'localhost'].filter(Boolean).join(',');
 process.env.NO_PROXY = noProxy;
 process.env.no_proxy = noProxy;
+
+const systemChromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const browserChannel =
+  process.env.PLAYWRIGHT_CHANNEL || (!process.env.CI && fs.existsSync(systemChromePath) ? 'chrome' : undefined);
+const hasLocalFfmpeg = fs.existsSync(
+  `${process.env.LOCALAPPDATA || ''}\\ms-playwright\\ffmpeg-1013\\ffmpeg-win64.exe`
+);
 
 export default defineConfig({
   testDir: './e2e/specs',
@@ -20,9 +28,10 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'http://localhost:8080',
+    ...(browserChannel ? { channel: browserChannel } : {}),
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: process.env.CI || hasLocalFfmpeg ? 'retain-on-failure' : 'off',
   },
   projects: [
     {
@@ -38,7 +47,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npx wrangler dev --local --port 8787',
+      command: 'node ./node_modules/wrangler/bin/wrangler.js dev --local --port 8787',
       cwd: './worker',
       url: 'http://127.0.0.1:8787/api/health',
       reuseExistingServer: !process.env.CI,

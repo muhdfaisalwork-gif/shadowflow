@@ -151,19 +151,28 @@ export default function BlogPost() {
       }
 
       if (match[2] && match[3]) {
-        const href = match[3];
-        const isExternal = href.startsWith("http") && !/^https?:\/\/shadowflow\.work(\/|$)/i.test(href);
-        parts.push(
-          <a
-            key={`link-${match.index}`}
-            href={href}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noopener noreferrer" : undefined}
-            className="text-primary font-medium underline underline-offset-4 hover:text-primary/80 transition-colors"
-          >
-            {match[2]}
-          </a>
-        );
+        const rawHref = match[3].trim();
+        const isSafeHref =
+          rawHref.startsWith("/") ||
+          rawHref.startsWith("#") ||
+          /^https?:\/\//i.test(rawHref) ||
+          /^mailto:/i.test(rawHref);
+        if (!isSafeHref) {
+          parts.push(match[2]);
+        } else {
+          const isExternal = rawHref.startsWith("http") && !/^https?:\/\/shadowflow\.work(\/|$)/i.test(rawHref);
+          parts.push(
+            <a
+              key={`link-${match.index}`}
+              href={rawHref}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className="text-primary font-medium underline underline-offset-4 hover:text-primary/80 transition-colors"
+            >
+              {match[2]}
+            </a>
+          );
+        }
       } else if (match[4]) {
         parts.push(
           <strong key={`bold-${match.index}`} className="font-semibold text-foreground">

@@ -464,11 +464,19 @@ export const d1Api = {
 
   async generateAiBlog(payload: { topic: string; keyword?: string; audience?: string }): Promise<{
     success: boolean;
-    article: { title: string; excerpt: string; content: string; slug: string };
+    title?: string;
+    excerpt?: string;
+    content?: string;
+    slug?: string;
+    article?: { title: string; excerpt: string; content: string; slug: string };
   }> {
     return apiFetch<{
       success: boolean;
-      article: { title: string; excerpt: string; content: string; slug: string };
+      title?: string;
+      excerpt?: string;
+      content?: string;
+      slug?: string;
+      article?: { title: string; excerpt: string; content: string; slug: string };
     }>('/api/seo/generate', {
       method: 'POST',
       body: JSON.stringify(payload),

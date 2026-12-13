@@ -2450,6 +2450,11 @@ describe("Worker Backend Security & Contract Suite", () => {
       "http://10.0.0.1:9000",
       "http://192.168.1.1/router",
       "http://172.16.0.5:8080",
+      "http://[::ffff:127.0.0.1]/admin",
+      "http://[::ffff:169.254.169.254]/latest/meta-data",
+      "http://[::ffff:10.0.0.1]/internal",
+      "http://[::ffff:192.168.1.1]/router",
+      "http://[64:ff9b::7f00:1]/nat64",
       "ftp://malicious.org/file",
     ];
 
@@ -3417,6 +3422,50 @@ describe("Worker Backend Security & Contract Suite", () => {
       botEnv
     );
     expect(botBlogPost.status).toBe(200);
+
+    // 9. POST /api/blogs rejects invalid slugs with 400
+    const badSlugPost = await worker.fetch(
+      new Request("https://shadowflow.work/api/blogs", {
+        method: "POST",
+        headers: { "x-internal-secret": botEnv.SEO_BOT_SECRET!, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug: "../bad/slug",
+          title: "Bad Slug",
+          content: "Body",
+        }),
+      }),
+      botEnv
+    );
+    expect(badSlugPost.status).toBe(400);
+
+    // 10. POST /api/seo/generate returns both top-level fields and article wrapper
+    const seoAiEnv: Env = {
+      ...botEnv,
+      AI: {
+        run: async () => ({
+          response:
+            "# Autonomous DAG Testing\n\nShadowFlow executes deterministic DAG workflows at the edge in under 40ms with zero per-step task fees.\n\n## Architecture Overview\n\nEach node writes immutable state to D1.\n\n## Frequently Asked Questions\n\n### How fast is DAG execution?\nUnder 40ms on Cloudflare Workers edge.\n\n### Is it open source?\nYes, Apache 2.0.\n\n### How does D1 persistence work?\nEvery step trace is saved via prepared SQLite statements.",
+        }),
+      },
+    };
+    const seoGenRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/seo/generate", {
+        method: "POST",
+        headers: { "x-internal-secret": botEnv.SEO_BOT_SECRET!, "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: "Autonomous DAG Testing", keyword: "autonomous dag testing" }),
+      }),
+      seoAiEnv
+    );
+    expect(seoGenRes.status).toBe(200);
+    const seoGenBody = (await seoGenRes.json()) as {
+      success: boolean;
+      content?: string;
+      article?: { title: string; slug: string; excerpt: string; content: string };
+    };
+    expect(seoGenBody.success).toBe(true);
+    expect(seoGenBody.content).toContain("Autonomous DAG Testing");
+    expect(seoGenBody.article?.content).toBe(seoGenBody.content);
+    expect(seoGenBody.article?.slug).toBe("autonomous-dag-testing");
   });
 
   it("tracks cookie-free visits without storing raw IPs, filters bots, and logs asset downloads", async () => {
@@ -3925,7 +3974,7 @@ describe("Worker Backend Security & Contract Suite", () => {
     // 2. Mock Kelviq API calls for checkout, portal (400 vs 200), and entitlements (fail-closed)
     let capturedCheckoutBody: Record<string, unknown> | null = null;
     let portalMode: "missing_customer" | "ok" = "missing_customer";
-    let entitlementMode: "error" | "ok" = "error";
+    const entitlementMode: "error" | "ok" = "error";
     const origFetch = globalThis.fetch;
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const urlStr = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;

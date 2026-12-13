@@ -19,11 +19,15 @@ BLOGS_JSON_PATH = BASE_DIR / "public" / "blogs.json"
 WORKER_DIR = BASE_DIR / "worker"
 
 
-def _resolve_npx() -> List[str]:
-    npx_bin = shutil.which("npx") or shutil.which("npx.cmd")
+def _resolve_wrangler_cmd() -> List[str]:
+    node_bin = shutil.which("node")
+    local_wrangler = WORKER_DIR / "node_modules" / "wrangler" / "bin" / "wrangler.js"
+    if node_bin and local_wrangler.exists():
+        return [node_bin, str(local_wrangler)]
+    npx_bin = shutil.which("npx.cmd") or shutil.which("npx")
     if npx_bin:
-        return [npx_bin]
-    return ["npx"]
+        return [npx_bin, "wrangler"]
+    return ["npx", "wrangler"]
 
 
 def sql_escape(s):
@@ -61,7 +65,7 @@ def _execute_wrangler_sql(sql: str, remote: bool = True, tag: str = "sync") -> b
         with open(temp_sql_file, "w", encoding="utf-8") as f:
             f.write(sql)
 
-        cmd = _resolve_npx() + ["wrangler", "d1", "execute", "shadowflow-db"]
+        cmd = _resolve_wrangler_cmd() + ["d1", "execute", "shadowflow-db"]
         if remote:
             cmd.append("--remote")
         cmd.append(f"--file={temp_sql_file.name}")
@@ -100,7 +104,7 @@ def delete_stale_slugs(slugs: List[str], remote: bool = True) -> bool:
 
 
 def verify_d1_count(remote: bool = True) -> Optional[int]:
-    cmd = _resolve_npx() + ["wrangler", "d1", "execute", "shadowflow-db"]
+    cmd = _resolve_wrangler_cmd() + ["d1", "execute", "shadowflow-db"]
     if remote:
         cmd.append("--remote")
     cmd.extend(["--command", "SELECT COUNT(*) as total FROM blogs;", "--json"])

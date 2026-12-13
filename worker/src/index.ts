@@ -378,6 +378,21 @@ function evaluateCondition(
   return Boolean(actual);
 }
 
+function isForbiddenIpv4Octets(o0: number, o1: number, o2: number, o3: number): string | null {
+  if (o0 > 255 || o1 > 255 || o2 > 255 || o3 > 255 || o0 < 0 || o1 < 0 || o2 < 0 || o3 < 0) {
+    return 'Invalid IPv4 octet value';
+  }
+  if (o0 === 0) return 'Target 0.0.0.0/8 is forbidden';
+  if (o0 === 127) return 'Loopback 127.0.0.0/8 is forbidden';
+  if (o0 === 10) return 'Private address 10.0.0.0/8 is forbidden';
+  if (o0 === 172 && o1 >= 16 && o1 <= 31) return 'Private address 172.16.0.0/12 is forbidden';
+  if (o0 === 192 && o1 === 168) return 'Private address 192.168.0.0/16 is forbidden';
+  if (o0 === 169 && o1 === 254) return 'Cloud metadata 169.254.0.0/16 is forbidden';
+  if (o0 === 100 && o1 >= 64 && o1 <= 127) return 'Shared address space 100.64.0.0/10 is forbidden';
+  if (o0 >= 224) return 'Multicast and reserved addresses are forbidden';
+  return null;
+}
+
 function isSsrfSafeUrl(rawUrl: string): { safe: boolean; error?: string; url?: URL } {
   let parsed: URL;
   try {
@@ -423,19 +438,8 @@ function isSsrfSafeUrl(rawUrl: string): { safe: boolean; error?: string; url?: U
     const o1 = parseInt(ipv4Match[2], 10);
     const o2 = parseInt(ipv4Match[3], 10);
     const o3 = parseInt(ipv4Match[4], 10);
-
-    if (o0 > 255 || o1 > 255 || o2 > 255 || o3 > 255) {
-      return { safe: false, error: 'Invalid IPv4 octet value' };
-    }
-
-    if (o0 === 0) return { safe: false, error: 'Target 0.0.0.0/8 is forbidden' };
-    if (o0 === 127) return { safe: false, error: 'Loopback 127.0.0.0/8 is forbidden' };
-    if (o0 === 10) return { safe: false, error: 'Private address 10.0.0.0/8 is forbidden' };
-    if (o0 === 172 && o1 >= 16 && o1 <= 31) return { safe: false, error: 'Private address 172.16.0.0/12 is forbidden' };
-    if (o0 === 192 && o1 === 168) return { safe: false, error: 'Private address 192.168.0.0/16 is forbidden' };
-    if (o0 === 169 && o1 === 254) return { safe: false, error: 'Cloud metadata 169.254.0.0/16 is forbidden' };
-    if (o0 === 100 && o1 >= 64 && o1 <= 127) return { safe: false, error: 'Shared address space 100.64.0.0/10 is forbidden' };
-    if (o0 >= 224) return { safe: false, error: 'Multicast and reserved addresses are forbidden' };
+    const err = isForbiddenIpv4Octets(o0, o1, o2, o3);
+    if (err) return { safe: false, error: err };
   }
 
   if (hostname.startsWith('[') && hostname.endsWith(']')) {
@@ -443,15 +447,33 @@ function isSsrfSafeUrl(rawUrl: string): { safe: boolean; error?: string; url?: U
     if (
       raw6 === '::1' ||
       raw6 === '::' ||
-      raw6.startsWith('fe80:') ||
-      raw6.startsWith('fc00:') ||
-      raw6.startsWith('fd00:') ||
-      raw6.startsWith('::ffff:127.') ||
-      raw6.startsWith('::ffff:10.') ||
-      raw6.startsWith('::ffff:192.168.') ||
-      raw6.startsWith('::ffff:169.254.')
+      /^fe[89ab][0-9a-f]?:/.test(raw6) ||
+      raw6.startsWith('fc') ||
+      raw6.startsWith('fd') ||
+      raw6.startsWith('64:ff9b:') ||
+      raw6.startsWith('100::')
     ) {
       return { safe: false, error: 'Private and loopback IPv6 targets are forbidden' };
+    }
+
+    // Check IPv4-mapped IPv6 addresses in both dotted (::ffff:127.0.0.1) and V8 normalized hex (::ffff:7f00:1) forms
+    const mappedDotted = /^::ffff:(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(raw6);
+    if (mappedDotted) {
+      const err = isForbiddenIpv4Octets(
+        parseInt(mappedDotted[1], 10),
+        parseInt(mappedDotted[2], 10),
+        parseInt(mappedDotted[3], 10),
+        parseInt(mappedDotted[4], 10)
+      );
+      if (err) return { safe: false, error: `IPv6-mapped ${err}` };
+    }
+
+    const mappedHex = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(raw6);
+    if (mappedHex) {
+      const hi = parseInt(mappedHex[1], 16);
+      const lo = parseInt(mappedHex[2], 16);
+      const err = isForbiddenIpv4Octets((hi >> 8) & 0xff, hi & 0xff, (lo >> 8) & 0xff, lo & 0xff);
+      if (err) return { safe: false, error: `IPv6-mapped ${err}` };
     }
   }
 
@@ -6199,6 +6221,9 @@ export default {
         if (!slug || !title || !content) {
           return jsonResponse({ error: 'Missing required fields: slug, title, content' }, 400, request);
         }
+        if (!/^[a-z0-9][a-z0-9_-]{0,127}$/i.test(slug)) {
+          return jsonResponse({ error: 'Invalid slug format: use alphanumeric characters, hyphens, or underscores only' }, 400, request);
+        }
 
         const id = body.id || `blog_${slug}`;
         const excerpt = body.excerpt || body.description || content.slice(0, 160).replace(/[#*`]/g, '').trim();
@@ -6380,6 +6405,8 @@ Write the full unique Markdown article now (900-1300 words).`;
           .slice(0, 180)
           .trim() || `Technical deep dive into ${topic}.`;
 
+        const readingTimeMinutes = Math.max(1, Math.ceil(generatedMarkdown.split(/\s+/).length / 200));
+
         return jsonResponse(
           {
             success: true,
@@ -6389,7 +6416,16 @@ Write the full unique Markdown article now (900-1300 words).`;
             content: generatedMarkdown,
             targetKeyword: keyword,
             model: modelUsed,
-            readingTimeMinutes: Math.max(1, Math.ceil(generatedMarkdown.split(/\s+/).length / 200)),
+            readingTimeMinutes,
+            article: {
+              title: topic,
+              slug,
+              excerpt,
+              content: generatedMarkdown,
+              targetKeyword: keyword,
+              model: modelUsed,
+              readingTimeMinutes,
+            },
           },
           200,
           request
@@ -6402,6 +6438,9 @@ Write the full unique Markdown article now (900-1300 words).`;
 
     // POST /api/seo/indexnow - Dispatch IndexNow URLs to Bing / ChatGPT Search / Perplexity
     if (url.pathname === '/api/seo/indexnow' && request.method === 'POST') {
+      if (!checkAuthRateLimit(getAuthRateKey(request, env, 'seo-indexnow'), 10)) {
+        return jsonResponse({ error: 'Too many IndexNow submissions. Please wait and try again.' }, 429, request);
+      }
       const parsed = await readBoundedJson<{ urls?: unknown[] }>(request, 32 * 1024, { allowEmpty: true });
       if (!parsed.ok) {
         return jsonResponse({ error: parsed.error }, parsed.status, request);
