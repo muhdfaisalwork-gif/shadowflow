@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm install --legacy-peer-deps
-          npm --prefix worker ci
+          npm --prefix worker ci --legacy-peer-deps
 
       - name: Typecheck
         run: npm run typecheck
