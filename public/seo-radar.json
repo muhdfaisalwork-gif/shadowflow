@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T21:36:18.816045+00:00",
+  "updatedAt": "2026-12-13T20:56:23.195336+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,915 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,988 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-12"
+      "publishedAt": "2026-12-13"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,045 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,068 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-12"
+      "publishedAt": "2026-12-13"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,20 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,948 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,945 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-12"
-    },
-    {
-      "id": "trend-droidrunmobilerun-open-source-mobile",
-      "title": "droidrun/mobilerun: Open-source mobile automation framework for Android and iOS. Use Python, th",
-      "url": "https://github.com/droidrun/mobilerun",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate cloud phone fleets at scale. Automate app workflows, test apps, run benchmarks, and build LLM-powered mobile-use AI agen",
-      "score": 100,
-      "publishedAt": "2026-12-12"
+      "publishedAt": "2026-12-13"
     },
     {
       "id": "trend-more-tests-less-confidence-unit-testing",
@@ -56,6 +45,39 @@
       "summary": "Recently, I've seen a few posts about unit testing in the AI age, and I've also spoken with several...",
       "score": 95,
       "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "trend-our-product-hunt-demo-took-blender-claude",
+      "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
+      "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "our product hunt demo took blender",
+      "summary": "Hello, I'm Maneshwar, and I'm building LiveReview — a blast-radius aware AI code review built for...",
+      "score": 77,
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "trend-the-keynote-had-me-at-hello",
+      "title": "The Keynote Had Me at Hello",
+      "url": "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "the keynote had me at hello",
+      "summary": "DevFest LA 2026. Ten questions, one hive of bees, and a to-do list for my builds.   TL;DR: At DevFest...",
+      "score": 73,
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "trend-neurips-2026-10-papers-worth-your-time",
+      "title": "NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About)",
+      "url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "neurips 2026 10 papers worth your",
+      "summary": "NeurIPS turned 40 this year, and it celebrated by getting bigger than ever. The 2026 edition ran...",
+      "score": 69,
+      "publishedAt": "2026-12-13"
     },
     {
       "id": "trend-mi-mmsearch-multi-image-vision-centric",
@@ -144,28 +166,6 @@
       "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
       "score": 55,
       "publishedAt": "2026-11-06"
-    },
-    {
-      "id": "trend-bytechefhqbytechef-open-source-ai-agents",
-      "title": "bytechefhq/bytechef: Open-source AI agents and workflow automation. Self-host or embed in your S",
-      "url": "https://github.com/bytechefhq/bytechef",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "bytechefhq bytechef",
-      "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,069 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-12-12"
-    },
-    {
-      "id": "trend-apples-free-on-device-model-as-a-strands",
-      "title": "Apple's free on-device model as a Strands agent backend: CLI, Python and Rust",
-      "url": "https://dev.to/aws-heroes/apples-free-on-device-model-as-a-strands-agent-backend-cli-python-and-rust-19i3",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "apples free on device model as a",
-      "summary": "macOS 27 ships fm serve, a local server for Apple's on-device model. It speaks the Chat Completions...",
-      "score": 53,
-      "publishedAt": "2026-12-11"
     }
   ]
 }
