@@ -865,11 +865,28 @@ def audit_text_humanizer(text: str) -> Dict[str, Any]:
     }
 
 
+def _normalize_author_fields(post: Dict[str, Any]) -> tuple[str, str]:
+    raw_author = post.get("author")
+    raw_role = post.get("authorRole") or post.get("author_role")
+    if isinstance(raw_author, dict):
+        name = str(raw_author.get("name") or "Faisal Muhammad").strip() or "Faisal Muhammad"
+        role = str(raw_role or raw_author.get("role") or "Chief AI Architect").strip() or "Chief AI Architect"
+        return name, role
+    name = str(raw_author or "Faisal Muhammad").strip() or "Faisal Muhammad"
+    role = str(raw_role or "Chief AI Architect").strip() or "Chief AI Architect"
+    return name, role
+
+
 def sync_to_cloudflare_d1(post: Dict[str, Any]) -> bool:
     """Syncs one post to Cloudflare D1 via POST /api/blogs, falling back to fixed wrangler CLI."""
+    author_name, author_role = _normalize_author_fields(post)
+    normalized_post = dict(post)
+    normalized_post["author"] = author_name
+    normalized_post["authorRole"] = author_role
+
     try:
         url = f"{BASE_SITE_URL}/api/blogs"
-        payload = json.dumps(post).encode("utf-8")
+        payload = json.dumps(normalized_post).encode("utf-8")
         headers = {"Content-Type": "application/json", "User-Agent": DEFAULT_UA}
         bot_secret = _get_bot_secret()
         if bot_secret:
@@ -890,7 +907,7 @@ def sync_to_cloudflare_d1(post: Dict[str, Any]) -> bool:
             sys.path.insert(0, scripts_dir)
         from sync_d1_blogs import _execute_wrangler_sql, generate_upsert_sql
 
-        sql = generate_upsert_sql(post)
+        sql = generate_upsert_sql(normalized_post)
         ok = _execute_wrangler_sql(sql, remote=True, tag=f"single_{slugify_clean(post.get('slug', 'post'), 20)}")
         if ok:
             print(f"[SEO Agent] Synced '{post.get('slug')}' to D1 via wrangler CLI.")
@@ -1146,9 +1163,10 @@ def update_llms_full_txt(posts: List[Dict[str, Any]]) -> str:
         slug = p.get("slug", "")
         if not slug or slug in DUPLICATE_SLUGS_TO_PRUNE:
             continue
+        author_name, author_role = _normalize_author_fields(p)
         lines.append(f"### {p.get('title', '')}")
         lines.append(f"- **URL:** {BASE_SITE_URL}/blog/{slug}")
-        lines.append(f"- **Author:** {p.get('author', 'Faisal Muhammad')} ({p.get('authorRole', 'Chief AI Architect')})")
+        lines.append(f"- **Author:** {author_name} ({author_role})")
         lines.append(f"- **Published:** {p.get('publishedAt', '')} | **Updated:** {p.get('updatedAt', p.get('publishedAt', ''))}")
         lines.append(f"- **Target Keyword:** {p.get('targetKeyword', '')}")
         lines.append("")
@@ -1208,13 +1226,14 @@ def refresh_oldest_articles(existing_posts: List[Dict[str, Any]], exclude_slug: 
         updated_content = inject_internal_backlinks(content, p.get("slug", ""), existing_posts, max_new_links=3)
         p["content"] = updated_content
         p["updatedAt"] = today_iso
+        author_name, author_role = _normalize_author_fields(p)
         topic_proxy = {
             "slug": p.get("slug", ""),
             "title": p.get("title", ""),
             "excerpt": p.get("excerpt", ""),
             "published_at": p.get("publishedAt", today_iso),
-            "author": p.get("author", "Faisal Muhammad"),
-            "author_role": p.get("authorRole", "Chief AI Architect"),
+            "author": author_name,
+            "author_role": author_role,
             "tags": p.get("tags", []),
             "primary_keyword": p.get("targetKeyword", "ai workflow automation"),
         }

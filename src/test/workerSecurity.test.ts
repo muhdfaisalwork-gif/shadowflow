@@ -800,6 +800,7 @@ function createMockDb(options?: { failHealthCheck?: boolean }): {
     workflowRuns,
     workflowVersions,
     auditLogs,
+    blogs,
     pageViews,
     downloads,
     payments,
@@ -4245,5 +4246,76 @@ describe("Worker Backend Security & Contract Suite", () => {
     expect(unknownUserRes.status).toBe(201);
     expect(mock.userSubscriptions.has("sf_nonexistent_user")).toBe(false);
     expect(mock.userSubscriptions.has("nonexistent_user")).toBe(false);
+  });
+
+  it("normalizes object author in POST /api/blogs and injects JSON-LD, markdown link, and noscript body in /blog/:slug SSR", async () => {
+    const mock = createMockDb();
+    const env = { ...createEnv(mock.db), SEO_BOT_SECRET: "test-seo-bot-secret" };
+
+    const saveRes = await worker.fetch(
+      new Request("https://shadowflow.work/api/blogs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-internal-secret": "test-seo-bot-secret",
+        },
+        body: JSON.stringify({
+          slug: "object-author-refresh-test",
+          title: "Visual DAG Refresh Test",
+          excerpt: "Testing normalized object authors and SSR crawler injection.",
+          content: "## Architecture\n\nShadowFlow executes DAG workflows on Cloudflare Workers.",
+          author: {
+            name: "Alex Rivera",
+            role: "Lead Platform Engineer",
+            avatar: "https://example.com/avatar.jpg",
+          },
+          readingTimeMinutes: "7",
+          schemaJsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            headline: "Visual DAG Refresh Test",
+          },
+        }),
+      }),
+      env
+    );
+
+    expect(saveRes.status).toBe(200);
+    const savedRow = mock.blogs.get("object-author-refresh-test") as Record<string, unknown>;
+    expect(savedRow).toBeDefined();
+    expect(typeof savedRow.author).toBe("string");
+    expect(savedRow.author).toBe("Alex Rivera");
+    expect(savedRow.author_role).toBe("Lead Platform Engineer");
+    expect(savedRow.reading_time_minutes).toBe(7);
+
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const target = String(input);
+      if (target.endsWith("/index.html")) {
+        return new Response(
+          '<!doctype html><html><head><title>Default</title><meta name="description" content="Default" /><link rel="canonical" href="https://shadowflow.work/" /></head><body><div id="root"></div></body></html>',
+          { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+        );
+      }
+      return new Response("Not Found", { status: 404 });
+    }) as typeof fetch;
+
+    try {
+      const ssrRes = await worker.fetch(
+        new Request("https://shadowflow.work/blog/object-author-refresh-test", {
+          headers: { "User-Agent": "OAI-SearchBot/1.0" },
+        }),
+        env
+      );
+      expect(ssrRes.status).toBe(200);
+      const html = await ssrRes.text();
+      expect(html).toContain('<link rel="alternate" type="text/markdown" href="https://shadowflow.work/api/blogs/object-author-refresh-test.md"');
+      expect(html).toContain('<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Visual DAG Refresh Test"}</script>');
+      expect(html).toContain("<noscript><article><h1>Visual DAG Refresh Test</h1>");
+      expect(html).toContain("By Alex Rivera (Lead Platform Engineer)");
+      expect(html).toContain("ShadowFlow executes DAG workflows on Cloudflare Workers.");
+    } finally {
+      globalThis.fetch = origFetch;
+    }
   });
 });

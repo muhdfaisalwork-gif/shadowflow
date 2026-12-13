@@ -49,8 +49,15 @@ def generate_upsert_sql(post: dict) -> str:
         read_mins = int(post.get("readingTimeMinutes", 6))
     except (ValueError, TypeError):
         read_mins = 6
-    author = sql_escape(post.get("author", "Faisal Muhammad"))
-    author_role = sql_escape(post.get("authorRole", "Chief AI Architect"))
+    raw_author = post.get("author")
+    if isinstance(raw_author, dict):
+        author_name = str(raw_author.get("name") or "Faisal Muhammad").strip() or "Faisal Muhammad"
+        author_role_val = post.get("authorRole") or post.get("author_role") or raw_author.get("role") or "Chief AI Architect"
+    else:
+        author_name = str(raw_author or "Faisal Muhammad").strip() or "Faisal Muhammad"
+        author_role_val = post.get("authorRole") or post.get("author_role") or "Chief AI Architect"
+    author = sql_escape(author_name)
+    author_role = sql_escape(str(author_role_val).strip() or "Chief AI Architect")
     keyword = sql_escape(post.get("targetKeyword", "ai workflow automation"))
     tags = sql_escape(json.dumps(post.get("tags", [])))
     schema = sql_escape(json.dumps(post.get("schemaJsonLd", {})))

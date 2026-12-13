@@ -3608,7 +3608,9 @@ export default {
           ...posts.map((p) => {
             const title = String(p.title || '');
             const slug = String(p.slug || '');
-            const author = String(p.author || 'Faisal Muhammad');
+            const rawAuthor = String(p.author || 'Faisal Muhammad');
+            const dictMatch = rawAuthor.match(/['"]name['"]\s*:\s*['"]([^'"]+)['"]/);
+            const author = (dictMatch ? dictMatch[1] : rawAuthor).trim() || 'Faisal Muhammad';
             const published = String(p.publishedAt || '');
             const content = String(p.content || '');
             return `### ${title}\n- **URL:** https://shadowflow.work/blog/${slug}\n- **Author:** ${author}\n- **Published:** ${published}\n\n${content}\n\n---`;
@@ -6225,17 +6227,29 @@ export default {
           return jsonResponse({ error: 'Invalid slug format: use alphanumeric characters, hyphens, or underscores only' }, 400, request);
         }
 
-        const id = body.id || `blog_${slug}`;
-        const excerpt = body.excerpt || body.description || content.slice(0, 160).replace(/[#*`]/g, '').trim();
-        const category = body.category || 'AI Automation';
+        const id = typeof body.id === 'string' && body.id.trim() ? body.id.trim() : `blog_${slug}`;
+        const excerpt = String(body.excerpt || body.description || content.slice(0, 160).replace(/[#*`]/g, '').trim());
+        const category = String(body.category || 'AI Automation');
         const now = new Date().toISOString();
-        const publishedAt = body.publishedAt || body.published_at || now.split('T')[0];
-        const readingTime = body.readingTimeMinutes || Math.max(1, Math.ceil(content.split(/\s+/).length / 200));
-        const author = body.author || 'Faisal Muhammad';
-        const authorRole = body.authorRole || body.author_role || 'Chief AI Architect';
-        const targetKeyword = body.targetKeyword || body.target_keyword || slug.replace(/-/g, ' ');
-        const tagsJson = JSON.stringify(body.tags || [targetKeyword]);
-        const schemaJson = JSON.stringify(body.schemaJsonLd || {});
+        const publishedAt = String(body.publishedAt || body.published_at || now.split('T')[0]);
+        const rawReadingTime = Number(body.readingTimeMinutes);
+        const readingTime = Number.isFinite(rawReadingTime) && rawReadingTime > 0
+          ? Math.round(rawReadingTime)
+          : Math.max(1, Math.ceil(content.split(/\s+/).length / 200));
+
+        const rawAuthor = body.author;
+        const authorObj = rawAuthor && typeof rawAuthor === 'object' ? (rawAuthor as Record<string, unknown>) : null;
+        const author = authorObj
+          ? String(authorObj.name || 'Faisal Muhammad').trim() || 'Faisal Muhammad'
+          : (typeof rawAuthor === 'string' && rawAuthor.trim() ? rawAuthor.trim() : 'Faisal Muhammad');
+        const authorRole = String(
+          body.authorRole || body.author_role || (authorObj && authorObj.role) || 'Chief AI Architect'
+        ).trim() || 'Chief AI Architect';
+        const targetKeyword = String(body.targetKeyword || body.target_keyword || slug.replace(/-/g, ' '));
+        const tagsJson = JSON.stringify(Array.isArray(body.tags) ? body.tags : [targetKeyword]);
+        const schemaJson = typeof body.schemaJsonLd === 'string'
+          ? body.schemaJsonLd
+          : JSON.stringify(body.schemaJsonLd || {});
 
         await env.DB.prepare(
           `INSERT INTO blogs (id, slug, title, excerpt, content, category, published_at, updated_at, reading_time_minutes, author, author_role, target_keyword, tags, schema_json_ld)
@@ -6871,6 +6885,9 @@ Write the full unique Markdown article now (900-1300 words).`;
       let description = 'ShadowFlow (shadowflow.work) is an autonomous AI workflow and agentic automation platform. Build, orchestrate, and deploy persistent AI agents, browser automations, and enterprise pipelines.';
       const canonical = 'https://shadowflow.work' + (path === '/' ? '/' : path);
 
+      let extraHeadTags = '';
+      let noscriptArticleHtml = '';
+
       if (path === '/compare' || path === '/compare/shadowflow-vs-zapier-vs-n8n') {
         title = 'ShadowFlow vs Zapier vs Make vs n8n | Autonomous AI Workflow Automation Comparison';
         description = 'Compare ShadowFlow vs Zapier, Make, and n8n. Evaluate AI agent autonomy, persistent browser automation (no API required), local LLM support, and $0 task fees.';
@@ -6910,12 +6927,57 @@ Write the full unique Markdown article now (900-1300 words).`;
       } else if (path.startsWith('/blog/')) {
         const slug = path.replace('/blog/', '').trim();
         try {
-          const row = (await env.DB.prepare('SELECT title, excerpt FROM blogs WHERE slug = ?').bind(slug).first()) as Record<string, unknown> | null;
+          const row = (await env.DB.prepare(
+            'SELECT title, excerpt, content, published_at as publishedAt, updated_at as updatedAt, author, author_role as authorRole, schema_json_ld as schemaJsonLd FROM blogs WHERE slug = ?'
+          )
+            .bind(slug)
+            .first()) as Record<string, unknown> | null;
           if (row && row.title) {
-            title = `${String(row.title)} | ShadowFlow (shadowflow.work)`;
+            const rawTitle = String(row.title);
+            title = `${rawTitle} | ShadowFlow (shadowflow.work)`;
             if (row.excerpt) {
               description = String(row.excerpt);
             }
+            const mdUrl = `https://shadowflow.work/api/blogs/${encodeURIComponent(slug)}.md`;
+            extraHeadTags += `\n    <link rel="alternate" type="text/markdown" href="${escapeHtmlAttr(mdUrl)}" title="${escapeHtmlAttr(rawTitle)} (Markdown)" />`;
+
+            const rawSchema = typeof row.schemaJsonLd === 'string' ? row.schemaJsonLd.trim() : '';
+            if (rawSchema.startsWith('{') && rawSchema.length > 2) {
+              try {
+                const parsedSchema = JSON.parse(rawSchema);
+                if (parsedSchema && typeof parsedSchema === 'object' && Object.keys(parsedSchema).length > 0) {
+                  const safeJsonLd = JSON.stringify(parsedSchema).replace(/<\/script/gi, '<\\/script');
+                  extraHeadTags += `\n    <script type="application/ld+json">${safeJsonLd}</script>`;
+                }
+              } catch { /* ignore invalid json-ld */ }
+            }
+
+            const rawAuthor = String(row.author || 'Faisal Muhammad');
+            const authorMatch = rawAuthor.match(/['"]name['"]\s*:\s*['"]([^'"]+)['"]/);
+            const cleanAuthor = (authorMatch ? authorMatch[1] : rawAuthor).trim() || 'Faisal Muhammad';
+            const cleanRole = String(row.authorRole || 'Chief AI Architect').trim();
+            const publishedAt = String(row.publishedAt || '');
+            const updatedAt = String(row.updatedAt || publishedAt);
+            const rawBody = String(row.content || '').slice(0, 32000);
+            const bodyParagraphs = rawBody
+              .split(/\n{2,}/)
+              .map((block) => block.trim())
+              .filter(Boolean)
+              .map((block) => {
+                if (block.startsWith('### ')) {
+                  return `<h3>${escapeHtmlAttr(block.slice(4).trim())}</h3>`;
+                }
+                if (block.startsWith('## ')) {
+                  return `<h2>${escapeHtmlAttr(block.slice(3).trim())}</h2>`;
+                }
+                if (block.startsWith('# ')) {
+                  return `<h2>${escapeHtmlAttr(block.slice(2).trim())}</h2>`;
+                }
+                return `<p>${escapeHtmlAttr(block)}</p>`;
+              })
+              .join('\n');
+
+            noscriptArticleHtml = `\n    <noscript><article><h1>${escapeHtmlAttr(rawTitle)}</h1><p>By ${escapeHtmlAttr(cleanAuthor)} (${escapeHtmlAttr(cleanRole)}) | Published: ${escapeHtmlAttr(publishedAt)} | Updated: ${escapeHtmlAttr(updatedAt)} | <a href="${escapeHtmlAttr(mdUrl)}">Markdown source</a></p><p>${escapeHtmlAttr(description)}</p>${bodyParagraphs}</article></noscript>`;
           }
         } catch { /* ignore */ }
       }
@@ -6933,6 +6995,13 @@ Write the full unique Markdown article now (900-1300 words).`;
         .replace(/<meta property="og:description" content="[^"]*"/i, `<meta property="og:description" content="${safeDescription}"`)
         .replace(/<meta name="twitter:title" content="[^"]*"/i, `<meta name="twitter:title" content="${safeTitle}"`)
         .replace(/<meta name="twitter:description" content="[^"]*"/i, `<meta name="twitter:description" content="${safeDescription}"`);
+
+      if (extraHeadTags) {
+        html = html.replace(/<\/head>/i, `${extraHeadTags}\n  </head>`);
+      }
+      if (noscriptArticleHtml) {
+        html = html.replace(/<div id="root"><\/div>/i, `<div id="root"></div>${noscriptArticleHtml}`);
+      }
 
       const headers = new Headers(indexRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
