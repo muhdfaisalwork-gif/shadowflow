@@ -39718,3 +39718,93 @@ export function getTemplateById(id: string): WorkflowTemplate | undefined {
   const seed = TEMPLATE_SEEDS.find((s) => s.id === id);
   return seed ? hydrateTemplate(seed) : undefined;
 }
+
+export interface ExternalTemplateMeta {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  vertical: string;
+  integrations: string[];
+  tags: string[];
+  nodeCount: number;
+  triggerType: string;
+  complexity: string;
+}
+
+export interface ExternalTemplateCatalog {
+  source: string;
+  license: string;
+  total: number;
+  categories: string[];
+  categoryCounts: Record<string, number>;
+  workflows: ExternalTemplateMeta[];
+}
+
+const SAFE_EXTERNAL_TEMPLATE_ID = /^[a-zA-Z0-9_-]+$/;
+let externalCatalogPromise: Promise<ExternalTemplateCatalog | null> | null = null;
+const externalWorkflowCache = new Map<string, WorkflowTemplate>();
+
+/**
+ * Lazily fetches the lightweight Zie619/n8n-workflows catalog index (/templates/n8n-index.json)
+ * so all 2,063 community templates are searchable without bloating the initial JS bundle.
+ */
+export async function loadExternalTemplateCatalog(): Promise<ExternalTemplateCatalog | null> {
+  if (!externalCatalogPromise) {
+    externalCatalogPromise = (async () => {
+      try {
+        const res = await fetch('/templates/n8n-index.json');
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = (await res.json()) as ExternalTemplateCatalog;
+        if (!data || !Array.isArray(data.workflows)) {
+          throw new Error('Malformed external template catalog');
+        }
+        return data;
+      } catch (err) {
+        externalCatalogPromise = null;
+        console.warn('[TemplateRegistry] Failed to load external n8n catalog:', err);
+        return null;
+      }
+    })();
+  }
+  return externalCatalogPromise;
+}
+
+/**
+ * Fetches an individual static n8n workflow JSON from /templates/workflows/<id>.json
+ * and hydrates it through parseN8nWorkflow with topological layout on demand.
+ */
+export async function loadExternalTemplateWorkflow(meta: ExternalTemplateMeta): Promise<WorkflowTemplate> {
+  if (!SAFE_EXTERNAL_TEMPLATE_ID.test(meta.id)) {
+    throw new Error(`Invalid template identifier: ${meta.id}`);
+  }
+  const cached = externalWorkflowCache.get(meta.id);
+  if (cached) return cached;
+
+  const res = await fetch(`/templates/workflows/${encodeURIComponent(meta.id)}.json`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch template JSON (HTTP ${res.status})`);
+  }
+  const rawJson = (await res.json()) as RawN8nWorkflow;
+  const parsed = parseN8nWorkflow(rawJson, { forceAutoLayout: true });
+
+  const hydrated: WorkflowTemplate = {
+    id: meta.id,
+    name: meta.name || parsed.name,
+    description: meta.description || parsed.description,
+    category: meta.category,
+    vertical: meta.vertical,
+    targetOutcome: `${meta.triggerType} • ${meta.complexity} complexity (${meta.nodeCount} nodes)`,
+    tags: meta.tags,
+    requiredCredentials: parsed.missingCredentials.map((c) => c.envVarName),
+    nodes: parsed.nodes,
+    edges: parsed.edges,
+    rawN8nJson: rawJson as unknown as Record<string, unknown>,
+    isPublic: true,
+  };
+
+  externalWorkflowCache.set(meta.id, hydrated);
+  return hydrated;
+}

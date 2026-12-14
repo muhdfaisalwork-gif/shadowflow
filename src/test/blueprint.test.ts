@@ -431,3 +431,89 @@ describe('5. SaaS Subscription & License Engine (subscription.ts)', () => {
     fetchMock.mockRestore();
   });
 });
+
+describe('6. Zie619 Community n8n Workflows Corpus & Adapter Edge Cases', () => {
+  it('handles duplicate node IDs, non-finite coordinates, missing node types, and sticky-note-only workflows', () => {
+    const weird = {
+      name: 'Edge Case Flow',
+      nodes: [
+        { id: 'dup', name: 'Webhook A', type: 'n8n-nodes-base.webhook', position: [Number.NaN, 100] as [number, number] },
+        { id: 'dup', name: 'Slack B', type: '', position: undefined },
+        { id: 'note-1', name: 'Sticky Note', type: 'n8n-nodes-base.stickyNote', position: [0, 0] as [number, number], parameters: { content: 'Read me' } },
+      ],
+      connections: {
+        'Webhook A': {
+          main: [[{ node: 'Slack B', type: 'main', index: 0 }, { node: 'Slack B', type: 'main', index: 0 }]],
+        },
+      },
+    };
+    const parsed = parseN8nWorkflow(weird as unknown as Parameters<typeof parseN8nWorkflow>[0]);
+    expect(parsed.nodes.length).toBe(2);
+    expect(new Set(parsed.nodes.map((n) => n.id)).size).toBe(2);
+    expect(new Set(parsed.edges.map((e) => e.id)).size).toBe(2);
+    for (const node of parsed.nodes) {
+      expect(Number.isFinite(node.position.x)).toBe(true);
+      expect(Number.isFinite(node.position.y)).toBe(true);
+    }
+
+    const stickyOnly = parseN8nWorkflow({
+      name: 'Notes Only',
+      nodes: [{ id: 's1', name: 'Sticky Note', type: 'n8n-nodes-base.stickyNote', parameters: { content: 'Docs' } }],
+      connections: {},
+    });
+    expect(stickyOnly.nodes.length).toBe(0);
+    expect(stickyOnly.stickyNotes).toEqual(['Docs']);
+  });
+
+  it('parses every imported Zie619/n8n-workflows JSON without errors, duplicate IDs, or NaN coordinates', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const indexPath = path.resolve(process.cwd(), 'public/templates/n8n-index.json');
+    const workflowsDir = path.resolve(process.cwd(), 'public/templates/workflows');
+    const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8')) as {
+      total: number;
+      workflows: Array<{ id: string; name: string }>;
+    };
+
+    expect(indexData.workflows.length).toBeGreaterThanOrEqual(2061);
+    expect(indexData.total).toBe(indexData.workflows.length);
+
+    for (const entry of indexData.workflows) {
+      expect(entry.id).toMatch(/^[a-zA-Z0-9_-]+$/);
+      const wfPath = path.join(workflowsDir, `${entry.id}.json`);
+      expect(fs.existsSync(wfPath)).toBe(true);
+
+      const raw = JSON.parse(fs.readFileSync(wfPath, 'utf-8'));
+      const parsed = parseN8nWorkflow(raw, { forceAutoLayout: true });
+
+      const nodeIds = new Set(parsed.nodes.map((n) => n.id));
+      expect(nodeIds.size).toBe(parsed.nodes.length);
+
+      const edgeIds = new Set(parsed.edges.map((e) => e.id));
+      expect(edgeIds.size).toBe(parsed.edges.length);
+
+      for (const n of parsed.nodes) {
+        expect(Number.isFinite(n.position.x)).toBe(true);
+        expect(Number.isFinite(n.position.y)).toBe(true);
+      }
+    }
+  }, 30_000);
+
+  it('rejects path traversal IDs in loadExternalTemplateWorkflow', async () => {
+    const { loadExternalTemplateWorkflow } = await import('../lib/templates/templateRegistry');
+    await expect(
+      loadExternalTemplateWorkflow({
+        id: '../etc/passwd',
+        name: 'Bad',
+        description: '',
+        category: 'Other',
+        vertical: 'Other',
+        integrations: [],
+        tags: [],
+        nodeCount: 1,
+        triggerType: 'Manual',
+        complexity: 'low',
+      })
+    ).rejects.toThrow(/Invalid template identifier/);
+  });
+});

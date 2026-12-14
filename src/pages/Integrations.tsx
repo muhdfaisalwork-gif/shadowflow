@@ -97,7 +97,7 @@ export default function Integrations() {
               Connect to Any Tool in Your Tech Stack
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground">
-              Over 120+ pre-built nodes and integrations. Connect AI models, cloud infrastructure, enterprise databases, and messaging channels in minutes.
+              2,190+ built-in n8n-compatible workflows and 260+ supported integrations. Connect AI models, cloud infrastructure, enterprise databases, and messaging channels in minutes.
             </p>
           </div>
 

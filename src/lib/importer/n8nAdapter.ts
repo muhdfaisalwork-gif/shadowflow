@@ -950,11 +950,13 @@ export function parseN8nWorkflow(
   const executableRawNodes: RawN8nNode[] = [];
 
   for (const rawNode of rawData.nodes) {
-    if (rawNode.type === 'n8n-nodes-base.stickyNote') {
+    if (!rawNode || typeof rawNode !== 'object') continue;
+    const nodeType = typeof rawNode.type === 'string' && rawNode.type.trim() ? rawNode.type : 'n8n-nodes-base.noOp';
+    if (nodeType === 'n8n-nodes-base.stickyNote') {
       const noteText = String(rawNode.parameters?.content || '').trim();
       if (noteText) stickyNotes.push(noteText);
     } else {
-      executableRawNodes.push(rawNode);
+      executableRawNodes.push({ ...rawNode, type: nodeType });
     }
   }
 
@@ -963,21 +965,37 @@ export function parseN8nWorkflow(
   let minY = Infinity;
   executableRawNodes.forEach((n) => {
     if (Array.isArray(n.position) && n.position.length >= 2) {
-      if (n.position[0] < minX) minX = n.position[0];
-      if (n.position[1] < minY) minY = n.position[1];
+      const x = Number(n.position[0]);
+      const y = Number(n.position[1]);
+      if (Number.isFinite(x) && x < minX) minX = x;
+      if (Number.isFinite(y) && y < minY) minY = y;
     }
   });
   const offsetX = Number.isFinite(minX) && minX < 80 ? 100 - minX : 0;
   const offsetY = Number.isFinite(minY) && minY < 80 ? 120 - minY : 0;
 
   const nodeByName = new Map<string, WorkflowNode>();
+  const usedNodeIds = new Set<string>();
   let multiBranchNodes = 0;
 
   const nodes: WorkflowNode[] = executableRawNodes.map((rawNode, index) => {
     const meta = resolveN8nNodeMeta(rawNode.type);
-    const nodeId = rawNode.id ? `n8n-${rawNode.id}` : `node-${index + 1}`;
-    const posX = Array.isArray(rawNode.position) ? rawNode.position[0] + offsetX : 100 + index * 320;
-    const posY = Array.isArray(rawNode.position) ? rawNode.position[1] + offsetY : 200;
+    const baseNodeId = rawNode.id ? `n8n-${String(rawNode.id)}` : `node-${index + 1}`;
+    let nodeId = baseNodeId;
+    let idSuffix = 2;
+    while (usedNodeIds.has(nodeId)) {
+      nodeId = `${baseNodeId}-${idSuffix}`;
+      idSuffix++;
+    }
+    usedNodeIds.add(nodeId);
+
+    const hasValidPos =
+      Array.isArray(rawNode.position) &&
+      rawNode.position.length >= 2 &&
+      Number.isFinite(Number(rawNode.position[0])) &&
+      Number.isFinite(Number(rawNode.position[1]));
+    const posX = hasValidPos ? Number(rawNode.position![0]) + offsetX : 100 + index * 320;
+    const posY = hasValidPos ? Number(rawNode.position![1]) + offsetY : 200;
 
     // Determine multi-output handles for branching nodes
     const isBranching =
@@ -1051,12 +1069,23 @@ export function parseN8nWorkflow(
 
   // Wire connections (both standard main[0]/main[1] and specialized LangChain AI handles)
   const edges: WorkflowEdge[] = [];
+  const usedEdgeIds = new Set<string>();
+  const makeUniqueEdgeId = (baseId: string): string => {
+    let candidate = baseId;
+    let suffix = 2;
+    while (usedEdgeIds.has(candidate)) {
+      candidate = `${baseId}-${suffix}`;
+      suffix++;
+    }
+    usedEdgeIds.add(candidate);
+    return candidate;
+  };
   let aiSubNodesWired = 0;
   const connections = rawData.connections || {};
 
   Object.entries(connections).forEach(([sourceNodeName, connMatrix]) => {
     const sourceNode = nodeByName.get(sourceNodeName);
-    if (!sourceNode || !connMatrix) return;
+    if (!sourceNode || !connMatrix || typeof connMatrix !== 'object') return;
 
     Object.entries(connMatrix).forEach(([connectionType, branches]) => {
       if (!Array.isArray(branches)) return;
@@ -1085,7 +1114,7 @@ export function parseN8nWorkflow(
             targetNode.data.aiSubNodes = [...(targetNode.data.aiSubNodes || []), subAttachment];
 
             edges.push({
-              id: `edge-ai-${sourceNode.id}-${targetNode.id}-${connectionType}-${targetIdx}`,
+              id: makeUniqueEdgeId(`edge-ai-${sourceNode.id}-${targetNode.id}-${connectionType}-${branchIndex}-${targetIdx}`),
               source: sourceNode.id,
               target: targetNode.id,
               sourceHandle: 'output_0',
@@ -1135,7 +1164,7 @@ export function parseN8nWorkflow(
               : '#3B82F6';
 
             edges.push({
-              id: `edge-${sourceNode.id}-${targetNode.id}-${branchIndex}-${targetIdx}`,
+              id: makeUniqueEdgeId(`edge-${sourceNode.id}-${targetNode.id}-${connectionType}-${branchIndex}-${targetIdx}`),
               source: sourceNode.id,
               target: targetNode.id,
               sourceHandle: sourceHandleId,
@@ -1169,7 +1198,7 @@ export function parseN8nWorkflow(
 
   // Apply topological auto-layout if forced or if node positions collide
   const layoutedNodes =
-    options.forceAutoLayout || needsAutoLayout(nodes)
+    nodes.length > 0 && (options.forceAutoLayout || needsAutoLayout(nodes))
       ? autoLayoutWorkflow(nodes, edges)
       : nodes;
 
