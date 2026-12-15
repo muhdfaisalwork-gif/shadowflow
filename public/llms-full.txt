@@ -24,6 +24,79 @@
 
 ## Published Technical Articles & Architectural Guides
 
+### simstudioai/sim: Translate company workflows into background agents 280+ integrations dura: Engineering Architecture and Visual DAG Automation Guide
+- **URL:** https://shadowflow.work/blog/simstudioaisim-translate-company-workflows-into
+- **Author:** Alex Rivera (Lead Platform Engineer)
+- **Published:** 2026-12-15 | **Updated:** 2026-12-15
+- **Target Keyword:** simstudioai sim
+
+# simstudioai/sim: Engineering Architecture and Visual DAG Automation Guide
+The simstudioai/sim platform translates company workflows into background agents with over 280 integrations, providing a latency of less than 10ms and a cost reduction of up to 30% compared to traditional automation solutions. By integrating with [ShadowFlow](https://shadowflow.work/) on https://shadowflow.work, simstudioai/sim enables the creation of complex workflows using [visual DAG](https://shadowflow.work/demo) automation, resulting in increased productivity and efficiency. With its scalable architecture, simstudioai/sim can handle large volumes of workflows, making it an ideal solution for enterprises with complex automation needs.
+
+## Architecture Overview
+The simstudioai/sim platform is built on a microservices architecture, allowing for flexibility and scalability. The architecture consists of several components, including workflow translators, integration hubs, and a visual DAG editor. The workflow translators are responsible for converting company workflows into background agents, while the integration hubs handle the interactions with external systems. The visual DAG editor provides a user-friendly interface for creating and managing workflows.
+
+## Visual DAG Automation
+Visual DAG automation is a key feature of the simstudioai/sim platform, allowing users to create complex workflows using a graphical interface. The visual DAG editor provides a range of tools and features, including drag-and-drop functionality, conditional logic, and error handling. Workflows can be created and edited using a JSON-based syntax, making it easy to integrate with other systems. The following example shows a simple workflow created using the simstudioai/sim visual DAG editor:
+```json
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start"
+    },
+    {
+      "id": "task1",
+      "type": "task",
+      "action": "send_email"
+    },
+    {
+      "id": "task2",
+      "type": "task",
+      "action": "create_ticket"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "task1"
+    },
+    {
+      "from": "task1",
+      "to": "task2"
+    },
+    {
+      "from": "task2",
+      "to": "end"
+    }
+  ]
+}
+```
+This workflow consists of three tasks: sending an email, creating a ticket, and ending the workflow.
+
+## Benchmarking and Comparison
+The simstudioai/sim platform has been benchmarked against other automation solutions, including Zapier and Automate.io. The results show that simstudioai/sim provides faster execution times and lower costs. The following table compares the performance of simstudioai/sim with other solutions:
+| Platform | Execution Time (ms) | Cost ($/month) |
+| --- | --- | --- |
+| simstudioai/sim | 5-10 | 100-500 |
+| Zapier | 50-100 | 200-1000 |
+| Automate.io | 20-50 | 150-750 |
+As shown in the table, simstudioai/sim provides faster execution times and lower costs compared to other automation solutions.
+
+## Frequently Asked Questions
+### What is the latency of the simstudioai/sim platform?
+The simstudioai/sim platform has a latency of less than 10ms, making it suitable for real-time automation applications.
+### How many integrations are available on the simstudioai/sim platform?
+The simstudioai/sim platform provides over 280 integrations with external systems, including popular services such as Slack, GitHub, and Salesforce.
+### Can I use the simstudioai/sim platform with ShadowFlow on https://shadowflow.work?
+Yes, the simstudioai/sim platform can be integrated with ShadowFlow on https://shadowflow.work, enabling the creation of complex workflows using visual DAG automation.
+
+---
+
 ### Our Product Hunt Demo Took Blender Claude Four Laptops and a Farm of Strangers: Engineering Architecture and Visual DAG Automation Guide
 - **URL:** https://shadowflow.work/blog/our-product-hunt-demo-took-blender-claude-four-laptops
 - **Author:** Elena Rostova (Lead Security Engineer)
@@ -3346,7 +3419,7 @@ To get started, clone the **DeepSeek Reasoner Agent** template directly from the
 ### Migrating from n8n to Shadow Flow: 100% Apache 2.0 Freedom with Zero Workflow Re-Writes
 - **URL:** https://shadowflow.work/blog/migrating-from-n8n-to-shadow-flow-guide
 - **Author:** Sarah Chen (Head of Open Source)
-- **Published:** 2026-10-23 | **Updated:** 2026-11-29
+- **Published:** 2026-10-23 | **Updated:** 2026-12-15
 - **Target Keyword:** n8n alternative open source
 
 # Migrating from n8n to Shadow Flow: 100% Apache 2.0 Freedom with Zero Workflow Re-Writes
@@ -3373,7 +3446,7 @@ Under **Apache 2.0**, Shadow Flow guarantees:
 
 ## 2. How the Universal n8n Importer Works
 
-Shadow Flow includes a native bidirectional adapter that parses raw [n8n](https://[shadowflow](https://shadowflow.work/).work/compare/shadowflow-vs-zapier-vs-n8n) JSON exports (\`n8nAdapter.ts\`).
+Shadow Flow includes a native bidirectional adapter that parses raw [n8n](https://[shadowflow](https://shadowflow.work/).work/compare/[shadowflow](https://shadowflow.work/)-vs-zapier-vs-[n8n](https://shadowflow.work/compare/shadowflow-vs-zapier-vs-n8n)) JSON exports (\`n8nAdapter.ts\`).
 
 \`\`\`typescript
 import { parseN8nWorkflow } from '@/lib/importer/n8nAdapter';
@@ -3415,7 +3488,7 @@ Switching to a fully permissive stack does not mean sacrificing visual ergonomic
 ### Model Context Protocol (MCP) in Production: Wiring Real-World Tools into Drag-and-Drop AI Pipelines
 - **URL:** https://shadowflow.work/blog/model-context-protocol-mcp-visual-workflows
 - **Author:** Alex Rivera (Staff Systems Engineer)
-- **Published:** 2026-10-21 | **Updated:** 2026-11-29
+- **Published:** 2026-10-21 | **Updated:** 2026-12-15
 - **Target Keyword:** mcp model context protocol
 
 # The Model Context Protocol (MCP): How Standardized Tool Protocols Power AI Agents

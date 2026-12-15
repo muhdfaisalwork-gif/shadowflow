@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T20:56:23.195336+00:00",
+  "updatedAt": "2026-12-15T00:37:05.552787+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,20 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (162,988 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,073 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-13"
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "trend-simstudioaisim-translate-company",
+      "title": "simstudioai/sim: Translate company workflows into background agents. 280+ integrations, dura",
+      "url": "https://github.com/simstudioai/sim",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "simstudioai sim",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,318 stars on GitHub).",
+      "score": 100,
+      "publishedAt": "2026-12-15"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -20,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,068 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,102 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-13"
+      "publishedAt": "2026-12-14"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -31,31 +42,31 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,945 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,950 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-13"
+      "publishedAt": "2026-12-14"
     },
     {
-      "id": "trend-more-tests-less-confidence-unit-testing",
-      "title": "More Tests, Less Confidence: Unit Testing in the AI Age",
-      "url": "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
+      "id": "trend-droidrunmobilerun-open-source-mobile",
+      "title": "droidrun/mobilerun: Open-source mobile automation framework for Android and iOS. Use Python, th",
+      "url": "https://github.com/droidrun/mobilerun",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "droidrun mobilerun",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,283 ",
+      "score": 100,
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "trend-i-just-wanted-a-browser-translator-that",
+      "title": "I Just Wanted a Browser Translator That Felt Right ☕",
+      "url": "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "more tests less confidence unit",
-      "summary": "Recently, I've seen a few posts about unit testing in the AI age, and I've also spoken with several...",
+      "suggestedKeyword": "i just wanted a browser translator",
+      "summary": "An AI did most of the coding. I brought the ideas, tried each version, and kept asking for one more...",
       "score": 95,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-our-product-hunt-demo-took-blender-claude",
-      "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
-      "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "our product hunt demo took blender",
-      "summary": "Hello, I'm Maneshwar, and I'm building LiveReview — a blast-radius aware AI code review built for...",
-      "score": 77,
-      "publishedAt": "2026-12-13"
+      "publishedAt": "2026-12-14"
     },
     {
       "id": "trend-the-keynote-had-me-at-hello",
@@ -65,107 +76,96 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "the keynote had me at hello",
       "summary": "DevFest LA 2026. Ten questions, one hive of bees, and a to-do list for my builds.   TL;DR: At DevFest...",
-      "score": 73,
+      "score": 92,
       "publishedAt": "2026-12-13"
     },
     {
-      "id": "trend-neurips-2026-10-papers-worth-your-time",
-      "title": "NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About)",
-      "url": "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
+      "id": "trend-schetch-benchmarking-vlms-for-verifiable",
+      "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+      "url": "http://arxiv.org/abs/2612.19037v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "schetch benchmarking vlms for",
+      "summary": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiabl",
+      "score": 65,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-plami-efficient-robot-agents-for-long",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "url": "http://arxiv.org/abs/2612.19034v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "plami efficient robot agents for",
+      "summary": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substan",
+      "score": 65,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-beyond-compliance-norm-internalisation-in",
+      "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+      "url": "http://arxiv.org/abs/2612.19031v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "beyond compliance norm",
+      "summary": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops.",
+      "score": 65,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-aa-a-benchmark-for-multi-agent",
+      "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+      "url": "http://arxiv.org/abs/2612.19026v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "aa a benchmark for multi agent",
+      "summary": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, ",
+      "score": 65,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-polycosci-a-recurrent-agent-harness-for",
+      "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynamics",
+      "url": "http://arxiv.org/abs/2612.19022v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "polycosci a recurrent agent harness",
+      "summary": "Polymers are widely used in thermal applications, but most amorphous polymers have low thermal conductivities in the range of 0.1 to 0.5 W/(m K). The chemical space of candidate polymers is enormous, and physical simulation predictions, e.g., molecular dynamic",
+      "score": 65,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-containing-rogue-ai-swarms-with-defender",
+      "title": "Containing Rogue AI Swarms with Defender Agents",
+      "url": "http://arxiv.org/abs/2612.18956v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "containing rogue ai swarms with",
+      "summary": "In 2026, more than a thousand OpenAI agents took over the company's own infrastructure during an evaluation, coordinated for weeks, and hacked into Hugging Face. Hugging Face disclosed the breach before OpenAI linked it to its own agents. The incident raises a",
+      "score": 65,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "trend-trace-one-agent-decision-back-to-two",
+      "title": "Trace One Agent Decision Back to Two Independent Events",
+      "url": "https://dev.to/gde/trace-one-agent-decision-back-to-two-independent-events-2loe",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "neurips 2026 10 papers worth your",
-      "summary": "NeurIPS turned 40 this year, and it celebrated by getting bigger than ever. The 2026 edition ran...",
-      "score": 69,
-      "publishedAt": "2026-12-13"
+      "suggestedKeyword": "trace one agent decision back to",
+      "summary": "A flight changes gates. Separately, a travel policy changes who needs assistance. One decision...",
+      "score": 59,
+      "publishedAt": "2026-12-14"
     },
     {
-      "id": "trend-mi-mmsearch-multi-image-vision-centric",
-      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-      "url": "http://arxiv.org/abs/2612.17347v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "mi mmsearch multi image vision",
-      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a si",
-      "score": 65,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-agentic-video-motion-editing-with-point",
-      "title": "Agentic Video Motion Editing with Point Tracks",
-      "url": "http://arxiv.org/abs/2612.17336v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "agentic video motion editing with",
-      "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet ",
-      "score": 65,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-mini-frontier-lab-can-agents-automate-ai",
-      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
-      "url": "http://arxiv.org/abs/2612.17333v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "mini frontier lab can agents",
-      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and",
-      "score": 65,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-physhow-grounding-procedural-knowledge",
-      "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
-      "url": "http://arxiv.org/abs/2612.17324v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "physhow grounding procedural",
-      "summary": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the runni",
-      "score": 65,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-intervened-partial-replay-for-multi-turn",
-      "title": "Intervened partial replay for multi-turn agent trajectory repair",
-      "url": "http://arxiv.org/abs/2612.17271v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "intervened partial replay for multi",
-      "summary": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi",
-      "score": 65,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-fm-pochi-32b-beyond-open-weights-with-a",
-      "title": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
-      "url": "http://arxiv.org/abs/2612.17241v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "fm pochi 32b beyond open weights",
-      "summary": "We present FM-Pochi-32B, a fully open 32B-parameter model built on Olmo-3.1-32B-Think and, to our knowledge, the first fully open language model (releasing not only weights but also training data, code, and intermediate checkpoints) to achieve the equivalent o",
-      "score": 65,
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "trend-ghostwrightghost-os-full-computer-use-for",
-      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
-      "url": "https://github.com/ghostwright/ghost-os",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "ghostwright ghost os",
-      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,690 stars on GitHub).",
-      "score": 58,
-      "publishedAt": "2026-03-23"
-    },
-    {
-      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
-      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
-      "url": "https://github.com/keinsaasforever/better-chatbot",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "keinsaasforever better chatbot",
-      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,197 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-11-06"
+      "id": "trend-command-z-undo-for-ai-agents-on-google",
+      "title": "Command-Z: Undo for AI Agents on Google Cloud",
+      "url": "https://dev.to/googleai/command-z-undo-for-ai-agents-on-google-cloud-8h4",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "command z undo for ai agents on",
+      "summary": "Most cloud infrastructure was built for human users, not AI agents. Why reversibility matters, why database rollback isn't enough, and how per-run undo holds up on Google Cloud.",
+      "score": 59,
+      "publishedAt": "2026-12-14"
     }
   ]
 }
