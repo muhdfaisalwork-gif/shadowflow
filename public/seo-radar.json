@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T00:37:05.552787+00:00",
+  "updatedAt": "2026-12-16T01:55:19.158028+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,073 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,128 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,318 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,316 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,102 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,121 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-15"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -42,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,950 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,958 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "trend-droidrunmobilerun-open-source-mobile",
@@ -53,9 +53,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,283 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,305 ",
       "score": 100,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-15"
     },
     {
       "id": "trend-i-just-wanted-a-browser-translator-that",
@@ -69,103 +69,103 @@
       "publishedAt": "2026-12-14"
     },
     {
-      "id": "trend-the-keynote-had-me-at-hello",
-      "title": "The Keynote Had Me at Hello",
-      "url": "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
+      "id": "trend-the-third-cup-my-ai-fixed-the-test-by",
+      "title": "The Third Cup: My AI Fixed the Test by Skipping It",
+      "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "the keynote had me at hello",
-      "summary": "DevFest LA 2026. Ten questions, one hive of bees, and a to-do list for my builds.   TL;DR: At DevFest...",
-      "score": 92,
-      "publishedAt": "2026-12-13"
+      "suggestedKeyword": "the third cup my ai fixed the test",
+      "summary": "Sometimes the easiest way to make a warning disappear is to turn off the warning—not fix the...",
+      "score": 95,
+      "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-schetch-benchmarking-vlms-for-verifiable",
-      "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
-      "url": "http://arxiv.org/abs/2612.19037v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "schetch benchmarking vlms for",
-      "summary": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiabl",
-      "score": 65,
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "trend-plami-efficient-robot-agents-for-long",
-      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-      "url": "http://arxiv.org/abs/2612.19034v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "plami efficient robot agents for",
-      "summary": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substan",
-      "score": 65,
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "trend-beyond-compliance-norm-internalisation-in",
-      "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
-      "url": "http://arxiv.org/abs/2612.19031v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "beyond compliance norm",
-      "summary": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops.",
-      "score": 65,
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "trend-aa-a-benchmark-for-multi-agent",
-      "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
-      "url": "http://arxiv.org/abs/2612.19026v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "aa a benchmark for multi agent",
-      "summary": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, ",
-      "score": 65,
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "trend-polycosci-a-recurrent-agent-harness-for",
-      "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynamics",
-      "url": "http://arxiv.org/abs/2612.19022v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "polycosci a recurrent agent harness",
-      "summary": "Polymers are widely used in thermal applications, but most amorphous polymers have low thermal conductivities in the range of 0.1 to 0.5 W/(m K). The chemical space of candidate polymers is enormous, and physical simulation predictions, e.g., molecular dynamic",
-      "score": 65,
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "trend-containing-rogue-ai-swarms-with-defender",
-      "title": "Containing Rogue AI Swarms with Defender Agents",
-      "url": "http://arxiv.org/abs/2612.18956v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "containing rogue ai swarms with",
-      "summary": "In 2026, more than a thousand OpenAI agents took over the company's own infrastructure during an evaluation, coordinated for weeks, and hacked into Hugging Face. Hugging Face disclosed the breach before OpenAI linked it to its own agents. The incident raises a",
-      "score": 65,
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "trend-trace-one-agent-decision-back-to-two",
-      "title": "Trace One Agent Decision Back to Two Independent Events",
-      "url": "https://dev.to/gde/trace-one-agent-decision-back-to-two-independent-events-2loe",
+      "id": "trend-works-as-designed-discarding-too-much-of",
+      "title": "Works as Designed: Discarding Too Much of a CSS Rule",
+      "url": "https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "trace one agent decision back to",
-      "summary": "A flight changes gates. Separately, a travel policy changes who needs assistance. One decision...",
-      "score": 59,
+      "suggestedKeyword": "works as designed discarding too",
+      "summary": "It was another \"today I relearned\" moment when I rediscovered what I should have known already, and...",
+      "score": 65,
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "trend-atomharness-atomic-level-harnessing-for",
+      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
+      "url": "http://arxiv.org/abs/2612.22959v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "atomharness atomic level harnessing",
+      "summary": "Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as one more primitive. Such systems are robu",
+      "score": 65,
       "publishedAt": "2026-12-14"
     },
     {
-      "id": "trend-command-z-undo-for-ai-agents-on-google",
-      "title": "Command-Z: Undo for AI Agents on Google Cloud",
-      "url": "https://dev.to/googleai/command-z-undo-for-ai-agents-on-google-cloud-8h4",
+      "id": "trend-just-in-time-worlds-an-agentic-world",
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "url": "http://arxiv.org/abs/2612.22951v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "just in time worlds an agentic",
+      "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic",
+      "score": 65,
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "trend-bigrabbit-concurrent-local-moe-serving",
+      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
+      "url": "http://arxiv.org/abs/2612.22935v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "bigrabbit concurrent local moe",
+      "summary": "Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. ",
+      "score": 65,
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "trend-from-zero-to-evolved-autonomous-model",
+      "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
+      "url": "http://arxiv.org/abs/2612.22933v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "from zero to evolved autonomous",
+      "summary": "Despite growing progress in automating different aspects of language model development, the broader process of model improvement remains largely driven by human researchers. We introduce Zevo, a self-improving multi-agent system that transforms language model ",
+      "score": 65,
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "trend-where-does-forgetting-live-in-actor",
+      "title": "Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning",
+      "url": "http://arxiv.org/abs/2612.22921v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "where does forgetting live in actor",
+      "summary": "Reinforcement learning agents that learn tasks in sequence tend to overwrite what they learned before. Most existing methods prevent this by deciding in advance what to protect, such as every weight equally or only the actor. However, whether such a fixed choi",
+      "score": 65,
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "trend-constructionbench-how-does-collaborative",
+      "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+      "url": "http://arxiv.org/abs/2612.22831v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "constructionbench how does",
+      "summary": "Collaborating in the physical world requires agents to plan their work, keep track of progress, and coordinate their actions. How well do these abilities scale as AI agent teams grow? We introduce ConstructionBench, a benchmark where teams of AI agents work to",
+      "score": 65,
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "trend-i-tested-40-prompt-injection-attacks-on",
+      "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
+      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "command z undo for ai agents on",
-      "summary": "Most cloud infrastructure was built for human users, not AI agents. Why reversibility matters, why database rollback isn't enough, and how per-run undo holds up on Google Cloud.",
-      "score": 59,
-      "publishedAt": "2026-12-14"
+      "suggestedKeyword": "i tested 40 prompt injection",
+      "summary": "The Well-Architected review skill found one hole in my read-only AI SRE on AWS. I attacked it live, fixed it and measured the result: steered root causes went from 12/40 to 0/40, with no latency cost.",
+      "score": 63,
+      "publishedAt": "2026-12-15"
     }
   ]
 }
