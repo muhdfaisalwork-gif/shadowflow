@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T01:55:19.158028+00:00",
+  "updatedAt": "2026-12-16T16:43:02.416842+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,7 +9,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,128 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,160 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-16"
     },
@@ -20,7 +20,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,316 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,322 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-16"
     },
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,121 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,138 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -42,7 +42,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,958 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,961 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-16"
     },
@@ -53,30 +53,41 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,305 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,342 ",
       "score": 100,
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "id": "trend-will-mcp-apps-kill-the-web-lets-find-out",
+      "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+      "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "will mcp apps kill the web lets",
+      "summary": "Will nobody use browsers anymore, with pieces of websites popping up inside our conversations with...",
+      "score": 95,
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "id": "trend-our-ai-classifier-caught-every-malicious",
+      "title": "Our AI Classifier Caught Every Malicious Operator. It Also Caught Every Honest One",
+      "url": "https://dev.to/ayush_singh321/our-ai-classifier-caught-every-malicious-operator-it-also-caught-every-honest-one-41m0",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "our ai classifier caught every",
+      "summary": "For most of the project, the numbers made us happy. Our classifier could look at what an AI agent did...",
+      "score": 81,
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-i-just-wanted-a-browser-translator-that",
-      "title": "I Just Wanted a Browser Translator That Felt Right ☕",
-      "url": "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
+      "id": "trend-i-tested-40-prompt-injection-attacks-on",
+      "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
+      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "i just wanted a browser translator",
-      "summary": "An AI did most of the coding. I brought the ideas, tried each version, and kept asking for one more...",
-      "score": 95,
-      "publishedAt": "2026-12-14"
-    },
-    {
-      "id": "trend-the-third-cup-my-ai-fixed-the-test-by",
-      "title": "The Third Cup: My AI Fixed the Test by Skipping It",
-      "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "the third cup my ai fixed the test",
-      "summary": "Sometimes the easiest way to make a warning disappear is to turn off the warning—not fix the...",
-      "score": 95,
+      "suggestedKeyword": "i tested 40 prompt injection",
+      "summary": "The Well-Architected review skill found one hole in my read-only AI SRE on AWS. I attacked it live, fixed it and measured the result: steered root causes went from 12/40 to 0/40, with no latency cost.",
+      "score": 73,
       "publishedAt": "2026-12-15"
     },
     {
@@ -87,84 +98,73 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "works as designed discarding too",
       "summary": "It was another \"today I relearned\" moment when I rediscovered what I should have known already, and...",
+      "score": 71,
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "trend-resight-agentic-tracking-for-referring",
+      "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+      "url": "http://arxiv.org/abs/2612.25148v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "resight agentic tracking for",
+      "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken associati",
       "score": 65,
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-atomharness-atomic-level-harnessing-for",
-      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
-      "url": "http://arxiv.org/abs/2612.22959v1",
+      "id": "trend-pokebot-physics-ready-digital-twins-from",
+      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+      "url": "http://arxiv.org/abs/2612.25144v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "atomharness atomic level harnessing",
-      "summary": "Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as one more primitive. Such systems are robu",
+      "suggestedKeyword": "pokebot physics ready digital twins",
+      "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot, a cheap and accessible framework which turns human-driven ",
       "score": 65,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-just-in-time-worlds-an-agentic-world",
-      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
-      "url": "http://arxiv.org/abs/2612.22951v1",
+      "id": "trend-roborsibench-benchmarking-recursive-self",
+      "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+      "url": "http://arxiv.org/abs/2612.25122v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "just in time worlds an agentic",
-      "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic",
+      "suggestedKeyword": "roborsibench benchmarking recursive",
+      "summary": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). However, rising success rates on a repeatedly practiced task c",
       "score": 65,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-bigrabbit-concurrent-local-moe-serving",
-      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
-      "url": "http://arxiv.org/abs/2612.22935v1",
+      "id": "trend-cpglm-an-agentic-workflow-for-drafting",
+      "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+      "url": "http://arxiv.org/abs/2612.25099v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "bigrabbit concurrent local moe",
-      "summary": "Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. ",
+      "suggestedKeyword": "cpglm an agentic workflow for",
+      "summary": "Clinical practice guidelines require repeated evidence retrieval, screening, appraisal, synthesis, recommendation formulation, and document preparation. Large language models may reduce drafting burden, but unconstrained generation is poorly suited for guideli",
       "score": 65,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-from-zero-to-evolved-autonomous-model",
-      "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
-      "url": "http://arxiv.org/abs/2612.22933v1",
+      "id": "trend-anchoropt-structured-runtime-optimization",
+      "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+      "url": "http://arxiv.org/abs/2612.25069v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "from zero to evolved autonomous",
-      "summary": "Despite growing progress in automating different aspects of language model development, the broader process of model improvement remains largely driven by human researchers. We introduce Zevo, a self-improving multi-agent system that transforms language model ",
+      "suggestedKeyword": "anchoropt structured runtime",
+      "summary": "Agent harnesses govern consequential runtime decisions around language models, including tool invocation, persistent-state modification, and error recovery. Optimizing these decisions jointly is challenging: intervention placement determines what can be observ",
       "score": 65,
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-where-does-forgetting-live-in-actor",
-      "title": "Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning",
-      "url": "http://arxiv.org/abs/2612.22921v1",
+      "id": "trend-measuring-ai-abilities-to-conceal-and",
+      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "url": "http://arxiv.org/abs/2612.25063v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "where does forgetting live in actor",
-      "summary": "Reinforcement learning agents that learn tasks in sequence tend to overwrite what they learned before. Most existing methods prevent this by deciding in advance what to protect, such as every weight equally or only the actor. However, whether such a fixed choi",
+      "suggestedKeyword": "measuring ai abilities to conceal",
+      "summary": "In this work, we evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task and a side task, while monitors are told only the",
       "score": 65,
-      "publishedAt": "2026-12-14"
-    },
-    {
-      "id": "trend-constructionbench-how-does-collaborative",
-      "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
-      "url": "http://arxiv.org/abs/2612.22831v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "constructionbench how does",
-      "summary": "Collaborating in the physical world requires agents to plan their work, keep track of progress, and coordinate their actions. How well do these abilities scale as AI agent teams grow? We introduce ConstructionBench, a benchmark where teams of AI agents work to",
-      "score": 65,
-      "publishedAt": "2026-12-14"
-    },
-    {
-      "id": "trend-i-tested-40-prompt-injection-attacks-on",
-      "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
-      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "i tested 40 prompt injection",
-      "summary": "The Well-Architected review skill found one hole in my read-only AI SRE on AWS. I attacked it live, fixed it and measured the result: steered root causes went from 12/40 to 0/40, with no latency cost.",
-      "score": 63,
       "publishedAt": "2026-12-15"
     }
   ]
