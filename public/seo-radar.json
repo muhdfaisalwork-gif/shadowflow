@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:43:02.416842+00:00",
+  "updatedAt": "2026-12-17T12:24:46.662392+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,160 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,224 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,322 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,326 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,138 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,155 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -42,7 +42,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,961 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,969 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-16"
     },
@@ -53,9 +53,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,342 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,363 ",
       "score": 100,
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "trend-will-mcp-apps-kill-the-web-lets-find-out",
@@ -69,15 +69,15 @@
       "publishedAt": "2026-12-16"
     },
     {
-      "id": "trend-our-ai-classifier-caught-every-malicious",
-      "title": "Our AI Classifier Caught Every Malicious Operator. It Also Caught Every Honest One",
-      "url": "https://dev.to/ayush_singh321/our-ai-classifier-caught-every-malicious-operator-it-also-caught-every-honest-one-41m0",
+      "id": "trend-the-third-cup-less-is-more",
+      "title": "The Third Cup: Less Is More",
+      "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "our ai classifier caught every",
-      "summary": "For most of the project, the numbers made us happy. Our classifier could look at what an AI agent did...",
-      "score": 81,
-      "publishedAt": "2026-12-15"
+      "suggestedKeyword": "the third cup less is more",
+      "summary": "When Every Fix Adds Another Rule, Perhaps It's Time to Let Something Go.     Lena arrived earlier...",
+      "score": 95,
+      "publishedAt": "2026-12-17"
     },
     {
       "id": "trend-i-tested-40-prompt-injection-attacks-on",
@@ -87,85 +87,85 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "i tested 40 prompt injection",
       "summary": "The Well-Architected review skill found one hole in my read-only AI SRE on AWS. I attacked it live, fixed it and measured the result: steered root causes went from 12/40 to 0/40, with no latency cost.",
-      "score": 73,
+      "score": 95,
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-works-as-designed-discarding-too-much-of",
-      "title": "Works as Designed: Discarding Too Much of a CSS Rule",
-      "url": "https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o",
+      "id": "trend-how-to-make-any-free-chatbot-work-with",
+      "title": "How to Make ANY Free Chatbot Work With Your Multi-File Codebase",
+      "url": "https://dev.to/reptclip/how-to-make-any-free-chatbot-work-with-your-multi-file-codebase-1h5n",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "works as designed discarding too",
-      "summary": "It was another \"today I relearned\" moment when I rediscovered what I should have known already, and...",
+      "suggestedKeyword": "how to make any free chatbot work",
+      "summary": "Every developer using free-tier chatbots runs into the same problem. You open ChatGPT, Claude, or...",
+      "score": 94,
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "id": "trend-i-ask-this-question-1-year-ago-and-still",
+      "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
+      "url": "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "i ask this question 1 year ago and",
+      "summary": "Some considerations after spending a few months keeping my mouth shut and observing the evolution of...",
       "score": 71,
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "trend-resight-agentic-tracking-for-referring",
-      "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
-      "url": "http://arxiv.org/abs/2612.25148v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "resight agentic tracking for",
-      "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken associati",
-      "score": 65,
-      "publishedAt": "2026-12-15"
+      "id": "trend-no-flights-found-or-did-one-search-source",
+      "title": "No Flights Found, or Did One Search Source Never Answer?",
+      "url": "https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "no flights found or did one search",
+      "summary": "Two flight searches produced the same empty array. In one, both catalogs had answered and found...",
+      "score": 66,
+      "publishedAt": "2026-12-16"
     },
     {
-      "id": "trend-pokebot-physics-ready-digital-twins-from",
-      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
-      "url": "http://arxiv.org/abs/2612.25144v1",
+      "id": "trend-mosaic-benchmarking-late-bound-robotic",
+      "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
+      "url": "http://arxiv.org/abs/2612.27226v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "pokebot physics ready digital twins",
-      "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot, a cheap and accessible framework which turns human-driven ",
+      "suggestedKeyword": "mosaic benchmarking late bound",
+      "summary": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receiving its task instruction. In this setting, the current observa",
       "score": 65,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     },
     {
-      "id": "trend-roborsibench-benchmarking-recursive-self",
-      "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
-      "url": "http://arxiv.org/abs/2612.25122v1",
+      "id": "trend-reckless-self-improvement-measuring-if",
+      "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
+      "url": "http://arxiv.org/abs/2612.27214v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "roborsibench benchmarking recursive",
-      "summary": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). However, rising success rates on a repeatedly practiced task c",
+      "suggestedKeyword": "reckless self improvement measuring",
+      "summary": "Frontier AI companies are increasingly using AIs to build AIs, a process known as recursive self-improvement (RSI). RSI is widely viewed as a risky process that could rapidly slip out of control, with catastrophic consequences. As AIs take on more research and",
       "score": 65,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     },
     {
-      "id": "trend-cpglm-an-agentic-workflow-for-drafting",
-      "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
-      "url": "http://arxiv.org/abs/2612.25099v1",
+      "id": "trend-unit-tests-for-circuit-boards-closing-the",
+      "title": "Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design",
+      "url": "http://arxiv.org/abs/2612.27211v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "cpglm an agentic workflow for",
-      "summary": "Clinical practice guidelines require repeated evidence retrieval, screening, appraisal, synthesis, recommendation formulation, and document preparation. Large language models may reduce drafting burden, but unconstrained generation is poorly suited for guideli",
+      "suggestedKeyword": "unit tests for circuit boards",
+      "summary": "AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator's geometry rules, not the limits in each part's datasheet, so violations of those limits surface weeks later on a built boar",
       "score": 65,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     },
     {
-      "id": "trend-anchoropt-structured-runtime-optimization",
-      "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
-      "url": "http://arxiv.org/abs/2612.25069v1",
+      "id": "trend-prior-beliefs-about-causal-structure-on",
+      "title": "Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability",
+      "url": "http://arxiv.org/abs/2612.27143v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "anchoropt structured runtime",
-      "summary": "Agent harnesses govern consequential runtime decisions around language models, including tool invocation, persistent-state modification, and error recovery. Optimizing these decisions jointly is challenging: intervention placement determines what can be observ",
+      "suggestedKeyword": "prior beliefs about causal",
+      "summary": "In Bayesian nonparametric inference, an agent may choose a prior over causal graphs on the grounds of symmetry and full support without having considered what probabilities she wishes to assign to particular causal claims. To what extent are these probabilitie",
       "score": 65,
-      "publishedAt": "2026-12-15"
-    },
-    {
-      "id": "trend-measuring-ai-abilities-to-conceal-and",
-      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-      "url": "http://arxiv.org/abs/2612.25063v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "measuring ai abilities to conceal",
-      "summary": "In this work, we evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task and a side task, while monitors are told only the",
-      "score": 65,
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-16"
     }
   ]
 }
