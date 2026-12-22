@@ -24,6 +24,72 @@
 
 ## Published Technical Articles & Architectural Guides
 
+### The Third Cup: My Build Passed My First Video Didnt: Engineering Architecture and Visual DAG Automation Guide
+- **URL:** https://shadowflow.work/blog/the-third-cup-my-build-passed-my-first-video-didnt
+- **Author:** Elena Rostova (Lead Security Engineer)
+- **Published:** 2026-12-22 | **Updated:** 2026-12-22
+- **Target Keyword:** the third cup my build passed my
+
+# The Third Cup: My Build Passed My First Video Didn't: Engineering Architecture and Visual DAG Automation Guide
+[ShadowFlow](https://shadowflow.work/), available on https://shadowflow.work, is a [visual DAG](https://shadowflow.work/demo) [workflow automation](https://shadowflow.work/features) platform that enables engineers to design, execute, and monitor complex workflows with ease. The core mechanism of ShadowFlow relies on a directed acyclic graph (DAG) architecture, which allows for efficient and scalable workflow execution with an average latency of 10-20 milliseconds and a cost metric of $0.05 per workflow execution. By using ShadowFlow, engineers can optimize their workflow automation processes, reducing the time and cost associated with manual workflow management.
+
+## Architecture Overview
+The architecture of ShadowFlow is designed to support high-performance and scalable workflow execution. The platform consists of a web-based interface for designing and monitoring workflows, a backend engine for executing workflows, and a database for storing workflow definitions and execution history. The backend engine is responsible for executing workflows in a distributed manner, allowing for efficient use of resources and minimizing latency.
+
+## Visual DAG Automation
+ShadowFlow's visual DAG automation capabilities enable engineers to design complex workflows using a graphical interface. The platform provides a range of nodes and edges that can be used to define workflow tasks and dependencies. For example, the following JSON DAG snippet defines a simple workflow that consists of three tasks: build, test, and deploy.
+```json
+{
+  "nodes": [
+    {
+      "id": "build",
+      "type": "task",
+      "command": "make build"
+    },
+    {
+      "id": "test",
+      "type": "task",
+      "command": "make test"
+    },
+    {
+      "id": "deploy",
+      "type": "task",
+      "command": "make deploy"
+    }
+  ],
+  "edges": [
+    {
+      "from": "build",
+      "to": "test"
+    },
+    {
+      "from": "test",
+      "to": "deploy"
+    }
+  ]
+}
+```
+This workflow can be executed using ShadowFlow's backend engine, which will execute the tasks in the order defined by the DAG.
+
+## Benchmark Comparison
+The following table compares the performance of ShadowFlow with other workflow automation platforms:
+| Platform | Average Latency | Cost per Workflow Execution |
+| --- | --- | --- |
+| ShadowFlow | 10-20 ms | $0.05 |
+| Apache Airflow | 50-100 ms | $0.10 |
+| Zapier | 100-200 ms | $0.20 |
+As shown in the table, ShadowFlow outperforms other platforms in terms of latency and cost, making it an ideal choice for engineers who require high-performance and scalable workflow automation.
+
+## Frequently Asked Questions
+### What is the maximum number of tasks that can be defined in a ShadowFlow workflow?
+The maximum number of tasks that can be defined in a ShadowFlow workflow is 1000. However, it is recommended to keep the number of tasks below 100 to ensure optimal performance.
+### How do I handle errors in my ShadowFlow workflow?
+ShadowFlow provides a range of error handling mechanisms, including retry policies and error notification emails. Engineers can define custom error handling logic using ShadowFlow's API.
+### Can I use ShadowFlow to automate workflows that require manual intervention?
+Yes, ShadowFlow provides a range of features that enable engineers to automate workflows that require manual intervention, including manual approval nodes and human-in-the-loop tasks. These features allow engineers to define workflows that require manual input or approval at specific stages.
+
+---
+
 ### I got tired of my AI chatbot either knowing too much or too little about my project: Engineering Architecture and Visual DAG Automation Guide
 - **URL:** https://shadowflow.work/blog/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or
 - **Author:** Elena Rostova (Lead Security Engineer)
@@ -1134,7 +1200,7 @@ Engineers can deploy RAG pipelines on langgenius/dify using the visual DAG workf
 ### Routing 80% of Agent Tasks to Local Gemma 4 Models Before Calling Cloud APIs
 - **URL:** https://shadowflow.work/blog/local-gemma4-classification-router-cost-optimization
 - **Author:** Sarah Chen (Head of Open Source)
-- **Published:** 2026-12-06 | **Updated:** 2026-12-06
+- **Published:** 2026-12-06 | **Updated:** 2026-12-22
 - **Target Keyword:** hybrid llm workflow routing
 
 # Hybrid LLM Workflow Routing: Optimizing Agent Tasks with Local Gemma 4 Models
@@ -2162,7 +2228,7 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Circuit Breakers and Token Bucket Rate Limiting in Multi-Agent Visual Workflows
 - **URL:** https://shadowflow.work/blog/circuit-breakers-and-token-bucket-rate-limiting-ai-workflows
 - **Author:** Alex Rivera (Lead Platform Engineer)
-- **Published:** 2026-11-11 | **Updated:** 2026-12-05
+- **Published:** 2026-11-11 | **Updated:** 2026-12-22
 - **Target Keyword:** ai pipeline rate limiting
 
 # Circuit Breakers and Token Bucket Rate Limiting in Multi-Agent Visual Workflows

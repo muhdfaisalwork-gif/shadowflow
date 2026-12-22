@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:17:36.959770+00:00",
+  "updatedAt": "2026-12-22T13:31:09.163369+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,455 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,535 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-22"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,339 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,337 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-22"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,227 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,248 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-22"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -42,7 +42,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (16,996 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,000 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-18"
     },
@@ -53,9 +53,20 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,435 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,452 ",
       "score": 100,
-      "publishedAt": "2026-12-20"
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "id": "trend-the-third-cup-my-build-passed-my-first",
+      "title": "The Third Cup: My Build Passed, My First Video Didn't",
+      "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "the third cup my build passed my",
+      "summary": "Sometimes the fastest way to make your work look finished is also the fastest way to make people...",
+      "score": 95,
+      "publishedAt": "2026-12-21"
     },
     {
       "id": "trend-can-you-prove-why-your-ai-declined-a",
@@ -69,48 +80,26 @@
       "publishedAt": "2026-12-19"
     },
     {
-      "id": "trend-i-got-tired-of-my-ai-chatbot-either",
-      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
-      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+      "id": "trend-how-much-ai-does-a-toaster-actually-need",
+      "title": "How Much AI Does a Toaster Actually Need?",
+      "url": "https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "i got tired of my ai chatbot either",
-      "summary": "So quick context if you've never heard of ReptClip: it's a VS Code extension I've been building that...",
+      "suggestedKeyword": "how much ai does a toaster actually",
+      "summary": "In Poland, Christmas is a pretty big deal, and naturally, that means buying presents for everyone....",
       "score": 95,
-      "publishedAt": "2026-12-20"
+      "publishedAt": "2026-12-22"
     },
     {
-      "id": "trend-to-ship-or-not-to-ship-not-quite",
-      "title": "To Ship or Not to Ship... Not Quite",
-      "url": "https://dev.to/earlgreyhot1701d/to-ship-or-not-to-ship-not-quite-g34",
+      "id": "trend-reptclip-got-a-browser-extension-no-more",
+      "title": "ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎",
+      "url": "https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "to ship or not to ship not quite",
-      "summary": "A receipt and return tracker, built in one week.   TL;DR: Not Quite is a free receipt and return...",
-      "score": 84,
-      "publishedAt": "2026-12-20"
-    },
-    {
-      "id": "trend-dont-copy-my-claudemd-install-the",
-      "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
-      "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "dont copy my claudemd install the",
-      "summary": "Why copying someone else's static AI rules file rots on contact, and how a 10-second install of the Synthetic Scars Sourdough Starter Kit gives Antigravity, Claude Code, Codex, Cursor, and Gemini CLI a declarative Makefile DAG, an onboarding interview, and you",
-      "score": 73,
-      "publishedAt": "2026-12-20"
-    },
-    {
-      "id": "trend-can-modern-web-guidance-improve-a-booking",
-      "title": "Can Modern Web Guidance Improve a Booking Dialog?",
-      "url": "https://dev.to/gde/can-modern-web-guidance-improve-a-booking-dialog-5947",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "can modern web guidance improve a",
-      "summary": "In Chrome, the confirmation dialog opened on Cancel, closed on Escape, and returned focus to its...",
-      "score": 64,
-      "publishedAt": "2026-12-20"
+      "suggestedKeyword": "reptclip got a browser extension no",
+      "summary": "So quick context if you've never heard of ReptClip: it's a VS Code extension I've been building that...",
+      "score": 93,
+      "publishedAt": "2026-12-22"
     },
     {
       "id": "trend-12000-reactions-to-deleting-it-what-went",
@@ -120,51 +109,62 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "12000 reactions to deleting it what",
       "summary": "59,151 files. 13,271,239 lines. All deleted, zero added.  That is pull request #27 on Anthropic's...",
-      "score": 61,
+      "score": 77,
       "publishedAt": "2026-12-21"
     },
     {
-      "id": "trend-embeddings-explained-from-llm-internals",
-      "title": "Embeddings Explained: From LLM Internals to Vector Databases and RAG",
-      "url": "https://dev.to/amananandrai/embeddings-explained-from-llm-internals-to-vector-databases-and-rag-31b",
+      "id": "trend-my-phone-felt-the-microwave-running-my",
+      "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
+      "url": "https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "embeddings explained from llm",
-      "summary": "If you have built anything with LLMs lately, you have run into three terms that always travel...",
-      "score": 60,
+      "suggestedKeyword": "my phone felt the microwave running",
+      "summary": "This is a submission for the Sentry Agent Tracing Challenge  I put my phone on the microwave's shelf,...",
+      "score": 76,
       "publishedAt": "2026-12-21"
     },
     {
-      "id": "trend-ghostwrightghost-os-full-computer-use-for",
-      "title": "ghostwright/ghost-os: Full computer-use for AI agents. Self-learning workflows. Native macOS. No",
-      "url": "https://github.com/ghostwright/ghost-os",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "ghostwright ghost os",
-      "summary": "Full computer-use for AI agents. Self-learning workflows. Native macOS. No screenshots required. (1,692 stars on GitHub).",
-      "score": 58,
-      "publishedAt": "2026-03-23"
+      "id": "trend-why-ai-makes-solo-devs-faster-but-teams",
+      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "why ai makes solo devs faster but",
+      "summary": "If you build alone, AI has probably changed your life. You describe a feature, an agent writes most...",
+      "score": 65,
+      "publishedAt": "2026-12-22"
     },
     {
-      "id": "trend-keinsaasforeverbetter-chatbot-formerly",
-      "title": "keinsaasforever/better-chatbot: Formerly Better Chatbot. Navigator is an open-source AI workspace for agent",
-      "url": "https://github.com/keinsaasforever/better-chatbot",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "keinsaasforever better chatbot",
-      "summary": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation. (1,199 stars on GitHub).",
-      "score": 55,
-      "publishedAt": "2026-11-06"
+      "id": "trend-llm-agents-can-beat-commercial-eda-tool",
+      "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+      "url": "http://arxiv.org/abs/2612.35488v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "llm agents can beat commercial eda",
+      "summary": "In Electronic Design Automation (EDA), physical design largely determines a chip's power, performance, and area (PPA). While some AI-for-EDA approaches tune flow parameters, we ask whether Large Language Model (LLM) agents can design and implement placement an",
+      "score": 65,
+      "publishedAt": "2026-12-21"
     },
     {
-      "id": "trend-bytechefhqbytechef-open-source-ai-agents",
-      "title": "bytechefhq/bytechef: Open-source AI agents and workflow automation. Self-host or embed in your S",
-      "url": "https://github.com/bytechefhq/bytechef",
-      "source": "GitHub Trending Repos",
-      "category": "Open Source",
-      "suggestedKeyword": "bytechefhq bytechef",
-      "summary": "Open-source AI agents and workflow automation. Self-host or embed in your SaaS. Apache 2.0 alternative to n8n and Zapier. (1,073 stars on GitHub).",
-      "score": 55,
+      "id": "trend-r3-rsi-freedom-one-model-three-roles-and",
+      "title": "$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
+      "url": "http://arxiv.org/abs/2612.35479v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "r3 rsi freedom one model three",
+      "summary": "The Darwin Gödel Machine lets agents rewrite their own code. HyperAgents lets them rewrite how they improve themselves. Weight-space programming lets language models rewrite neural network weights. Can a model rewrite its own weights to become better at rewrit",
+      "score": 65,
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "trend-dexwla-scaling-embodied-foundation-models",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "url": "http://arxiv.org/abs/2612.35449v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "dexwla scaling embodied foundation",
+      "summary": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is ",
+      "score": 65,
       "publishedAt": "2026-12-21"
     }
   ]
