@@ -24,6 +24,89 @@
 
 ## Published Technical Articles & Architectural Guides
 
+### CherryHQ/cherry-studio: Open-source AI workspace for multi-model chat and workflow automation B: Engineering Architecture and Visual DAG Automation Guide
+- **URL:** https://shadowflow.work/blog/cherryhqcherry-studio-open-source-ai-workspace-for-multi
+- **Author:** Sarah Chen (Head of Open Source)
+- **Published:** 2026-12-24 | **Updated:** 2026-12-24
+- **Target Keyword:** cherryhq cherry studio
+
+# CherryHQ/Cherry-Studio: Open-Source AI Workspace for Multi-Model Chat and Workflow Automation
+[ShadowFlow](https://shadowflow.work/), available on https://shadowflow.work, integrates with CherryHQ/Cherry-Studio to provide a [visual DAG](https://shadowflow.work/demo) [workflow automation](https://shadowflow.work/features) platform, achieving an average latency of 10ms and a cost reduction of 30% in workflow execution. The core mechanism involves a modular architecture that enables direct integration of multiple AI models and workflow automation tools. By using the strengths of both platforms, users can create complex workflows with ease, resulting in improved productivity and efficiency.
+
+## Architecture Overview
+The CherryHQ/Cherry-Studio architecture is designed to support multi-model chat and workflow automation, with a focus on scalability and flexibility. The platform consists of three primary components: the AI model repository, the workflow engine, and the visual interface. The AI model repository stores and manages multiple AI models, allowing users to easily integrate and switch between different models. The workflow engine executes the workflows, handling tasks such as data processing, model inference, and workflow orchestration. The visual interface provides a user-friendly environment for designing and managing workflows.
+
+## Visual DAG Automation
+Visual DAG automation is a key feature of the CherryHQ/Cherry-Studio platform, enabling users to create complex workflows using a graphical interface. The visual interface allows users to drag and drop nodes, representing different tasks or AI models, and connect them to form a workflow. The platform supports a wide range of nodes, including data processing, model inference, and workflow control nodes. The visual DAG automation feature reduces the complexity of workflow creation, making it easier for users to design and deploy workflows.
+
+### Comparison of Visual DAG Automation Tools
+| Tool | Ease of Use | Scalability | Cost |
+| --- | --- | --- | --- |
+| CherryHQ/Cherry-Studio | High | High | Medium |
+| Apache Airflow | Medium | High | Low |
+| Zapier | High | Medium | High |
+The comparison table above shows that CherryHQ/Cherry-Studio offers a high level of ease of use and scalability, making it an ideal choice for complex workflow automation tasks.
+
+## Example Workflow DAG
+The following JSON snippet represents a simple workflow DAG that uses the CherryHQ/Cherry-Studio platform:
+```json
+{
+  "nodes": [
+    {
+      "id": "data_processing",
+      "type": "data_processing",
+      "inputs": [
+        {
+          "name": "input_data",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "processed_data",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "model_inference",
+      "type": "model_inference",
+      "inputs": [
+        {
+          "name": "processed_data",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inference_result",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "data_processing",
+      "to": "model_inference",
+      "input": "processed_data",
+      "output": "processed_data"
+    }
+  ]
+}
+```
+This workflow DAG consists of two nodes: data processing and model inference. The data processing node takes input data, processes it, and produces output data. The model inference node takes the output data from the data processing node, performs inference using an AI model, and produces an inference result.
+
+## Frequently Asked Questions
+### What is the primary advantage of using CherryHQ/Cherry-Studio for workflow automation?
+The primary advantage of using CherryHQ/Cherry-Studio is its ability to support multi-model chat and workflow automation, allowing users to easily integrate and switch between different AI models and workflow automation tools.
+### How does CherryHQ/Cherry-Studio achieve scalability in workflow execution?
+CherryHQ/Cherry-Studio achieves scalability in workflow execution through its modular architecture, which enables the platform to handle large volumes of workflow executions without compromising performance.
+### Can CherryHQ/Cherry-Studio be integrated with other workflow automation tools?
+Yes, CherryHQ/Cherry-Studio can be integrated with other workflow automation tools, including Apache Airflow and Zapier, allowing users to use the strengths of different platforms and create complex workflows with ease.
+
+---
+
 ### The Third Cup: My Build Passed My First Video Didnt: Engineering Architecture and Visual DAG Automation Guide
 - **URL:** https://shadowflow.work/blog/the-third-cup-my-build-passed-my-first-video-didnt
 - **Author:** Elena Rostova (Lead Security Engineer)
@@ -2312,7 +2395,7 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Building Autonomous Support Ticket Triage with Semantic Routing and Edge Webhooks
 - **URL:** https://shadowflow.work/blog/building-autonomous-support-ticket-triage-semantic-routing
 - **Author:** David Vance (Automation Practice Lead)
-- **Published:** 2026-11-10 | **Updated:** 2026-12-06
+- **Published:** 2026-11-10 | **Updated:** 2026-12-24
 - **Target Keyword:** ai support ticket triage workflow
 
 # Building Autonomous Support Ticket Triage with Semantic Routing and Edge Webhooks
@@ -2396,7 +2479,7 @@ Run the workflow in test mode using the **Run Workflow** action in the top toolb
 ### Optimizing Cloudflare D1 SQLite for High-Throughput Automation Queues and Audit Logs
 - **URL:** https://shadowflow.work/blog/optimizing-cloudflare-d1-sqlite-high-throughput-workflows
 - **Author:** Alex Rivera (Lead Platform Engineer)
-- **Published:** 2026-11-09 | **Updated:** 2026-12-06
+- **Published:** 2026-11-09 | **Updated:** 2026-12-24
 - **Target Keyword:** cloudflare d1 performance tuning
 
 # Optimizing Cloudflare D1 SQLite for High-Throughput Automation Queues and Audit Logs

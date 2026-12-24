@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:31:09.163369+00:00",
+  "updatedAt": "2026-12-24T13:16:08.725834+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,20 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,535 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,647 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "trend-cherryhqcherry-studio-open-source-ai",
+      "title": "CherryHQ/cherry-studio: Open-source AI workspace for multi-model chat and workflow automation. Buil",
+      "url": "https://github.com/CherryHQ/cherry-studio",
+      "source": "GitHub Trending Repos",
+      "category": "Open Source",
+      "suggestedKeyword": "cherryhq cherry studio",
+      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,770 stars on GitHub).",
+      "score": 100,
+      "publishedAt": "2026-12-24"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -20,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,337 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,365 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-24"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -31,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,248 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,277 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-24"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -42,9 +53,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,000 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,012 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-23"
     },
     {
       "id": "trend-droidrunmobilerun-open-source-mobile",
@@ -53,119 +64,108 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,452 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,479 ",
       "score": 100,
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-23"
     },
     {
-      "id": "trend-the-third-cup-my-build-passed-my-first",
-      "title": "The Third Cup: My Build Passed, My First Video Didn't",
-      "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
+      "id": "trend-i-gave-an-ai-agent-delete-rights-in-my",
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "the third cup my build passed my",
-      "summary": "Sometimes the fastest way to make your work look finished is also the fastest way to make people...",
-      "score": 95,
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "trend-can-you-prove-why-your-ai-declined-a",
-      "title": "Can you prove why your AI declined a customer?",
-      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "can you prove why your ai declined",
-      "summary": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
-      "score": 95,
-      "publishedAt": "2026-12-19"
-    },
-    {
-      "id": "trend-how-much-ai-does-a-toaster-actually-need",
-      "title": "How Much AI Does a Toaster Actually Need?",
-      "url": "https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "how much ai does a toaster actually",
-      "summary": "In Poland, Christmas is a pretty big deal, and naturally, that means buying presents for everyone....",
+      "suggestedKeyword": "i gave an ai agent delete rights in",
+      "summary": "An AWS cleanup agent on Amazon Nova Pro and Strands, traced with Sentry from model call to EC2 API and checked against CloudTrail.",
       "score": 95,
       "publishedAt": "2026-12-22"
     },
     {
-      "id": "trend-reptclip-got-a-browser-extension-no-more",
-      "title": "ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎",
-      "url": "https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib",
+      "id": "trend-a-gitmas-carol-a-holiday-gift-for-devs",
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "reptclip got a browser extension no",
-      "summary": "So quick context if you've never heard of ReptClip: it's a VS Code extension I've been building that...",
-      "score": 93,
+      "suggestedKeyword": "a gitmas carol a holiday gift for",
+      "summary": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
+      "score": 90,
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "trend-three-years-of-trust-in-an-imperfect",
+      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "three years of trust in an",
+      "summary": "Three years of trust in a working relationship between an imperfect human and AI.   Just the...",
+      "score": 84,
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "trend-your-ai-gift-agent-trusts-the-product",
+      "title": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability.",
+      "url": "https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "your ai gift agent trusts the",
+      "summary": "A hidden div, a 24-line test, and the trust boundary I forgot to build between product data and my agent's instructions.",
+      "score": 79,
       "publishedAt": "2026-12-22"
     },
     {
-      "id": "trend-12000-reactions-to-deleting-it-what-went",
-      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
-      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "12000 reactions to deleting it what",
-      "summary": "59,151 files. 13,271,239 lines. All deleted, zero added.  That is pull request #27 on Anthropic's...",
-      "score": 77,
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "trend-my-phone-felt-the-microwave-running-my",
-      "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
-      "url": "https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "my phone felt the microwave running",
-      "summary": "This is a submission for the Sentry Agent Tracing Challenge  I put my phone on the microwave's shelf,...",
-      "score": 76,
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "trend-why-ai-makes-solo-devs-faster-but-teams",
-      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
-      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "why ai makes solo devs faster but",
-      "summary": "If you build alone, AI has probably changed your life. You describe a feature, an agent writes most...",
-      "score": 65,
-      "publishedAt": "2026-12-22"
-    },
-    {
-      "id": "trend-llm-agents-can-beat-commercial-eda-tool",
-      "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
-      "url": "http://arxiv.org/abs/2612.35488v1",
+      "id": "trend-busy-agents-act-like-humans-embedding",
+      "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+      "url": "http://arxiv.org/abs/2612.39769v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "llm agents can beat commercial eda",
-      "summary": "In Electronic Design Automation (EDA), physical design largely determines a chip's power, performance, and area (PPA). While some AI-for-EDA approaches tune flow parameters, we ask whether Large Language Model (LLM) agents can design and implement placement an",
+      "suggestedKeyword": "busy agents act like humans",
+      "summary": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real ",
       "score": 65,
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-23"
     },
     {
-      "id": "trend-r3-rsi-freedom-one-model-three-roles-and",
-      "title": "$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
-      "url": "http://arxiv.org/abs/2612.35479v1",
+      "id": "trend-helpful-to-the-user-harmless-to-others-a",
+      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+      "url": "http://arxiv.org/abs/2612.39754v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "r3 rsi freedom one model three",
-      "summary": "The Darwin Gödel Machine lets agents rewrite their own code. HyperAgents lets them rewrite how they improve themselves. Weight-space programming lets language models rewrite neural network weights. Can a model rewrite its own weights to become better at rewrit",
+      "suggestedKeyword": "helpful to the user harmless to",
+      "summary": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with no",
       "score": 65,
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-23"
     },
     {
-      "id": "trend-dexwla-scaling-embodied-foundation-models",
-      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
-      "url": "http://arxiv.org/abs/2612.35449v1",
+      "id": "trend-new-record-variational-energy-certificate",
+      "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+      "url": "http://arxiv.org/abs/2612.39749v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "dexwla scaling embodied foundation",
-      "summary": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is ",
+      "suggestedKeyword": "new record variational energy",
+      "summary": "We asked two teams of AI agents to tighten the ground-state energy bound for the 76-orbital model of nitrogenase's iron-molybdenum cofactor (FeMoCo). Although the exact energy is unknown, each trial wavefunction gives a verifiable upper bound. One team discove",
       "score": 65,
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "trend-belief-in-hand-purely-tactile-object",
+      "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+      "url": "http://arxiv.org/abs/2612.39744v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "belief in hand purely tactile",
+      "summary": "We study purely tactile, goal-conditioned in-hand reorientation: a multi-fingered robotic hand manipulates an object to a desired goal pose using only joint position and torque measurements, without vision. Unlike prior work, we give the agent no information a",
+      "score": 65,
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "trend-the-harness-one-agent-harness-for",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "url": "http://arxiv.org/abs/2612.39739v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "the harness one agent harness for",
+      "summary": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are",
+      "score": 65,
+      "publishedAt": "2026-12-23"
     }
   ]
 }
