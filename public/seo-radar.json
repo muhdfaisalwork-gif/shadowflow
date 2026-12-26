@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:05:09.704180+00:00",
+  "updatedAt": "2026-12-26T12:28:10.405133+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,699 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,733 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-26"
     },
     {
       "id": "trend-cherryhqcherry-studio-open-source-ai",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "cherryhq cherry studio",
-      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,801 stars on GitHub).",
+      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,826 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-26"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,369 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,372 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-26"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -42,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,300 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,315 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-26"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -53,7 +53,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,014 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,015 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-23"
     },
@@ -64,9 +64,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,487 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,497 ",
       "score": 100,
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-26"
     },
     {
       "id": "trend-my-account-got-suspended-because-of-my",
@@ -75,42 +75,9 @@
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
       "suggestedKeyword": "my account got suspended because of",
-      "summary": "I wasn't serious yesterday. But it happened again today.  I had built a small VS Code extension...",
+      "summary": "I wasn't serious yesterday. But it happened again today. 🤯  I had built a small VS Code extension...",
       "score": 95,
       "publishedAt": "2026-12-24"
-    },
-    {
-      "id": "trend-three-years-of-trust-in-an-imperfect",
-      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
-      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "three years of trust in an",
-      "summary": "Three years of trust in a working relationship between an imperfect human and AI.   Just the...",
-      "score": 95,
-      "publishedAt": "2026-12-24"
-    },
-    {
-      "id": "trend-a-gitmas-carol-a-holiday-gift-for-devs",
-      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "a gitmas carol a holiday gift for",
-      "summary": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
-      "score": 95,
-      "publishedAt": "2026-12-24"
-    },
-    {
-      "id": "trend-free-coffee-for-anyone-who-doesnt-ask",
-      "title": "Free Coffee for Anyone Who Doesn't Ask",
-      "url": "https://dev.to/shubhradev/free-coffee-for-anyone-who-doesnt-ask-2d1e",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "free coffee for anyone who doesnt",
-      "summary": "At 9 PM on Christmas Eve, Dennis had a window seat, total confidence and no coffee. The confidence...",
-      "score": 75,
-      "publishedAt": "2026-12-25"
     },
     {
       "id": "trend-replying-to-a-comment-is-much-harder-now",
@@ -120,7 +87,29 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "replying to a comment is much",
       "summary": "Previously, replying to a comment was just:   Read the comment Write the reply Press...",
-      "score": 74,
+      "score": 95,
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "id": "trend-free-coffee-for-anyone-who-doesnt-ask",
+      "title": "Free Coffee for Anyone Who Doesn't Ask",
+      "url": "https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "free coffee for anyone who doesnt",
+      "summary": "At 9 PM on Christmas Eve, Dennis had a window seat, total confidence and no coffee. The confidence...",
+      "score": 94,
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "id": "trend-it-looks-like-a-game-but-its-an",
+      "title": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards",
+      "url": "https://dev.to/thethirdcup/it-looks-like-a-game-but-its-an-experiment-interviewing-my-playing-cards-26ff",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "it looks like a game but its an",
+      "summary": "Wishing you all a blessed Christmas! 🎄  I went to the trouble of over-explaining Singularity News...",
+      "score": 86,
       "publishedAt": "2026-12-25"
     },
     {
@@ -164,6 +153,17 @@
       "category": "Models & Reasoning",
       "suggestedKeyword": "memory in the last place stored",
       "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every r",
+      "score": 65,
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "trend-cross-carrier-composition-attacks-a-novel",
+      "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+      "url": "http://arxiv.org/abs/2612.41397v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "cross carrier composition attacks a",
+      "summary": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal",
       "score": 65,
       "publishedAt": "2026-12-24"
     }
