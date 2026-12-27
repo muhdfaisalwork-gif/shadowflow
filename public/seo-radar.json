@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:28:10.405133+00:00",
+  "updatedAt": "2026-12-27T12:41:49.871294+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,733 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,803 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-26"
+      "publishedAt": "2026-12-27"
     },
     {
       "id": "trend-cherryhqcherry-studio-open-source-ai",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "cherryhq cherry studio",
-      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,826 stars on GitHub).",
+      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,853 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-26"
+      "publishedAt": "2026-12-27"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,372 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,380 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-26"
+      "publishedAt": "2026-12-27"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -42,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,315 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,329 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-26"
+      "publishedAt": "2026-12-27"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -53,7 +53,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,015 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,022 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-23"
     },
@@ -64,42 +64,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,497 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,513 ",
       "score": 100,
       "publishedAt": "2026-12-26"
-    },
-    {
-      "id": "trend-my-account-got-suspended-because-of-my",
-      "title": "My account got suspended, because of my own tool 😢",
-      "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "my account got suspended because of",
-      "summary": "I wasn't serious yesterday. But it happened again today. 🤯  I had built a small VS Code extension...",
-      "score": 95,
-      "publishedAt": "2026-12-24"
-    },
-    {
-      "id": "trend-replying-to-a-comment-is-much-harder-now",
-      "title": "Replying to a comment is much harder now 😖",
-      "url": "https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "replying to a comment is much",
-      "summary": "Previously, replying to a comment was just:   Read the comment Write the reply Press...",
-      "score": 95,
-      "publishedAt": "2026-12-25"
-    },
-    {
-      "id": "trend-free-coffee-for-anyone-who-doesnt-ask",
-      "title": "Free Coffee for Anyone Who Doesn't Ask",
-      "url": "https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "free coffee for anyone who doesnt",
-      "summary": "At 9 PM on Christmas Eve, Dennis had a window seat, total confidence and no coffee. The confidence...",
-      "score": 94,
-      "publishedAt": "2026-12-25"
     },
     {
       "id": "trend-it-looks-like-a-game-but-its-an",
@@ -109,8 +76,41 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "it looks like a game but its an",
       "summary": "Wishing you all a blessed Christmas! 🎄  I went to the trouble of over-explaining Singularity News...",
-      "score": 86,
+      "score": 91,
       "publishedAt": "2026-12-25"
+    },
+    {
+      "id": "trend-pixels-are-tokens-my-ai-tutor-got-every",
+      "title": "Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens",
+      "url": "https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "pixels are tokens my ai tutor got",
+      "summary": "This is a submission for the Sentry Agent Tracing Challenge  A phone photo of one homework page costs...",
+      "score": 85,
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "id": "trend-did-google-delete-a-post-because-of-my",
+      "title": "Did Google Delete a Post Because Of My Comment? That's Kinda Lame, Tho!",
+      "url": "https://dev.to/wiseai/did-google-delete-a-post-because-of-my-comment-thats-kinda-lame-tho-6nj",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "did google delete a post because of",
+      "summary": "Hey everyone 👋,  Today's post is a little different, but it still falls into the category of my...",
+      "score": 68,
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "id": "trend-my-ai-wrote-a-tutorial-i-trashed-it-and",
+      "title": "My AI Wrote a Tutorial. I Trashed It and Started Over.",
+      "url": "https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "my ai wrote a tutorial i trashed it",
+      "summary": "A while back, I made an embedded C tutorial with AI. It came together fast, and on a first skim it...",
+      "score": 66,
+      "publishedAt": "2026-12-27"
     },
     {
       "id": "trend-rua-r1-scaling-reinforcement-learning",
