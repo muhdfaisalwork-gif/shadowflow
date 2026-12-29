@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:38:15.031115+00:00",
+  "updatedAt": "2026-12-29T14:35:11.322752+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,877 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,937 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-cherryhqcherry-studio-open-source-ai",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "cherryhq cherry studio",
-      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,893 stars on GitHub).",
+      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,940 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,386 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,393 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -42,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,354 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,373 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -53,7 +53,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,030 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,039 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-23"
     },
@@ -64,9 +64,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,537 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,557 ",
       "score": 100,
-      "publishedAt": "2026-12-26"
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-over-400-comments-fixed-my-ai-audit-record",
@@ -80,26 +80,15 @@
       "publishedAt": "2026-12-27"
     },
     {
-      "id": "trend-my-ai-wrote-a-tutorial-i-trashed-it-and",
-      "title": "My AI Wrote a Tutorial. I Trashed It and Started Over.",
-      "url": "https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48",
+      "id": "trend-dev-gave-me-a-one-year-badge-i-made-some",
+      "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
+      "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "my ai wrote a tutorial i trashed it",
-      "summary": "A while back, I made an embedded C tutorial with AI. It came together fast, and on a first skim it...",
+      "suggestedKeyword": "dev gave me a one year badge i made",
+      "summary": "A thank you to the people in my comments, and to DEV for creating this space. Also, one bot.   TL;DR:...",
       "score": 95,
-      "publishedAt": "2026-12-27"
-    },
-    {
-      "id": "trend-pixels-are-tokens-my-ai-tutor-got-every",
-      "title": "Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens",
-      "url": "https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "pixels are tokens my ai tutor got",
-      "summary": "This is a submission for the Sentry Agent Tracing Challenge  A phone photo of one homework page costs...",
-      "score": 91,
-      "publishedAt": "2026-12-26"
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-arjuna-vs-karna-claude-fable-52-meets-gpt",
@@ -109,63 +98,74 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "arjuna vs karna claude fable 52",
       "summary": "AI: MAHABHARAT            ⚔️ Arjuna vs Karna: Claude Fable 5.2 meets GPT-6.3...",
-      "score": 74,
+      "score": 80,
       "publishedAt": "2026-12-28"
     },
     {
-      "id": "trend-rua-r1-scaling-reinforcement-learning",
-      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
-      "url": "http://arxiv.org/abs/2612.41437v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "rua r1 scaling reinforcement",
-      "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; traini",
-      "score": 65,
-      "publishedAt": "2026-12-24"
+      "id": "trend-my-agent-scored-all-10-jobs-then",
+      "title": "My agent scored all 10 jobs, then submitted an empty list. The status said success.",
+      "url": "https://dev.to/kidkender/my-agent-scored-all-10-jobs-then-submitted-an-empty-list-the-status-said-success-3al7",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "my agent scored all 10 jobs then",
+      "summary": "I have a small agent that scores freelance jobs for me. I send it 10 jobs, it reads my profile and...",
+      "score": 70,
+      "publishedAt": "2026-12-28"
     },
     {
-      "id": "trend-ramulus-a-multi-agent-system-for",
-      "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
-      "url": "http://arxiv.org/abs/2612.41435v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "ramulus a multi agent system for",
-      "summary": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but o",
-      "score": 65,
-      "publishedAt": "2026-12-24"
+      "id": "trend-trying-to-get-hired-while-ai-writes-the",
+      "title": "Trying to Get Hired While AI Writes the Code?",
+      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "trying to get hired while ai writes",
+      "summary": "Hi friends! 👋  If you're trying to land your first developer job right now, or you're wondering if...",
+      "score": 66,
+      "publishedAt": "2026-12-28"
     },
     {
-      "id": "trend-finite-groups-have-no-nontrivial-periodic",
-      "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
-      "url": "http://arxiv.org/abs/2612.41408v1",
+      "id": "trend-reelvolve-recursively-self-evolving-code",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "url": "http://arxiv.org/abs/2612.45391v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "finite groups have no nontrivial",
-      "summary": "We show that, up to isomorphism, the automorphism tower $\\mathrm{Aut}^n(G)$ of a finite group $G$ cannot be periodic unless it is constant. This answers a question of Simon Thomas in the negative. In other words, if the $n$-fold iterated automorphism group $\\m",
+      "suggestedKeyword": "reelvolve recursively self evolving",
+      "summary": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may de",
       "score": 65,
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-28"
     },
     {
-      "id": "trend-memory-in-the-last-place-stored-records",
-      "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
-      "url": "http://arxiv.org/abs/2612.41406v1",
+      "id": "trend-constant-share-compute-optimal-recursive",
+      "title": "Constant Share: Compute-Optimal Recursive Self-Improvement",
+      "url": "http://arxiv.org/abs/2612.45343v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "memory in the last place stored",
-      "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every r",
+      "suggestedKeyword": "constant share compute optimal",
+      "summary": "Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment. Both draw on one total budget of model calls. Across hundreds of logged runs of prompt optimizers, GEPA and ",
       "score": 65,
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-28"
     },
     {
-      "id": "trend-cross-carrier-composition-attacks-a-novel",
-      "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
-      "url": "http://arxiv.org/abs/2612.41397v1",
+      "id": "trend-dont-let-the-agent-choose-the-evidence",
+      "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
+      "url": "http://arxiv.org/abs/2612.45306v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "cross carrier composition attacks a",
-      "summary": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal",
+      "suggestedKeyword": "dont let the agent choose the",
+      "summary": "LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous overreach. Policy guards may rely on evidence selected b",
       "score": 65,
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-28"
+    },
+    {
+      "id": "trend-q-pair-questions-as-predictions-for",
+      "title": "Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models",
+      "url": "http://arxiv.org/abs/2612.45303v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "q pair questions as predictions for",
+      "summary": "In multi-hop question answering, an agent must combine facts from different passages to answer a user's question. As the agent builds a world model from these passages, its predictions can influence which facts it records. Greater agreement between predictions",
+      "score": 65,
+      "publishedAt": "2026-12-28"
     }
   ]
 }
