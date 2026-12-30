@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:35:11.322752+00:00",
+  "updatedAt": "2026-12-30T13:41:47.810484+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,9 +9,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,937 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (163,983 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-29"
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "trend-cherryhqcherry-studio-open-source-ai",
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "cherryhq cherry studio",
-      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,940 stars on GitHub).",
+      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (54,977 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-29"
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,393 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,397 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-29"
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -42,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,373 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,393 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-29"
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -53,7 +53,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,039 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,043 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-23"
     },
@@ -64,20 +64,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,557 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,572 ",
       "score": 100,
-      "publishedAt": "2026-12-29"
-    },
-    {
-      "id": "trend-over-400-comments-fixed-my-ai-audit-record",
-      "title": "Over 400 comments fixed my AI audit record",
-      "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "over 400 comments fixed my ai audit",
-      "summary": "Six months after an AI system makes a decision, someone will ask you to explain it. It might be a...",
-      "score": 95,
-      "publishedAt": "2026-12-27"
+      "publishedAt": "2026-12-30"
     },
     {
       "id": "trend-dev-gave-me-a-one-year-badge-i-made-some",
@@ -91,26 +80,15 @@
       "publishedAt": "2026-12-29"
     },
     {
-      "id": "trend-arjuna-vs-karna-claude-fable-52-meets-gpt",
-      "title": "⚔️ Arjuna vs Karna: Claude Fable 5.2 meets GPT-6.3 Astra",
-      "url": "https://dev.to/akhourianmolkumar/arjuna-vs-karna-claude-fable-52-meets-gpt-63-astra-38b2",
+      "id": "trend-openais-researchers-couldnt-say-what",
+      "title": "OpenAI's researchers couldn't say what their own AI agents decided",
+      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "arjuna vs karna claude fable 52",
-      "summary": "AI: MAHABHARAT            ⚔️ Arjuna vs Karna: Claude Fable 5.2 meets GPT-6.3...",
-      "score": 80,
-      "publishedAt": "2026-12-28"
-    },
-    {
-      "id": "trend-my-agent-scored-all-10-jobs-then",
-      "title": "My agent scored all 10 jobs, then submitted an empty list. The status said success.",
-      "url": "https://dev.to/kidkender/my-agent-scored-all-10-jobs-then-submitted-an-empty-list-the-status-said-success-3al7",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "my agent scored all 10 jobs then",
-      "summary": "I have a small agent that scores freelance jobs for me. I send it 10 jobs, it reads my profile and...",
-      "score": 70,
-      "publishedAt": "2026-12-28"
+      "suggestedKeyword": "openais researchers couldnt say",
+      "summary": "On the decisions they rated most important, OpenAI researchers correctly picked what their own coding...",
+      "score": 90,
+      "publishedAt": "2026-12-29"
     },
     {
       "id": "trend-trying-to-get-hired-while-ai-writes-the",
@@ -120,52 +98,74 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "trying to get hired while ai writes",
       "summary": "Hi friends! 👋  If you're trying to land your first developer job right now, or you're wondering if...",
-      "score": 66,
+      "score": 84,
       "publishedAt": "2026-12-28"
     },
     {
-      "id": "trend-reelvolve-recursively-self-evolving-code",
-      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-      "url": "http://arxiv.org/abs/2612.45391v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "reelvolve recursively self evolving",
-      "summary": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may de",
-      "score": 65,
-      "publishedAt": "2026-12-28"
+      "id": "trend-my-ai-agent-said-it-cleared-two-queues-it",
+      "title": "My AI agent said it cleared two queues. It never made the call.",
+      "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "my ai agent said it cleared two",
+      "summary": "CloudTrail and a live re-read caught 44 of 52 bad agent reports. One LLM judge for conclusions caught the other 8. 0 of 40 clean reports flagged.",
+      "score": 70,
+      "publishedAt": "2026-12-29"
     },
     {
-      "id": "trend-constant-share-compute-optimal-recursive",
-      "title": "Constant Share: Compute-Optimal Recursive Self-Improvement",
-      "url": "http://arxiv.org/abs/2612.45343v1",
+      "id": "trend-echocua-accelerating-computer-use-agents",
+      "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+      "url": "http://arxiv.org/abs/2612.47105v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "constant share compute optimal",
-      "summary": "Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment. Both draw on one total budget of model calls. Across hundreds of logged runs of prompt optimizers, GEPA and ",
+      "suggestedKeyword": "echocua accelerating computer use",
+      "summary": "Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving t",
       "score": 65,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
     },
     {
-      "id": "trend-dont-let-the-agent-choose-the-evidence",
-      "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
-      "url": "http://arxiv.org/abs/2612.45306v1",
+      "id": "trend-discovering-efficient-formulas-from-code",
+      "title": "Discovering Efficient Formulas from Code World Models",
+      "url": "http://arxiv.org/abs/2612.47064v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "dont let the agent choose the",
-      "summary": "LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous overreach. Policy guards may rely on evidence selected b",
+      "suggestedKeyword": "discovering efficient formulas from",
+      "summary": "Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL Shading Language (GLSL). Without external asset files or precomputed lookup tex",
       "score": 65,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
     },
     {
-      "id": "trend-q-pair-questions-as-predictions-for",
-      "title": "Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models",
-      "url": "http://arxiv.org/abs/2612.45303v1",
+      "id": "trend-memresidue-measuring-risk-propagation-in",
+      "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+      "url": "http://arxiv.org/abs/2612.47006v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "q pair questions as predictions for",
-      "summary": "In multi-hop question answering, an agent must combine facts from different passages to answer a user's question. As the agent builds a world model from these passages, its predictions can influence which facts it records. Greater agreement between predictions",
+      "suggestedKeyword": "memresidue measuring risk",
+      "summary": "Persistent memory reuses experience across tasks, creating a channel for risk to travel across memory updates. A safe current outcome can coexist with memory that retains source-related risk. We call this retained state memory residue. The MemResidue Test foll",
       "score": 65,
-      "publishedAt": "2026-12-28"
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "id": "trend-hidden-in-the-picture-can-agents-secretly",
+      "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+      "url": "http://arxiv.org/abs/2612.46990v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "hidden in the picture can agents",
+      "summary": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid s",
+      "score": 65,
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "id": "trend-self-improving-ai-successfully-performs",
+      "title": "Self-improving AI successfully performs spine interventions",
+      "url": "http://arxiv.org/abs/2612.46970v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "self improving ai successfully",
+      "summary": "A growing shortage of specialized providers limits patient access to timely interventional treatment. Autonomous surgical systems offer a solution by letting a single provider simultaneously treat multiple patients. A fundamental barrier to autonomy is that co",
+      "score": 65,
+      "publishedAt": "2026-12-29"
     }
   ]
 }
