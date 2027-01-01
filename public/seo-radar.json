@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:55:03.160811+00:00",
+  "updatedAt": "2027-01-01T14:31:41.216489+00:00",
   "totalHunted": 15,
   "items": [
     {
@@ -9,7 +9,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "langgenius dify",
-      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (164,035 stars on GitHub).",
+      "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. (164,072 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-31"
     },
@@ -20,9 +20,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "cherryhq cherry studio",
-      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (55,005 stars on GitHub).",
+      "summary": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use. (55,048 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-31"
+      "publishedAt": "2027-01-01"
     },
     {
       "id": "trend-simstudioaisim-translate-company",
@@ -31,9 +31,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "simstudioai sim",
-      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,404 stars on GitHub).",
+      "summary": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability. (30,418 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-31"
+      "publishedAt": "2027-01-01"
     },
     {
       "id": "trend-activepiecesactivepieces-ai-agents-mcps",
@@ -42,9 +42,9 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "activepieces activepieces",
-      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,408 stars on GitHub).",
+      "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents (26,421 stars on GitHub).",
       "score": 100,
-      "publishedAt": "2026-12-31"
+      "publishedAt": "2027-01-01"
     },
     {
       "id": "trend-triggerdotdevtriggerdev-triggerdev-build",
@@ -53,7 +53,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "triggerdotdev triggerdev",
-      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,044 stars on GitHub).",
+      "summary": "Trigger.dev – build and deploy durable AI agents and workflows (17,048 stars on GitHub).",
       "score": 100,
       "publishedAt": "2026-12-23"
     },
@@ -64,7 +64,7 @@
       "source": "GitHub Trending Repos",
       "category": "Open Source",
       "suggestedKeyword": "droidrun mobilerun",
-      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,599 ",
+      "summary": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖 (10,612 ",
       "score": 100,
       "publishedAt": "2026-12-31"
     },
@@ -80,37 +80,15 @@
       "publishedAt": "2026-12-30"
     },
     {
-      "id": "trend-openais-researchers-couldnt-say-what",
-      "title": "OpenAI's researchers couldn't say what their own AI agents decided",
-      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
+      "id": "trend-ink-diff-your-ai-moved-the-code-your-map",
+      "title": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "url": "https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f",
       "source": "Dev.to #ai",
       "category": "Developer Tutorials",
-      "suggestedKeyword": "openais researchers couldnt say",
-      "summary": "On the decisions they rated most important, OpenAI researchers correctly picked what their own coding...",
-      "score": 95,
-      "publishedAt": "2026-12-29"
-    },
-    {
-      "id": "trend-trying-to-get-hired-while-ai-writes-the",
-      "title": "Trying to Get Hired While AI Writes the Code?",
-      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "trying to get hired while ai writes",
-      "summary": "Hi friends! 👋  If you're trying to land your first developer job right now, or you're wondering if...",
-      "score": 89,
-      "publishedAt": "2026-12-28"
-    },
-    {
-      "id": "trend-my-ai-agent-said-it-cleared-two-queues-it",
-      "title": "My AI agent said it cleared two queues. It never made the call.",
-      "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
-      "source": "Dev.to #ai",
-      "category": "Developer Tutorials",
-      "suggestedKeyword": "my ai agent said it cleared two",
-      "summary": "CloudTrail and a live re-read caught 44 of 52 bad agent reports. One LLM judge for conclusions caught the other 8. 0 of 40 clean reports flagged.",
-      "score": 85,
-      "publishedAt": "2026-12-29"
+      "suggestedKeyword": "ink diff your ai moved the code",
+      "summary": "Every green dashboard is a polite lie until you check whether the river moved.   ☕ A quick note...",
+      "score": 87,
+      "publishedAt": "2027-01-01"
     },
     {
       "id": "trend-the-newest-claude-is-on-aws-if-your-data",
@@ -120,52 +98,74 @@
       "category": "Developer Tutorials",
       "suggestedKeyword": "the newest claude is on aws if your",
       "summary": "Claude Opus 5.6 and Sonnet 5.6 are now on Amazon Bedrock, the AWS service for calling AI models. If...",
-      "score": 81,
+      "score": 86,
       "publishedAt": "2026-12-31"
     },
     {
-      "id": "trend-threat-protection-configuration-for-ai",
-      "title": "Threat Protection Configuration for AI-Assisted Programming",
-      "url": "http://arxiv.org/abs/2612.49152v1",
-      "source": "arXiv cs.AI",
-      "category": "Models & Reasoning",
-      "suggestedKeyword": "threat protection configuration for",
-      "summary": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish t",
-      "score": 65,
-      "publishedAt": "2026-12-30"
+      "id": "trend-i-rebuilt-indias-monuments-in-threejs",
+      "title": "I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather",
+      "url": "https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp",
+      "source": "Dev.to #ai",
+      "category": "Developer Tutorials",
+      "suggestedKeyword": "i rebuilt indias monuments in",
+      "summary": "Claude Opus 5.6 dropped, and my feed filled up with 3D scenes. Realistic-looking ones, made with...",
+      "score": 80,
+      "publishedAt": "2026-12-31"
     },
     {
-      "id": "trend-understanding-hidden-state-structure-for",
-      "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
-      "url": "http://arxiv.org/abs/2612.49102v1",
+      "id": "trend-silent-influence-how-minimal-inter-agent",
+      "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "url": "http://arxiv.org/abs/2612.51184v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "understanding hidden state",
-      "summary": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific infor",
+      "suggestedKeyword": "silent influence how minimal inter",
+      "summary": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whether a minimal amount of inter-agent context is sufficient to",
       "score": 65,
-      "publishedAt": "2026-12-30"
+      "publishedAt": "2026-12-31"
     },
     {
-      "id": "trend-meta-rubrics-learning-to-discover-rubrics",
-      "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-      "url": "http://arxiv.org/abs/2612.49083v1",
+      "id": "trend-lafree-world-model-label-free-pretraining",
+      "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "url": "http://arxiv.org/abs/2612.51122v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "meta rubrics learning to discover",
-      "summary": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verif",
+      "suggestedKeyword": "lafree world model label free",
+      "summary": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An in",
       "score": 65,
-      "publishedAt": "2026-12-30"
+      "publishedAt": "2026-12-31"
     },
     {
-      "id": "trend-return-to-the-rules-black-box-llms",
-      "title": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
-      "url": "http://arxiv.org/abs/2612.49047v1",
+      "id": "trend-same-procedure-different-rules-continuous",
+      "title": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
+      "url": "http://arxiv.org/abs/2612.51092v1",
       "source": "arXiv cs.AI",
       "category": "Models & Reasoning",
-      "suggestedKeyword": "return to the rules black box llms",
-      "summary": "Deep reinforcement learning produces strong game players that are hard to audit or repair, while hand-written rules are inspectable yet bounded by manual authoring complexity. We study Return to the Rules as an offline decision-optimization paradigm in program",
+      "suggestedKeyword": "same procedure different rules",
+      "summary": "Agents deployed across organizations face a structured stability-plasticity problem. They must reuse common procedures while keeping policy exceptions local, since a repair that works in one organization can violate the rules of another. We introduce the Scope",
       "score": 65,
-      "publishedAt": "2026-12-30"
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "trend-evolving-physics-simulators-via-next",
+      "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+      "url": "http://arxiv.org/abs/2612.51061v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "evolving physics simulators via",
+      "summary": "Humans develop a mechanistic model of the physical world through interpretable theories, and improve them with data using the scientific method. Video world models also improve with data, but store their knowledge in weights rather than verifiable symbolic law",
+      "score": 65,
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "trend-peacodec-automatic-compressor-discovery",
+      "title": "Peacodec: Automatic Compressor Discovery with AI",
+      "url": "http://arxiv.org/abs/2612.51042v1",
+      "source": "arXiv cs.AI",
+      "category": "Models & Reasoning",
+      "suggestedKeyword": "peacodec automatic compressor",
+      "summary": "Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address. We present Peacodec, an open-source tool with which AI agents automatically discover compressors. Provided with represe",
+      "score": 65,
+      "publishedAt": "2026-12-31"
     }
   ]
 }
